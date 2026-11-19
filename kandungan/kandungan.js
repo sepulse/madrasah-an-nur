@@ -322,7 +322,14 @@ window.KANDUNGAN = {
     pengambilanDibuka: true,
     pengumuman: "Pengambilan pelajar baharu Tingkatan 1, 2 & 3 (Menengah Rendah) sesi 2027 telah dibuka. Taklimat khas pengambilan diadakan pada Ahad, 29 November 2026. Pertanyaan dan pendaftaran: 013-950 2025 (Admin Madrasah).",
     perluDisahkan: ["Pengambilan yang benar-benar dibuka", "Umur dan jantina", "Pelajar harian atau asrama", "Syarat dan temu duga", "Dokumen diperlukan", "Tarikh dan kapasiti", "Yuran dan kaedah bayaran"],
-    borangAktif: false
+    // Borang daftar minat & pertanyaan → Google Sheet melalui Apps Script.
+    // Borang hanya dipaparkan jika borangAktif: true DAN borangUrl diisi
+    // (URL web app yang berakhir dengan /exec). Arahan: docs/apps-script/ARAHAN.md
+    borangAktif: false,
+    borangUrl: "",
+    pilihanPeringkat: ["Tingkatan 1", "Tingkatan 2", "Tingkatan 3"],
+    persetujuan: "Saya bersetuju Madrasah Tahfiz An Nur Gedong menyimpan dan menggunakan maklumat ini untuk menghubungi saya berkaitan kemasukan pelajar.",
+    notisPrivasi: "Maklumat disimpan dalam Google Sheet milik madrasah (pelayan Google) dan hanya dibuka oleh pentadbir yang menguruskan kemasukan. Ia tidak dikongsi dengan pihak lain dan dipadam apabila tidak lagi diperlukan untuk urusan kemasukan. Untuk menyemak, membetulkan atau memadam maklumat anda, hubungi Admin Madrasah di 013-950 2025."
   },
   /* ------------------------------------------------------------------ */
   /* HEBAHAN — poster pengambilan pelajar baharu (disediakan pengurusan)  */

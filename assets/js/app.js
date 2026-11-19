@@ -166,6 +166,7 @@
     { id: "aktiviti", href: "aktiviti.html", teks: "Aktiviti & Berita" },
     { id: "galeri", href: "galeri.html", teks: "Galeri" },
     { id: "kemasukan", href: "kemasukan.html", teks: "Kemasukan" },
+    { id: "daftar-minat", href: "daftar-minat.html", teks: "Daftar Minat" },
     { id: "sumbangan", href: "sumbangan.html", teks: "Sumbangan", tunjuk: () => draf || K.sumbangan.aktif },
     { id: "hubungi", href: "hubungi.html", teks: "Hubungi", cta: true }
   ];
@@ -359,7 +360,8 @@
             <li>${ikon("pertanyaan")}<span><strong>Pertanyaan &amp; pendaftaran</strong><a href="${esc(h.telefonHref)}">${esc(h.telefon)}</a> · ${esc(h.telefonPeranan)}</span></li>
           </ul>
           <div class="hero__aksi">
-            <a class="btn btn--hijau" href="kemasukan.html">Butiran kemasukan ${ikon("anakPanah")}</a>
+            <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
+            <a class="btn btn--garis" href="kemasukan.html">Butiran kemasukan</a>
             <a class="btn btn--garis" href="${esc(h.poster)}" target="_blank" rel="noopener">Lihat poster penuh<span class="sr-only"> (tab baharu)</span></a>
           </div>
         </div>
@@ -384,7 +386,10 @@
             <div><span>Pertanyaan &amp; pendaftaran</span><strong><a href="${esc(h.telefonHref)}">${esc(h.telefon)}</a></strong><small>${esc(h.telefonPeranan)}</small></div>
             <div><span>Kemasukan</span><strong>Lelaki &amp; perempuan</strong><small>Harian sahaja</small></div>
           </div>
-          <a class="btn btn--hijau" href="${esc(h.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(h.telefon)}</a>
+          <div class="hero__aksi">
+            <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
+            <a class="btn btn--garis" href="${esc(h.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(h.telefon)}</a>
+          </div>
         </div>
       </div>
 
@@ -768,25 +773,56 @@
       ${draf ? `<section class="blok" data-draf-sahaja>
         <h2>Perlu disahkan sebelum membuka permohonan</h2>
         <ul class="senarai-semak">${km.perluDisahkan.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      </section>
-
-      <section class="blok" data-draf-sahaja>
-        <h2>Borang pertanyaan</h2>
-        ${notis("draf", "amaran", "Borang demonstrasi — tiada data dihantar", "<p>Borang ini belum disambungkan kepada sebarang sistem. Aktifkan hanya selepas saluran penerimaan (e-mel atau sistem) dan pegawai yang menjawab disahkan.</p>", 'style="margin-bottom:20px"')}
-        <form class="borang" id="borang-pertanyaan" novalidate>
-          <div class="borang__baris">
-            <div class="medan"><label for="b-nama">Nama penjaga</label><input id="b-nama" name="nama" autocomplete="name"></div>
-            <div class="medan"><label for="b-tel">No. telefon</label><input id="b-tel" name="telefon" type="tel" autocomplete="tel"></div>
-          </div>
-          <div class="borang__baris">
-            <div class="medan"><label for="b-peringkat">Peringkat diminati</label><select id="b-peringkat" name="peringkat"><option value="">Pilih</option>${K.pengajian.peringkat.map((p) => `<option>${esc(p.nama)}</option>`).join("")}</select></div>
-            <div class="medan"><label for="b-umur">Umur anak</label><input id="b-umur" name="umur" inputmode="numeric"></div>
-          </div>
-          <div class="medan"><label for="b-mesej">Pertanyaan</label><textarea id="b-mesej" name="mesej" rows="4"></textarea></div>
-          <button class="btn btn--hijau" type="submit">Semak borang (demonstrasi)</button>
-          <p class="borang__mesej" role="status" hidden>Tiada data dihantar. Borang ini demonstrasi sahaja sehingga saluran pertanyaan disahkan.</p>
-        </form>
       </section>` : ""}
+
+      <section class="blok" id="borang">
+        <h2>Borang pertanyaan</h2>
+        <p>Ada soalan tentang kemasukan? Hantar pertanyaan di sini, atau <a href="daftar-minat.html">daftar minat</a> untuk pengambilan pelajar baharu.</p>
+        ${borangMinat("Pertanyaan kemasukan", "Pertanyaan")}
+      </section>
+    </div></div>`;
+  }
+
+  /* ---------------- Borang daftar minat / pertanyaan → Google Sheet ---------------- */
+  function borangMinat(jenis, labelMesej) {
+    const km = K.kemasukan;
+    const h = K.hebahan;
+    const pautanTel = `<a href="${esc(h.telefonHref)}">${esc(h.telefon)}</a>`;
+    if (!(km.borangAktif && km.borangUrl)) {
+      return notis("", "pertanyaan", "Pendaftaran dalam talian belum dibuka",
+        `<p>Buat masa ini, sila hubungi ${esc(h.telefonPeranan)} di ${pautanTel} untuk pertanyaan dan pendaftaran.</p>
+        <a class="btn btn--hijau" href="${esc(h.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(h.telefon)}</a>`)
+        + (draf ? notis("draf", "amaran", "Untuk pentadbir laman", "<p>Borang dipaparkan selepas <code>kemasukan.borangUrl</code> diisi dengan URL web app Apps Script dan <code>kemasukan.borangAktif</code> ditetapkan kepada <code>true</code> dalam <code>kandungan/kandungan.js</code>. Arahan: <code>docs/apps-script/ARAHAN.md</code>.</p>", 'style="margin-top:16px"') : "");
+    }
+    return `<form class="borang" data-borang-minat novalidate>
+      <input type="hidden" name="jenis" value="${esc(jenis)}">
+      <div class="borang__perangkap" aria-hidden="true"><label for="b-laman">Jangan isi medan ini</label><input id="b-laman" name="laman" tabindex="-1" autocomplete="off"></div>
+      <div class="borang__baris">
+        <div class="medan"><label for="b-nama">Nama penjaga <span class="wajib" aria-hidden="true">*</span></label><input id="b-nama" name="nama" autocomplete="name" maxlength="100" required></div>
+        <div class="medan"><label for="b-tel">No. telefon <span class="wajib" aria-hidden="true">*</span></label><input id="b-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="cth. 012-345 6789" required></div>
+      </div>
+      <div class="borang__baris">
+        <div class="medan"><label for="b-peringkat">Peringkat diminati <span class="wajib" aria-hidden="true">*</span></label><select id="b-peringkat" name="peringkat" required><option value="">Pilih</option>${km.pilihanPeringkat.map((p) => `<option>${esc(p)}</option>`).join("")}</select></div>
+        <div class="medan"><label for="b-umur">Umur anak (tahun)</label><input id="b-umur" name="umur" type="number" inputmode="numeric" min="5" max="20"></div>
+      </div>
+      <div class="medan"><label for="b-mesej">${esc(labelMesej)}</label><textarea id="b-mesej" name="mesej" rows="4" maxlength="1000"></textarea></div>
+      <div class="medan medan--semak"><input id="b-setuju" name="persetujuan" type="checkbox" value="ya" required><label for="b-setuju">${esc(km.persetujuan)} <span class="wajib" aria-hidden="true">*</span></label></div>
+      <p class="borang__privasi">${esc(km.notisPrivasi)}</p>
+      <button class="btn btn--hijau" type="submit">Hantar</button>
+      <p class="borang__mesej" role="status" aria-live="polite" hidden></p>
+    </form>`;
+  }
+
+  /* ---------------- Halaman: Daftar Minat ---------------- */
+  function daftarMinat() {
+    const h = K.hebahan;
+    return heroHalaman("Daftar Minat", `Isi maklumat ringkas di bawah dan pihak madrasah akan menghubungi anda tentang pengambilan ${esc(h.sesi)}.`, "Daftar Minat") + `
+    <div class="seksyen"><div class="bekas">
+      <section class="blok">
+        <h2>${esc(h.tajuk)} ${esc(h.sesi)}</h2>
+        <p>${esc(h.peringkat)} · ${esc(h.kemasukan)}. Taklimat khas pengambilan pada ${esc(h.taklimat.hari)}, ${esc(h.taklimat.tarikh)}. <a href="kemasukan.html">Butiran kemasukan</a></p>
+        ${borangMinat("Daftar minat", "Mesej (pilihan)")}
+      </section>
     </div></div>`;
   }
 
@@ -956,7 +992,7 @@
   }
 
   /* ---------------- Pasang ---------------- */
-  const PEMBINA = { beranda, tentang, pengajian, aktiviti, galeri, kemasukan, sumbangan, hubungi, semakan };
+  const PEMBINA = { beranda, tentang, pengajian, aktiviti, galeri, kemasukan, "daftar-minat": daftarMinat, sumbangan, hubungi, semakan };
   $("#kepala").innerHTML = binaKepala();
   $("#utama").innerHTML = (PEMBINA[halaman] || beranda)();
   $("#kaki").innerHTML = binaKaki();
@@ -1062,7 +1098,7 @@
     }
   });
   // Reset menu jika skrin dilebarkan ke paparan desktop semasa menu terbuka
-  window.matchMedia("(min-width: 1081px)").addEventListener("change", (e) => { if (e.matches) setMenu(false, false); });
+  window.matchMedia("(min-width: 1161px)").addEventListener("change", (e) => { if (e.matches) setMenu(false, false); });
 
   // Ticker: jeda / main
   const ticker = $(".ticker");
@@ -1137,14 +1173,48 @@
     });
   }
 
-  // Borang demonstrasi — tidak menghantar data
-  const borang = $("#borang-pertanyaan");
-  if (borang) {
-    borang.addEventListener("submit", (e) => {
+  // Borang daftar minat / pertanyaan → Apps Script → Google Sheet
+  $$("[data-borang-minat]").forEach((f) => {
+    const mesej = $(".borang__mesej", f);
+    const butang = $("button[type=submit]", f);
+    const telHtml = `<a href="${esc(K.hebahan.telefonHref)}">${esc(K.hebahan.telefon)}</a>`;
+    function papar(jenis, html) {
+      mesej.className = "borang__mesej borang__mesej--" + jenis;
+      mesej.innerHTML = html;
+      mesej.hidden = false;
+    }
+    f.addEventListener("submit", async (e) => {
       e.preventDefault();
-      $(".borang__mesej", borang).hidden = false;
+      const tel = f.elements.telefon;
+      tel.setCustomValidity(/^[0-9+\-\s()]{9,20}$/.test(tel.value.trim()) || !tel.value ? "" : "Nombor telefon tidak sah");
+      if (!f.checkValidity()) {
+        const salah = $(":invalid:not(fieldset)", f);
+        papar("ralat", salah === tel && tel.value
+          ? "Nombor telefon tidak sah. Gunakan nombor sahaja, cth. 012-345 6789."
+          : salah === f.elements.umur
+            ? "Umur anak mesti nombor bulat antara 5 dan 20 tahun."
+            : "Sila lengkapkan medan bertanda * dan tandakan kotak persetujuan.");
+        if (salah) salah.focus();
+        return;
+      }
+      butang.disabled = true;
+      papar("hantar", "Menghantar…");
+      try {
+        const r = await fetch(K.kemasukan.borangUrl, { method: "POST", body: new URLSearchParams(new FormData(f)) });
+        const d = await r.json();
+        if (!d.ok) {
+          papar("ralat", `${esc(d.ralat || "Maklumat tidak dapat disimpan.")} Jika masalah berterusan, hubungi ${telHtml}.`);
+          return;
+        }
+        f.reset();
+        papar("ok", "Terima kasih! Maklumat anda telah diterima. Pihak madrasah akan menghubungi anda.");
+      } catch (err) {
+        papar("ralat", `Maaf, maklumat tidak dapat dihantar. Semak sambungan internet dan cuba lagi, atau hubungi ${telHtml}.`);
+      } finally {
+        butang.disabled = false;
+      }
     });
-  }
+  });
 
   // Animasi muncul semasa ditatal
   const unsur = $$(".muncul");

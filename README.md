@@ -33,7 +33,7 @@ Selepas pengurusan mengesahkan sesuatu item, tambah `diluluskan: true` padanya. 
 
 - `tetapan.mod: "draf"` — label status, nota semakan, bahagian belum lengkap dan halaman `semakan.html` dipaparkan. Butang **Pratonton laman awam** di bar bawah menunjukkan rupa laman selepas diterbitkan.
 - `tetapan.mod: "awam"` — tiada bar draf, label atau nota semakan.
-- `tetapan.awamIkutDraf: true` (tetapan semasa) — laman awam memaparkan kandungan yang sama seperti draf, termasuk foto dan item belum disahkan. Bahagian semakan dalaman (jadual rekod bercanggah, borang demonstrasi, ruang foto kosong, senarai semak, halaman Sumbangan draf) tetap disembunyikan. Tukar kepada `false` untuk kembali kepada penapisan ketat mengikut status dalam jadual di atas.
+- `tetapan.awamIkutDraf: true` (tetapan semasa) — laman awam memaparkan kandungan yang sama seperti draf, termasuk foto dan item belum disahkan. Bahagian semakan dalaman (jadual rekod bercanggah, ruang foto kosong, senarai semak, halaman Sumbangan draf) tetap disembunyikan. Tukar kepada `false` untuk kembali kepada penapisan ketat mengikut status dalam jadual di atas.
 
 ## Sebelum diterbitkan
 
@@ -48,7 +48,8 @@ Selepas pengurusan mengesahkan sesuatu item, tambah `diluluskan: true` padanya. 
 
 ```
 index.html, tentang.html, pengajian.html, aktiviti.html, galeri.html,
-kemasukan.html, sumbangan.html, hubungi.html, semakan.html
+kemasukan.html, daftar-minat.html, sumbangan.html, hubungi.html, semakan.html
+docs/apps-script/        ← penerima borang daftar minat → Google Sheet (ARAHAN.md)
 kandungan/kandungan.js   ← sunting di sini
 assets/css/gaya.css      ← reka bentuk (warna daripada logo)
 assets/js/app.js         ← enjin paparan

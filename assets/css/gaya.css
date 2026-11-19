@@ -204,7 +204,7 @@ a.lencana:hover { filter: brightness(.9); }
 .ada-hero .kepala:not(.kepala--pekat) .butang-menu { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); color: #fff; }
 .kepala--pekat .kepala__utama { box-shadow: 0 6px 24px -12px rgba(5,36,23,.35); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
   .butang-menu { display: inline-flex; }
   .nav {
     position: fixed; inset: 0; z-index: 150; flex-direction: column; align-items: stretch; justify-content: flex-start;
@@ -218,7 +218,7 @@ a.lencana:hover { filter: brightness(.9); }
   .nav__tutup { position: absolute; top: 22px; right: var(--gutter); }
   .kepala__lokasi { display: none; }
 }
-@media (min-width: 1081px) { .nav__tutup { display: none; } }
+@media (min-width: 1161px) { .nav__tutup { display: none; } }
 @media (max-width: 480px) {
   .jenama__besar { font-size: 15px; }
   .jenama img { width: 44px; height: 44px; }
@@ -767,3 +767,14 @@ a.lencana:hover { filter: brightness(.9); }
   .hebahan__grid { grid-template-columns: 1fr; }
   .hebahan__poster, .hebahan__poster--besar { max-width: 460px; margin-inline: auto; }
 }
+
+/* Borang daftar minat / pertanyaan (Apps Script → Google Sheet) */
+.borang__perangkap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.borang { position: relative; }
+.wajib { color: #A12B12; }
+.medan--semak { flex-direction: row; align-items: flex-start; gap: 12px; }
+.medan--semak input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; padding: 0; accent-color: var(--hijau-700); }
+.medan--semak label { font-weight: 500; line-height: 1.5; }
+.borang__privasi { font-size: 13.5px; color: var(--teks-lembut); margin: -4px 0 18px; }
+.borang__mesej--hantar { background: var(--hijau-50); border-color: var(--hijau-100); color: var(--teks); }
+.borang__mesej--ok { background: var(--hijau-50); border-color: var(--hijau-100); color: var(--hijau-900); font-weight: 600; }

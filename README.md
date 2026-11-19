@@ -61,3 +61,15 @@ Bahan sumber penyelidikan: `D:\Sepul Lab\Madrasah Annur - Bahan Laman Web`.
 ## Kemas kini laman live
 
 Selepas mengubah CSS/JS/kandungan, tukar nilai `?v=` pada pautan `gaya.css`, `kandungan.js` dan `app.js` dalam semua fail `.html` (contoh `?v=20261023a`) supaya pelayar memuat turun versi baharu, bukan salinan cache lama.
+
+## Hos Cloudflare Pages (akaun madrasah)
+
+Laman dihos di <https://madrasah-an-nur.pages.dev> (projek Pages `madrasah-an-nur`, akaun
+Cloudflare madrasah). Token disimpan dalam `.env` (tidak masuk git). Untuk deploy:
+
+```powershell
+.\skrip\deploy-cloudflare.ps1
+```
+
+Skrip menyalin fail HTML, `assets/` dan `kandungan/` sahaja ke folder sementara, kemudian
+memuat naik dengan Wrangler. Apps Script dikemas kini melalui clasp — lihat `docs/apps-script/ARAHAN.md`.

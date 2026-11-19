@@ -778,3 +778,11 @@ a.lencana:hover { filter: brightness(.9); }
 .borang__privasi { font-size: 13.5px; color: var(--teks-lembut); margin: -4px 0 18px; }
 .borang__mesej--hantar { background: var(--hijau-50); border-color: var(--hijau-100); color: var(--teks); }
 .borang__mesej--ok { background: var(--hijau-50); border-color: var(--hijau-100); color: var(--hijau-900); font-weight: 600; }
+
+/* Kurikulum hebahan: kad padat bernombor (ikut poster), bukan kad peringkat besar */
+.kurikulum { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.kurikulum li { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--garis); border-left: 4px solid var(--kuning-400); border-radius: var(--radius-kecil); padding: 16px 18px; }
+.kurikulum__no { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hijau-700); color: var(--kuning-400); font-weight: 800; font-size: 17px; }
+.kurikulum strong { display: block; font-size: 18px; color: var(--hijau-900); line-height: 1.25; }
+.kurikulum small { display: block; font-size: 14.5px; color: var(--teks-lembut); margin-top: 2px; }
+@media (max-width: 860px) { .kurikulum { grid-template-columns: 1fr; } }

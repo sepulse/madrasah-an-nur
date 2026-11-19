@@ -394,7 +394,7 @@
       </div>
 
       <h3 class="hebahan__tajuk-kecil">Program pendidikan: ${esc(h.program)}</h3>
-      <div class="peringkat">${h.kurikulum.map((k, i) => `<div class="kad-peringkat"><span class="kad-peringkat__no">0${i + 1}</span><strong>${esc(k.tajuk)}</strong><span>${esc(k.teks)}</span></div>`).join("")}</div>
+      <ol class="kurikulum">${h.kurikulum.map((k, i) => `<li><span class="kurikulum__no" aria-hidden="true">${i + 1}</span><span><strong>${esc(k.tajuk)}</strong><small>${esc(k.teks)}</small></span></li>`).join("")}</ol>
 
       <div class="hebahan__dua">
         <div><h3 class="hebahan__tajuk-kecil">Kelebihan pendidikan di madrasah</h3>

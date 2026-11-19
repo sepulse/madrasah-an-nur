@@ -325,8 +325,8 @@ window.KANDUNGAN = {
     // Borang daftar minat & pertanyaan → Google Sheet melalui Apps Script.
     // Borang hanya dipaparkan jika borangAktif: true DAN borangUrl diisi
     // (URL web app yang berakhir dengan /exec). Arahan: docs/apps-script/ARAHAN.md
-    borangAktif: false,
-    borangUrl: "",
+    borangAktif: true,
+    borangUrl: "https://script.google.com/macros/s/AKfycbyo3IUrIZxt0Rum3DJiZAPEEfu9QCpgIi0sbqdpXJKQ31CRMeqqCmiQulO_WeWJRxMPlA/exec",
     pilihanPeringkat: ["Tingkatan 1", "Tingkatan 2", "Tingkatan 3"],
     persetujuan: "Saya bersetuju Madrasah Tahfiz An Nur Gedong menyimpan dan menggunakan maklumat ini untuk menghubungi saya berkaitan kemasukan pelajar.",
     notisPrivasi: "Maklumat disimpan dalam Google Sheet milik madrasah (pelayan Google) dan hanya dibuka oleh pentadbir yang menguruskan kemasukan. Ia tidak dikongsi dengan pihak lain dan dipadam apabila tidak lagi diperlukan untuk urusan kemasukan. Untuk menyemak, membetulkan atau memadam maklumat anda, hubungi Admin Madrasah di 013-950 2025."

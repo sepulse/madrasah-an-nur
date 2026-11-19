@@ -88,3 +88,18 @@ jadi `kandungan.js` tidak perlu diubah.
 - Pengesahan di pelayan: medan wajib, format telefon, peringkat yang sah.
 - Had kekerapan: hantaran yang sama (telefon, jenis, peringkat, umur) diterima sekali setiap 2 minit.
 - Teks yang bermula dengan `=`, `+`, `-` atau `@` disimpan sebagai teks, bukan formula.
+
+## Kemas kini melalui terminal (clasp)
+
+Projek ini dihubungkan dengan clasp menggunakan pengguna bernama `madrasah`
+(akaun Gmail madrasah). Akaun Google lain pada komputer yang sama tidak terjejas.
+
+```powershell
+cd docs/apps-script
+npx -y @google/clasp@3 --user madrasah push --force
+npx -y @google/clasp@3 --user madrasah deploy -i AKfycbyo3IUrIZxt0Rum3DJiZAPEEfu9QCpgIi0sbqdpXJKQ31CRMeqqCmiQulO_WeWJRxMPlA -d "Keterangan perubahan"
+```
+
+`deploy -i` mengemas kini deployment sedia ada, jadi URL web app kekal sama.
+Log masuk kali pertama pada komputer baharu: `npx -y @google/clasp@3 login --user madrasah`
+(Google Apps Script API mesti dihidupkan di <https://script.google.com/home/usersettings>).

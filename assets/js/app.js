@@ -785,9 +785,12 @@
       </section>` : ""}
 
       <section class="blok" id="borang">
-        <h2>Borang pertanyaan</h2>
-        <p>Ada soalan tentang kemasukan? Hantar pertanyaan di sini, atau <a href="daftar-minat.html">daftar minat</a> untuk pengambilan pelajar baharu.</p>
-        ${borangMinat("Pertanyaan kemasukan", "Pertanyaan")}
+        <h2>Daftar minat &amp; pertanyaan</h2>
+        <p>Untuk pengambilan pelajar baharu, isi borang daftar minat. Untuk soalan lain, hubungi ${esc(K.hebahan.telefonPeranan)} di <a href="${esc(K.hebahan.telefonHref)}">${esc(K.hebahan.telefon)}</a>.</p>
+        <div class="hero__aksi">
+          <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
+          <a class="btn btn--garis" href="${esc(K.hebahan.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(K.hebahan.telefon)}</a>
+        </div>
       </section>
     </div></div>`;
   }
@@ -810,6 +813,7 @@
         <div class="medan"><label for="b-nama">Nama penjaga <span class="wajib" aria-hidden="true">*</span></label><input id="b-nama" name="nama" autocomplete="name" maxlength="100" required></div>
         <div class="medan"><label for="b-tel">No. telefon <span class="wajib" aria-hidden="true">*</span></label><input id="b-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="cth. 012-345 6789" required></div>
       </div>
+      <div class="medan"><label for="b-emel">E-mel <span class="medan__nota">(pilihan, untuk menerima pengesahan)</span></label><input id="b-emel" name="emel" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="cth. nama@gmail.com"></div>
       <div class="borang__baris">
         <div class="medan"><label for="b-peringkat">Peringkat diminati <span class="wajib" aria-hidden="true">*</span></label><select id="b-peringkat" name="peringkat" required><option value="">Pilih</option>${km.pilihanPeringkat.map((p) => `<option>${esc(p)}</option>`).join("")}</select></div>
         <div class="medan"><label for="b-umur">Umur anak (tahun)</label><input id="b-umur" name="umur" type="number" inputmode="numeric" min="5" max="20"></div>
@@ -1200,6 +1204,8 @@
         const salah = $(":invalid:not(fieldset)", f);
         papar("ralat", salah === tel && tel.value
           ? "Nombor telefon tidak sah. Gunakan nombor sahaja, cth. 012-345 6789."
+          : salah === f.elements.emel
+            ? "Alamat e-mel tidak sah. Semak semula, atau kosongkan medan ini."
           : salah === f.elements.umur
             ? "Umur anak mesti nombor bulat antara 5 dan 20 tahun."
             : "Sila lengkapkan medan bertanda * dan tandakan kotak persetujuan.");
@@ -1216,7 +1222,7 @@
           return;
         }
         f.reset();
-        papar("ok", "Terima kasih! Maklumat anda telah diterima. Pihak madrasah akan menghubungi anda.");
+        papar("ok", "Terima kasih! Maklumat anda telah diterima. Pihak madrasah akan menghubungi anda." + (d.emel ? " Pengesahan telah dihantar ke e-mel anda." : ""));
       } catch (err) {
         papar("ralat", `Maaf, maklumat tidak dapat dihantar. Semak sambungan internet dan cuba lagi, atau hubungi ${telHtml}.`);
       } finally {

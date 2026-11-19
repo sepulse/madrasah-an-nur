@@ -1,6 +1,6 @@
 # Borang Daftar Minat → Google Sheet: arahan pemasangan
 
-Borang pada `daftar-minat.html` dan `kemasukan.html` menghantar maklumat ke
+Borang pada `daftar-minat.html` menghantar maklumat ke
 Google Sheet milik madrasah melalui Google Apps Script. Ia percuma dan tidak
 memerlukan pelayan sendiri. Pemasangan dibuat **sekali sahaja** (lebih kurang 15 minit).
 
@@ -71,10 +71,30 @@ Jika `Kod.gs` diubah: tampal versi baharu, kemudian **Deploy → Manage
 deployments → (pensel) Edit → Version: New version → Deploy**. URL kekal sama,
 jadi `kandungan.js` tidak perlu diubah.
 
+### E-mel pengesahan automatik
+
+Jika penjaga mengisi medan **E-mel**, skrip menghantar e-mel pengesahan ringkas
+daripada akaun Google madrasah (fungsi `hantarPengesahan` dalam `Kod.gs`).
+Status direkodkan dalam lajur **Pengesahan e-mel** (*Dihantar* / *Tidak dihantar*).
+Lajur *E-mel* dan *Pengesahan e-mel* ditambah sendiri ke baris tajuk tab
+**Pendaftaran** pada hantaran pertama.
+
+Kali pertama versi ini dipasang, skrip memerlukan kebenaran baharu untuk
+menghantar e-mel:
+
+1. Dalam editor Apps Script, pilih fungsi `doGet` dan klik **Run**.
+2. Klik **Review permissions**, pilih akaun madrasah dan benarkan
+   *Send email as you*.
+3. Kemudian **Deploy → Manage deployments → Edit → Version: New version → Deploy**.
+
+Had: Gmail percuma membenarkan lebih kurang 100 e-mel sehari, dan setiap alamat
+hanya menerima satu e-mel pengesahan setiap 10 minit. Jika kuota habis atau
+penghantaran gagal, pendaftaran tetap disimpan.
+
 ## Privasi (PDPA 2010)
 
-- Borang mengumpul nama penjaga, telefon, peringkat, umur anak dan mesej
-  sahaja. Jangan tambah No. MyKad, alamat atau maklumat kesihatan.
+- Borang mengumpul nama penjaga, telefon, e-mel (pilihan), peringkat, umur
+  anak dan mesej sahaja. Jangan tambah No. MyKad, alamat atau maklumat kesihatan.
 - Penjaga mesti menandakan kotak persetujuan sebelum menghantar; lajur
   *Persetujuan PDPA* merekodkannya.
 - Data disimpan di pelayan Google (di luar Malaysia). Ini dinyatakan dalam notis
@@ -88,6 +108,8 @@ jadi `kandungan.js` tidak perlu diubah.
 - Pengesahan di pelayan: medan wajib, format telefon, peringkat yang sah.
 - Had kekerapan: hantaran yang sama (telefon, jenis, peringkat, umur) diterima sekali setiap 2 minit.
 - Teks yang bermula dengan `=`, `+`, `-` atau `@` disimpan sebagai teks, bukan formula.
+- E-mel pengesahan: satu e-mel bagi setiap alamat setiap 10 minit, maksimum 50 e-mel sehari
+  (kiraan dalam *Script Properties*), dan nama dalam e-mel hanya boleh mengandungi huruf.
 
 ## Kemas kini melalui terminal (clasp)
 

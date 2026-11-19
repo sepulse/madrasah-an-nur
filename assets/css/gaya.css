@@ -818,3 +818,4 @@ a.lencana:hover { filter: brightness(.9); }
   .kelebihan { grid-template-columns: 1fr; }
   .pengumuman { flex-direction: column; gap: 12px; }
 }
+.medan__nota { font-weight: 500; color: var(--teks-lembut); }

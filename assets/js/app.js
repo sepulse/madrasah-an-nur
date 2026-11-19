@@ -393,14 +393,23 @@
         </div>
       </div>
 
-      <h3 class="hebahan__tajuk-kecil">Program pendidikan: ${esc(h.program)}</h3>
-      <ol class="kurikulum">${h.kurikulum.map((k, i) => `<li><span class="kurikulum__no" aria-hidden="true">${i + 1}</span><span><strong>${esc(k.tajuk)}</strong><small>${esc(k.teks)}</small></span></li>`).join("")}</ol>
+      <div class="program">
+        ${bintangHiasan()}
+        <div class="program__kepala">
+          <h3><span class="program__label">Program pendidikan<span class="sr-only">:</span></span> ${esc(h.program)}</h3>
+        </div>
+        <ol class="program__tiang" role="list">${h.kurikulum.map((k) => `<li><strong>${esc(k.tajuk)}</strong><span>${esc(k.teks)}</span></li>`).join("")}</ol>
+      </div>
 
-      <div class="hebahan__dua">
-        <div><h3 class="hebahan__tajuk-kecil">Kelebihan pendidikan di madrasah</h3>
-          <ul class="senarai-semak senarai-semak--ada">${h.kelebihan.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>
-        <div><h3 class="hebahan__tajuk-kecil">Hala tuju pendidikan pelajar</h3>
-          <ul class="senarai-semak senarai-semak--ada">${h.halaTuju.map((b) => `<li><span><strong>${esc(b.tajuk)}:</strong> ${esc(b.teks)}</span></li>`).join("")}</ul></div>
+      <div class="sorotan">
+        <div>
+          <h3 class="sorotan__tajuk">Kelebihan pendidikan di madrasah</h3>
+          <ul class="kelebihan" role="list">${h.kelebihan.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h3 class="sorotan__tajuk">Hala tuju pendidikan pelajar</h3>
+          <ul class="laluan" role="list">${h.halaTuju.map((b) => `<li><span class="laluan__nama">${esc(b.tajuk)}</span><ol class="laluan__langkah" role="list">${b.teks.split("→").map((s) => `<li><span>${esc(s.trim())}</span></li>`).join("")}</ol></li>`).join("")}</ul>
+        </div>
       </div>
       <p class="hebahan__sumber">Sumber: ${esc(h.sumber)}.</p>
     </section>`;
@@ -760,7 +769,7 @@
       ${hebahanPenuh()}
       <div class="blok">
         ${km.pengambilanDibuka && km.pengumuman
-          ? notis("hijau", "maklumat", "Pengumuman pengambilan", `<p>${esc(km.pengumuman)}</p>`)
+          ? `<div class="pengumuman">${ikon("maklumat")}<div><h3>Pengumuman pengambilan</h3><p>${esc(km.pengumuman)}</p></div></div>`
           : `<h2>Pertanyaan kemasukan</h2><p>Untuk pertanyaan tentang sesi, syarat atau yuran kemasukan, hubungi madrasah melalui Facebook.</p><a class="btn btn--hijau" href="${esc(fb)}" target="_blank" rel="noopener">${ikon("facebook")} Hubungi melalui Facebook<span class="sr-only"> (pautan luar)</span></a>`}
       </div>
 

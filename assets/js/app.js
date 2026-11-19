@@ -341,6 +341,66 @@
     return m ? { atas: "Madrasah Tahfiz", besar: m[1], bawah: m[2] ? "Gedong" : "" } : { atas: "", besar: n, bawah: "" };
   }
 
+  /* ---------------- Hebahan pengambilan ---------------- */
+  function hebahanRingkas() {
+    const h = K.hebahan;
+    if (!h || !h.aktif) return "";
+    return `<section class="hebahan seksyen--krim corak--gelap" id="hebahan" aria-labelledby="hebahan-judul">
+      <div class="bekas hebahan__grid">
+        <a class="hebahan__poster" href="kemasukan.html" aria-label="Lihat butiran pengambilan ${esc(h.sesi)}">
+          <img src="${esc(h.poster)}" alt="${esc(h.posterAlt)}" loading="lazy" decoding="async" width="906" height="1280">
+        </a>
+        <div class="hebahan__isi">
+          <span class="label-atas">Hebahan · ${esc(h.sesi)}</span>
+          <h2 class="tajuk-seksyen" id="hebahan-judul">${esc(h.tajuk)} <span class="tajuk-sorot">${esc(h.sesi)}</span></h2>
+          <p>${esc(h.peringkat)} · ${esc(h.kemasukan)}. ${esc(h.ringkasan)}</p>
+          <ul class="hebahan__fakta">
+            <li>${ikon("bintang")}<span><strong>Taklimat khas pengambilan</strong>${esc(h.taklimat.hari)}, ${esc(h.taklimat.tarikh)}</span></li>
+            <li>${ikon("pertanyaan")}<span><strong>Pertanyaan &amp; pendaftaran</strong><a href="${esc(h.telefonHref)}">${esc(h.telefon)}</a> · ${esc(h.telefonPeranan)}</span></li>
+          </ul>
+          <div class="hero__aksi">
+            <a class="btn btn--hijau" href="kemasukan.html">Butiran kemasukan ${ikon("anakPanah")}</a>
+            <a class="btn btn--garis" href="${esc(h.poster)}" target="_blank" rel="noopener">Lihat poster penuh<span class="sr-only"> (tab baharu)</span></a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function hebahanPenuh() {
+    const h = K.hebahan;
+    if (!h || !h.aktif) return "";
+    return `<section class="blok hebahan-penuh" aria-labelledby="hebahan-penuh-judul">
+      <div class="hebahan__grid">
+        <figure class="hebahan__poster hebahan__poster--besar">
+          <a href="${esc(h.poster)}" target="_blank" rel="noopener"><img src="${esc(h.poster)}" alt="${esc(h.posterAlt)}" decoding="async" width="906" height="1280"><span class="sr-only"> (buka poster penuh di tab baharu)</span></a>
+        </figure>
+        <div class="hebahan__isi">
+          <span class="label-atas">${esc(h.peringkat)} · ${esc(h.sesi)} · ${esc(h.noRekod)}</span>
+          <h2 id="hebahan-penuh-judul">${esc(h.tajuk)}</h2>
+          <p>${esc(h.ringkasan)}</p>
+          <div class="hebahan__kad">
+            <div><span>Taklimat khas pengambilan</span><strong>${esc(h.taklimat.tarikh)}</strong><small>${esc(h.taklimat.hari)}</small></div>
+            <div><span>Pertanyaan &amp; pendaftaran</span><strong><a href="${esc(h.telefonHref)}">${esc(h.telefon)}</a></strong><small>${esc(h.telefonPeranan)}</small></div>
+            <div><span>Kemasukan</span><strong>Lelaki &amp; perempuan</strong><small>Harian sahaja</small></div>
+          </div>
+          <a class="btn btn--hijau" href="${esc(h.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(h.telefon)}</a>
+        </div>
+      </div>
+
+      <h3 class="hebahan__tajuk-kecil">Program pendidikan: ${esc(h.program)}</h3>
+      <div class="peringkat">${h.kurikulum.map((k, i) => `<div class="kad-peringkat"><span class="kad-peringkat__no">0${i + 1}</span><strong>${esc(k.tajuk)}</strong><span>${esc(k.teks)}</span></div>`).join("")}</div>
+
+      <div class="hebahan__dua">
+        <div><h3 class="hebahan__tajuk-kecil">Kelebihan pendidikan di madrasah</h3>
+          <ul class="senarai-semak senarai-semak--ada">${h.kelebihan.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>
+        <div><h3 class="hebahan__tajuk-kecil">Hala tuju pendidikan pelajar</h3>
+          <ul class="senarai-semak senarai-semak--ada">${h.halaTuju.map((b) => `<li><span><strong>${esc(b.tajuk)}:</strong> ${esc(b.teks)}</span></li>`).join("")}</ul></div>
+      </div>
+      <p class="hebahan__sumber">Sumber: ${esc(h.sumber)}.</p>
+    </section>`;
+  }
+
   function beranda() {
     const fHero = [K.foto["foto-bangunan"], K.foto["foto-pelajar"]].filter(boleh);
     const bahagian = pecahNama(nama);
@@ -442,6 +502,8 @@
         </div>
       </div>
     </section>
+
+    ${hebahanRingkas()}
 
     <section class="mengenali corak atas-gelap" aria-labelledby="mengenali-judul" style="--latar:${panel[0].warna}">
       <span class="mengenali__khat arab" lang="ar" aria-hidden="true">النور</span>
@@ -690,6 +752,7 @@
     const km = K.kemasukan;
     return heroHalaman("Kemasukan", "Maklumat kemasukan yang tersedia dan cara membuat pertanyaan.", "Kemasukan") + `
     <div class="seksyen"><div class="bekas">
+      ${hebahanPenuh()}
       <div class="blok">
         ${km.pengambilanDibuka && km.pengumuman
           ? notis("hijau", "maklumat", "Pengumuman pengambilan", `<p>${esc(km.pengumuman)}</p>`)

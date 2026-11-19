@@ -319,10 +319,46 @@ window.KANDUNGAN = {
   /* KEMASUKAN & SUMBANGAN — draf sehingga butiran diluluskan            */
   /* ------------------------------------------------------------------ */
   kemasukan: {
-    pengambilanDibuka: false,
-    pengumuman: "",
+    pengambilanDibuka: true,
+    pengumuman: "Pengambilan pelajar baharu Tingkatan 1, 2 & 3 (Menengah Rendah) sesi 2027 telah dibuka. Taklimat khas pengambilan diadakan pada Ahad, 29 November 2026. Pertanyaan dan pendaftaran: 013-950 2025 (Admin Madrasah).",
     perluDisahkan: ["Pengambilan yang benar-benar dibuka", "Umur dan jantina", "Pelajar harian atau asrama", "Syarat dan temu duga", "Dokumen diperlukan", "Tarikh dan kapasiti", "Yuran dan kaedah bayaran"],
     borangAktif: false
+  },
+  /* ------------------------------------------------------------------ */
+  /* HEBAHAN — poster pengambilan pelajar baharu (disediakan pengurusan)  */
+  /* ------------------------------------------------------------------ */
+  hebahan: {
+    aktif: true,
+    tajuk: "Pengambilan Pelajar Baharu Tingkatan 1, 2 & 3",
+    sesi: "Sesi 2027",
+    peringkat: "Menengah Rendah",
+    noRekod: "MIS-IPIP-49",
+    poster: "assets/img/hebahan/pengambilan-2027.webp",
+    posterAlt: "Poster Pengambilan Pelajar Baharu Tingkatan 1, 2 dan 3 Menengah Rendah Sesi 2027 Madrasah Tahfiz An Nur Gedong. Taklimat khas pengambilan 29 November 2026 (Ahad). Pertanyaan dan pendaftaran 013-950 2025.",
+    ringkasan: "Melahirkan generasi huffaz berilmu, berakhlak dan berdaya saing.",
+    taklimat: { tarikh: "29 November 2026", hari: "Ahad" },
+    telefon: "013-950 2025",
+    telefonHref: "tel:+60139502025",
+    telefonPeranan: "Admin Madrasah",
+    kemasukan: "Lelaki & perempuan — harian sahaja",
+    program: "Tahfiz, Akademik & Diniyyah",
+    kurikulum: [
+      { tajuk: "KSSM", teks: "6 mata pelajaran teras" },
+      { tajuk: "Hafazan al-Quran", teks: "Bimbingan hafazan dan murajah" },
+      { tajuk: "Diniyyah", teks: "Ilmu diniyyah dan amali ibadah" }
+    ],
+    kelebihan: [
+      "Pembelajaran akademik berteraskan KSSM",
+      "Bimbingan hafazan dan murajah al-Quran",
+      "Pengukuhan ilmu diniyyah dan amali ibadah",
+      "Pembentukan sahsiah, disiplin dan akhlak"
+    ],
+    halaTuju: [
+      { tajuk: "Laluan akademik", teks: "SPM → IPTA" },
+      { tajuk: "Laluan pengajian Islam", teks: "SPM → STAM → Universiti Yaman" }
+    ],
+    alamatPoster: "Lot 844, Blok 20, Kampung Tengah Gedong, Jalan Gedong, 94820 Gedong, Sarawak",
+    sumber: "Poster rasmi madrasah"
   },
   sumbangan: {
     aktif: false,

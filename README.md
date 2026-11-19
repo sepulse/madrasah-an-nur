@@ -68,7 +68,8 @@ Laman dihos di <https://madrasah-an-nur.pages.dev> (projek Pages `madrasah-an-nu
 Cloudflare madrasah). Token disimpan dalam `.env` (tidak masuk git). Untuk deploy:
 
 ```powershell
-.\skrip\deploy-cloudflare.ps1
+cd D:\Project\madrasah-an-nur
+powershell -ExecutionPolicy Bypass -File .\skrip\deploy-cloudflare.ps1
 ```
 
 Skrip menyalin fail HTML, `assets/` dan `kandungan/` sahaja ke folder sementara, kemudian

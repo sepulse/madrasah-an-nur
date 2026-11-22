@@ -1,0 +1,14 @@
+.claude/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+*.pem
+*.key
+.wrangler/
+herosection.png
+portrait-cutout-*.png
+*-untuk-semak.*

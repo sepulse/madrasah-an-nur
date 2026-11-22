@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /semakan.html
+Disallow: /sumbangan.html
+
+Sitemap: https://madrasah-an-nur.pages.dev/sitemap.xml

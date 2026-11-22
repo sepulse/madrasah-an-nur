@@ -223,12 +223,12 @@ window.KANDUNGAN = {
       tajuk: "Tahniah: tamat hafazan 10 juzuk",
       ringkasan: "Seorang pelajar kelas sepenuh masa menamatkan hafazan 10 juzuk.",
       had: "Pencapaian individu; bukan statistik keseluruhan. Nama pelajar sengaja tidak dipaparkan.",
-      foto: null, status: "facebook", sumber: ["fbHafazan"] },
+      foto: "foto-hafazan", status: "facebook", sumber: ["fbHafazan"] },
     { id: "bacaan-al-kahfi", tarikh: "9 Okt", tahun: "2026", tahunDisahkan: true,
       tajuk: "Bacaan Al-Kahfi & Dalailul Khairat",
       ringkasan: "Bacaan Surah Al-Kahfi dan Selawat Dalailul Khairat di surau madrasah.",
       had: "Bukan jadual tetap yang disahkan.",
-      foto: null, status: "facebook", sumber: ["fbBacaan"] },
+      foto: "foto-kahfi", status: "facebook", sumber: ["fbBacaan"] },
     { id: "majlis-maulid", tarikh: "8 Okt", tahun: "2026", tahunDisahkan: true,
       tajuk: "Suasana majlis maulid",
       ringkasan: "Perkongsian suasana majlis maulid bersama pelajar di surau madrasah.",
@@ -237,7 +237,7 @@ window.KANDUNGAN = {
       tajuk: "Ziarah mahabbah ke Ma’ahad Darul Falah",
       ringkasan: "Perkongsian semula ziarah mahabbah selepas Ijtima’ Sarawak.",
       had: "Kandungan asal daripada institusi tuan rumah; bukan pengumuman kerjasama rasmi.",
-      foto: null, status: "facebook", sumber: ["fbZiarah"] },
+      foto: "foto-ziarah", status: "facebook", sumber: ["fbZiarah"] },
     { id: "adab-kawasan", tarikh: "5 Okt", tahun: "2026", tahunDisahkan: true,
       tajuk: "Panduan adab memasuki kawasan madrasah",
       ringkasan: "Madrasah berkongsi panduan adab memasuki kawasan madrasah. Rujuk catatan asal untuk isi penuh.",
@@ -334,6 +334,27 @@ window.KANDUNGAN = {
       kapsyen: "Papan tanda adab memasuki kawasan madrasah.",
       sumber: ["fbAdab"], diluluskan: true,
       catatan: "Foto papan tanda milik madrasah daripada catatan Facebook rasmi (5 Okt 2026); tiada individu dalam foto."
+    },
+    "foto-hafazan": {
+      fail: "assets/img/foto/tahniah-hafazan-10-juzuk.webp", w: 526, h: 789,
+      alt: "Poster tahniah madrasah bergambar seorang pelajar sepenuh masa berpakaian putih memegang Al-Quran, bagi penamat hafazan 10 juzuk.",
+      kapsyen: "Poster tahniah madrasah untuk pelajar yang menamatkan hafazan 10 juzuk.",
+      sumber: ["fbHafazan"], diluluskan: true,
+      catatan: "Poster daripada catatan Facebook rasmi (11 Okt 2026); disiarkan atas keputusan mesyuarat madrasah."
+    },
+    "foto-kahfi": {
+      fail: "assets/img/foto/bacaan-kahfi-surau.webp", w: 590, h: 443,
+      alt: "Dua orang berserban putih membaca dari kitab di surau madrasah, berlatarkan langsir hijau kuning dan kalimah Allah.",
+      kapsyen: "Bacaan Al-Kahfi dan Selawat Dalailul Khairat di surau madrasah.",
+      sumber: ["fbBacaan"], diluluskan: true,
+      catatan: "Foto daripada catatan Facebook rasmi (9 Okt 2026); disiarkan atas keputusan mesyuarat madrasah."
+    },
+    "foto-ziarah": {
+      fail: "assets/img/foto/ziarah-mahabbah-darul-falah.webp", w: 544, h: 350,
+      alt: "Dua lelaki berserban berbual di hadapan sebuah bangunan semasa ziarah mahabbah madrasah.",
+      kapsyen: "Ziarah mahabbah ke Ma’ahad Darul Falah.",
+      sumber: ["fbZiarah"], diluluskan: true,
+      catatan: "Tangkapan daripada video kongsi semula di Facebook rasmi (5 Okt 2026); resolusi rendah, ganti dengan foto asal bila ada."
     },
     "foto-surau": {
       fail: "assets/img/foto/foto-pemeriksaan-ruang-surau.webp", w: 1536, h: 2048,

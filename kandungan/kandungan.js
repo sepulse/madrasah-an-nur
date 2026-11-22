@@ -242,7 +242,7 @@ window.KANDUNGAN = {
       tajuk: "Panduan adab memasuki kawasan madrasah",
       ringkasan: "Madrasah berkongsi panduan adab memasuki kawasan madrasah. Rujuk catatan asal untuk isi penuh.",
       had: "Isi penuh belum dibaca — peraturan tidak disalin ke laman ini.",
-      foto: null, status: "facebook", sumber: ["fbAdab"] }
+      foto: "foto-papan-adab", status: "facebook", sumber: ["fbAdab"] }
   ],
 
   /* ------------------------------------------------------------------ */
@@ -327,6 +327,13 @@ window.KANDUNGAN = {
       kapsyen: "Pemeriksaan kesihatan dan kebersihan oleh Pejabat Kesihatan Simunjan, 22 Oktober 2026.",
       sumber: ["fbKesihatan"], diluluskan: true,
       catatan: "Bukan bukti kelulusan atau pembaharuan pendaftaran."
+    },
+    "foto-papan-adab": {
+      fail: "assets/img/foto/papan-adab-kawasan.webp", w: 720, h: 540,
+      alt: "Papan tanda Adab Memasuki Kawasan Madrasah di dinding luar madrasah, dengan lima ikon panduan berwarna.",
+      kapsyen: "Papan tanda adab memasuki kawasan madrasah.",
+      sumber: ["fbAdab"], diluluskan: true,
+      catatan: "Foto papan tanda milik madrasah daripada catatan Facebook rasmi (5 Okt 2026); tiada individu dalam foto."
     },
     "foto-surau": {
       fail: "assets/img/foto/foto-pemeriksaan-ruang-surau.webp", w: 1536, h: 2048,

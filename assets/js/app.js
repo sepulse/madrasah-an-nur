@@ -209,7 +209,7 @@
         <div class="kepala__utama"><div class="bekas">
           <a class="jenama" href="index.html" aria-label="${esc(nama)} — Beranda">
             <img src="${esc(K.tetapan.logo)}" alt="" width="52" height="52">
-            <span class="jenama__teks"><span class="jenama__kecil">Madrasah Tahfiz</span><span class="jenama__besar">An Nur Gedong</span></span>
+            <span class="jenama__teks"><span class="jenama__kecil">Madrasah Tahfiz</span> <span class="jenama__besar">An Nur Gedong</span></span>
           </a>
           <nav class="nav" id="nav-utama" aria-label="Navigasi utama">
             <button type="button" class="butang-menu nav__tutup" aria-label="Tutup menu">${ikon("tutup")}</button>

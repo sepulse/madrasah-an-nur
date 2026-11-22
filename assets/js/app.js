@@ -354,7 +354,7 @@
     return `<section class="hebahan seksyen--krim corak--gelap" id="hebahan" aria-labelledby="hebahan-judul">
       <div class="bekas hebahan__grid">
         <a class="hebahan__poster" href="kemasukan.html" aria-label="Lihat butiran pengambilan ${esc(h.sesi)}">
-          <img src="${esc(h.poster)}" alt="${esc(h.posterAlt)}" loading="lazy" decoding="async" width="906" height="1280">
+          <img src="${esc(h.poster)}" srcset="${esc(h.poster.replace('.webp','-640.webp'))} 640w, ${esc(h.poster)} 906w" sizes="(max-width:640px) calc(100vw - 55px), 440px" alt="${esc(h.posterAlt)}" loading="lazy" decoding="async" width="906" height="1280">
         </a>
         <div class="hebahan__isi">
           <span class="label-atas">Hebahan · ${esc(h.sesi)}</span>

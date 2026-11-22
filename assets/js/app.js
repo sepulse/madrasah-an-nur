@@ -301,7 +301,7 @@
       : `<div class="kad-aktiviti__corak corak">${ikon(a.ikon || "bintang")}</div>`;
     const sumber = pautanSumber(a);
     return `<article class="kad-aktiviti muncul" id="${esc(a.id || "")}" data-jenis="${esc(a.jenis || "madrasah")}">
-      <div class="kad-aktiviti__media">${media}${a.tarikhPenuh ? `<span class="kad-aktiviti__tarikh">${esc(a.tarikhPenuh)}</span>` : tarikhAktiviti(a)}</div>
+      <div class="kad-aktiviti__media">${media}${f && f.kredit && boleh(f) ? `<span class="kad-aktiviti__kredit">${esc(f.kredit)}</span>` : ""}${a.tarikhPenuh ? `<span class="kad-aktiviti__tarikh">${esc(a.tarikhPenuh)}</span>` : tarikhAktiviti(a)}</div>
       <div class="kad-aktiviti__isi">
         <div>${lencana(a)}${f ? lencanaFoto(f) : ""}</div>
         <h3>${esc(a.tajuk)}</h3>
@@ -712,7 +712,7 @@
     const ak = K.aktiviti.filter(boleh).map((a) => Object.assign({ jenis: "madrasah" }, a));
     const li = K.liputan.filter(boleh).map((l, i) => ({
       id: "liputan-" + i, jenis: "media", ikon: "berita", tarikhPenuh: l.tarikh,
-      tajuk: l.penerbit, ringkasan: l.ringkasan, catatan: l.catatan, status: l.status, sumber: l.sumber
+      foto: l.foto, tajuk: l.penerbit, ringkasan: l.ringkasan, catatan: l.catatan, status: l.status, sumber: l.sumber
     }));
     return heroHalaman("Aktiviti <em>&</em> Berita", "Ringkasan catatan madrasah dan liputan media, dengan pautan ke sumber asal.", "Aktiviti & Berita") + `
     <div class="seksyen"><div class="bekas">

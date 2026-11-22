@@ -249,17 +249,17 @@ window.KANDUNGAN = {
   /* LIPUTAN MEDIA — ringkasan sahaja; pautan asal dikekalkan            */
   /* ------------------------------------------------------------------ */
   liputan: [
-    { tarikh: "25 Apr 2022", penerbit: "Tabung Baitulmal Sarawak", sumber: ["tbs"], status: "media",
+    { tarikh: "25 Apr 2022", foto: "liputan-tbs", penerbit: "Tabung Baitulmal Sarawak", sumber: ["tbs"], status: "media",
       ringkasan: "Penyerahan bantuan kewangan kepada pelajar Tahfiz & Madrasah An-Nur di Masjid Al-Khawthar, Gedong, dalam Program Kasih Ramadan." },
-    { tarikh: "25 Mac 2023", penerbit: "DayakDaily · Utusan Borneo", sumber: ["dayakdaily", "utusan2023"], status: "media",
+    { tarikh: "25 Mac 2023", foto: "liputan-dayakdaily", penerbit: "DayakDaily · Utusan Borneo", sumber: ["dayakdaily", "utusan2023"], status: "media",
       ringkasan: "Pelajar Tahfiz An-Nur Gedong hadir dalam majlis berbuka puasa di Masjid Al-Kawthar.",
       catatan: "20 pelajar ialah kehadiran acara, bukan jumlah enrolmen." },
-    { tarikh: "18 Jun 2024", penerbit: "Sarawak Tribune", sumber: ["tribune"], status: "media",
+    { tarikh: "18 Jun 2024", foto: "liputan-tribune", penerbit: "Sarawak Tribune", sumber: ["tribune"], status: "media",
       ringkasan: "Madrasah disenaraikan menerima seekor lembu dalam agihan korban di Gedong." },
-    { tarikh: "24 Nov 2024", penerbit: "Utusan Borneo", sumber: ["utusan2024"], status: "media",
+    { tarikh: "24 Nov 2024", foto: "liputan-utusan2024", penerbit: "Utusan Borneo", sumber: ["utusan2024"], status: "media",
       ringkasan: "Madrasah disenaraikan antara lima institusi/NGO penerima sumbangan dalam Majlis Tautan Kasih GPK di Bintulu. Foto berita memaparkan cek RM2,000 bertarikh 23 November 2024.",
       catatan: "Rekod acara lalu — bukan bukti dana semasa atau tajaan berterusan. Foto milik Utusan Borneo; perlu izin sebelum disalin." },
-    { tarikh: "16 Mei 2025", penerbit: "UKAS", sumber: ["ukas"], status: "media",
+    { tarikh: "16 Mei 2025", foto: "liputan-ukas", penerbit: "UKAS", sumber: ["ukas"], status: "media",
       ringkasan: "Kumpulan qasidah Sautun Nur membuat persembahan dalam majlis tilawah peringkat Bahagian Samarahan.",
       catatan: "Persembahan, bukan kemenangan pertandingan." }
   ],
@@ -355,6 +355,41 @@ window.KANDUNGAN = {
       kapsyen: "Ziarah mahabbah ke Ma’ahad Darul Falah.",
       sumber: ["fbZiarah"], diluluskan: true,
       catatan: "Tangkapan daripada video kongsi semula di Facebook rasmi (5 Okt 2026); resolusi rendah, ganti dengan foto asal bila ada."
+    },
+    "liputan-tbs": {
+      fail: "assets/img/foto/liputan-tbs-kasih-ramadan-2022.webp", w: 600, h: 450,
+      alt: "Pelajar berpakaian putih dan hitam memegang sampul bantuan di dalam masjid semasa Program Kasih Ramadan.",
+      kredit: "Foto: Tabung Baitulmal Sarawak",
+      sumber: ["tbs"], status: "media", diluluskan: true,
+      catatan: "Foto liputan media; hak cipta penerbit asal, disiarkan dengan kredit dan pautan sumber. Tidak membuktikan hubungan rasmi semasa."
+    },
+    "liputan-dayakdaily": {
+      fail: "assets/img/foto/liputan-dayakdaily-berbuka-2023.webp", w: 800, h: 522,
+      alt: "Sekumpulan tetamu berpakaian Melayu bersalaman di bawah khemah semasa majlis berbuka puasa di Gedong.",
+      kredit: "Foto: DayakDaily",
+      sumber: ["dayakdaily"], status: "media", diluluskan: true,
+      catatan: "Foto liputan media; hak cipta penerbit asal, disiarkan dengan kredit dan pautan sumber. Tidak membuktikan hubungan rasmi semasa."
+    },
+    "liputan-tribune": {
+      fail: "assets/img/foto/liputan-tribune-korban-2024.webp", w: 1024, h: 683,
+      alt: "Sekumpulan orang menyediakan daging korban di bawah khemah dalam agihan korban di Gedong.",
+      kredit: "Foto: Sarawak Tribune",
+      sumber: ["tribune"], status: "media", diluluskan: true,
+      catatan: "Foto liputan media; hak cipta penerbit asal, disiarkan dengan kredit dan pautan sumber. Tidak membuktikan hubungan rasmi semasa."
+    },
+    "liputan-utusan2024": {
+      fail: "assets/img/foto/liputan-utusan-tautan-kasih-2024.webp", w: 1000, h: 613,
+      alt: "Wakil institusi menerima cek sumbangan di pentas Majlis Tautan Kasih GPK di Bintulu.",
+      kredit: "Foto: Utusan Borneo",
+      sumber: ["utusan2024"], status: "media", diluluskan: true,
+      catatan: "Foto liputan media; hak cipta penerbit asal, disiarkan dengan kredit dan pautan sumber. Tidak membuktikan hubungan rasmi semasa."
+    },
+    "liputan-ukas": {
+      fail: "assets/img/foto/liputan-ukas-tilawah-2025.webp", w: 800, h: 450,
+      alt: "Penerima dan pegawai berdiri di pentas Majlis Tilawah Al-Quran peringkat Bahagian Samarahan.",
+      kredit: "Foto: UKAS Sarawak",
+      sumber: ["ukas"], status: "media", diluluskan: true,
+      catatan: "Foto liputan media; hak cipta penerbit asal, disiarkan dengan kredit dan pautan sumber. Tidak membuktikan hubungan rasmi semasa."
     },
     "foto-surau": {
       fail: "assets/img/foto/foto-pemeriksaan-ruang-surau.webp", w: 1536, h: 2048,

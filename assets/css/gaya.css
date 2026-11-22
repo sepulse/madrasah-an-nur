@@ -450,6 +450,10 @@ a.lencana:hover { filter: brightness(.9); }
 .kad-aktiviti__corak svg { width: 72px; height: 72px; }
 .kad-aktiviti:nth-child(3n+2) .kad-aktiviti__media { background-color: var(--biru-700); }
 .kad-aktiviti:nth-child(3n) .kad-aktiviti__media { background-color: var(--hijau-600); }
+.kad-aktiviti__kredit {
+  position: absolute; right: 10px; bottom: 10px; background: rgba(5, 30, 18, .78); color: #fff; border-radius: 8px;
+  padding: 4px 10px; font-size: 12px; font-weight: 600; line-height: 1.3;
+}
 .kad-aktiviti__tarikh {
   position: absolute; left: 16px; top: 16px; background: var(--kuning-400); color: var(--hijau-950); border-radius: 10px;
   padding: 6px 12px; font-weight: 800; font-size: 14px; line-height: 1.2; text-align: center;

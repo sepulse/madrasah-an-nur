@@ -391,6 +391,7 @@
             <div><span>Pertanyaan &amp; pendaftaran</span><strong><a href="${esc(h.telefonHref)}">${esc(h.telefon)}</a></strong><small>${esc(h.telefonPeranan)}</small></div>
             <div><span>Kemasukan</span><strong>Lelaki &amp; perempuan</strong><small>Harian sahaja</small></div>
           </div>
+          <p>Alamat madrasah (menurut poster pengambilan madrasah, 12 Nov 2026): ${esc(h.alamatPoster)}.</p>
           <div class="hero__aksi">
             <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
             <a class="btn btn--garis" href="${esc(h.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(h.telefon)}</a>
@@ -615,7 +616,7 @@
     const profil = K.profil.filter(boleh);
     const pengurusan = K.pengurusan.senarai.filter(boleh);
     const projek = K.sumbangan.projek;
-    return heroHalaman("Tentang <em>Kami</em>", "Profil institusi berdasarkan rekod yang tersedia. Bahagian sejarah akan dipaparkan selepas disahkan.", "Tentang Kami", K.identiti.namaArab) + `
+    return heroHalaman("Tentang <em>Kami</em>", "Profil institusi berdasarkan rekod yang tersedia, termasuk sejarah penubuhan menurut Media Gedong.", "Tentang Kami", K.identiti.namaArab) + `
     <div class="seksyen"><div class="bekas dua-lajur">
       <aside class="dua-lajur__sisi">
         <span class="label-atas">Profil</span>
@@ -638,16 +639,22 @@
           ${notis("hijau", "maklumat", "Status pendaftaran", `<p>Dalam senarai KISWA, madrasah direkodkan dengan nombor <strong>MIS-IPIP-49</strong> berstatus <strong>Sementara</strong>. Status terkini tertakluk kepada surat kelulusan pihak berkuasa.</p>${lencana({ status: "rasmi", sumber: ["kiswaSenarai"] })}`)}
         </section>` : ""}
 
-        ${draf ? `<section class="blok" data-draf-sahaja>
-          <h2>Sejarah</h2>
-          ${notis("draf", "amaran", "Belum diisi", `<p>${esc(K.sejarah.catatan)}</p>`)}
+        ${boleh(K.sejarah) && K.sejarah.nilai ? `<section class="blok">
+          <h2>Sejarah penubuhan</h2>
+          <p>${esc(K.sejarah.nilai)}</p>
+          <p style="color:var(--teks-lembut)">${esc(K.sejarah.atribusi)}</p>
+          ${K.sejarah.perenggan.map((p) => `<p>${esc(p)}</p>`).join("")}
+          <p><strong>Moto:</strong> ${esc(K.sejarah.moto)}</p>
+          <h3 style="font-size:19px;margin:24px 0 12px">Program madrasah</h3>
+          <ul class="senarai-semak senarai-semak--ada">${K.sejarah.program.map((r) => `<li><strong>${esc(r.tajuk)}.</strong> ${esc(r.teks)}</li>`).join("")}</ul>
+          <p style="font-size:14px;color:var(--teks-lembut)">Sumber: ${pautanSumber(K.sejarah)}</p>${lencana(K.sejarah)}${nota(K.sejarah.catatan)}
         </section>` : ""}
 
         ${pengurusan.length ? `<section class="blok">
           <h2>Pengurusan</h2>
           <div class="pengurusan">${pengurusan.map((p) => `<figure class="profil-orang">
             ${p.foto ? `<img src="${esc(p.foto)}" alt="Potret ${esc(p.nama)}" width="600" height="987" loading="lazy">` : ""}
-            <figcaption><span class="profil-orang__jawatan">${esc(p.jawatan)}</span><strong>${esc(p.nama)}</strong><span class="profil-orang__org">${esc(nama)}</span>${lencana(p)}${nota(p.catatan)}</figcaption>
+            <figcaption><span class="profil-orang__jawatan">${esc(p.jawatan)}</span><strong>${esc(p.nama)}</strong><span class="profil-orang__org">${esc(nama)}</span>${p.keterangan ? `<span style="display:block;margin-top:10px;font-size:14px;line-height:1.55">${esc(p.keterangan)}</span>` : ""}${lencana(p)}${nota(p.catatan)}</figcaption>
           </figure>`).join("")}</div>
           ${nota(K.pengurusan.catatan)}
         </section>` : ""}
@@ -878,7 +885,7 @@
     const h = K.hubungi;
     const sah = h.alamatDisahkan;
     const pin = boleh(h.petaPin) && h.petaPin.lat ? h.petaPin : null;
-    return heroHalaman("Hubungi <em>Kami</em>", "Facebook madrasah ialah saluran yang boleh digunakan sekarang. Saluran lain akan ditambah selepas disahkan.", "Hubungi") + `
+    return heroHalaman("Hubungi <em>Kami</em>", "Facebook madrasah dan telefon Admin Madrasah ialah saluran yang boleh digunakan sekarang. Maklumat lain akan ditambah selepas disahkan.", "Hubungi") + `
     <div class="seksyen"><div class="bekas">
       <h2 class="sr-only">Saluran hubungan</h2>
       <div class="grid-hubungi blok">
@@ -890,7 +897,7 @@
         <article class="kad-hubungi" id="lokasi">
           <span class="kad-hubungi__ikon">${ikon("lokasi")}</span>
           <h3>Lokasi</h3>
-          <p>${sah ? esc(sah.alamat) : esc(lokasi)}<br>Mukim Gedong, Daerah Simunjan, Bahagian Samarahan</p>${lencana(sah || K.identiti.lokasiUmum, sah ? "sekunder" : null)}
+          <p>${sah ? esc(sah.alamat) : esc(lokasi)}<br>Mukim Gedong, Daerah Simunjan, Bahagian Samarahan</p>${sah && sah.atribusi ? `<p style="font-size:14px">${esc(sah.atribusi)}</p>` : ""}${lencana(sah || K.identiti.lokasiUmum)}
           ${pin && pin.lat ? `<p style="font-size:14px">Kod Plus: ${esc(pin.kodPlus)}</p>
           <a class="btn btn--garis" href="https://www.google.com/maps/dir/?api=1&destination=${pin.lat},${pin.lng}" target="_blank" rel="noopener">Dapatkan arah ${ikon("luar")}<span class="sr-only"> (pautan luar)</span></a>` : ""}
           ${draf ? nota(sah ? pin.catatan : "Alamat penuh ditahan — rekod bercanggah (lihat jadual di bawah).") : ""}
@@ -899,9 +906,9 @@
           <span class="kad-hubungi__ikon">${ikon("whatsapp")}</span><h3>WhatsApp</h3><p>Pertanyaan urusan.</p>
           <a class="btn btn--hijau" href="https://wa.me/${esc(h.whatsapp.nilai)}" target="_blank" rel="noopener">Hantar mesej</a>
         </article>` : `<article class="kad-hubungi">
-          <span class="kad-hubungi__ikon">${ikon("whatsapp")}</span><h3>Telefon & WhatsApp</h3>
-          <p>Nombor urusan akan dipaparkan selepas disahkan pengurusan.</p>${nota(h.whatsapp.catatan)}
-          ${draf ? `<button class="btn btn--garis" type="button" disabled aria-disabled="true">WhatsApp — menunggu pengesahan</button>` : ""}
+          <span class="kad-hubungi__ikon">${ikon("pertanyaan")}</span><h3>Telefon</h3>
+          <p>Pertanyaan dan pendaftaran: <a href="${esc(K.hebahan.telefonHref)}">${esc(K.hebahan.telefon)}</a> (${esc(K.hebahan.telefonPeranan)}).</p>${nota(h.whatsapp.catatan)}
+          <a class="btn btn--hijau" href="${esc(K.hebahan.telefonHref)}">Hubungi ${esc(K.hebahan.telefon)}</a>
         </article>`}
       </div>
 
@@ -953,10 +960,10 @@
     const terbit = baris.filter((b) => { const f = b.f; return K.tetapan.awamIkutDraf || f.wajib || f.diluluskan === true || (f.diluluskan !== false && STATUS_TERBIT.includes(f.status)); }).length;
 
     const medan = [
-      ["Sebelum laman diterbitkan", ["Ejaan rasmi nama", "Poskod rasmi (Google Maps 94700 / KISWA & JAIS 94800)", "Telefon dan WhatsApp", "E-mel urusan", "Pegawai yang menjawab pertanyaan", "Izin penerbitan foto (terutama imej pelajar)"]],
+      ["Sebelum laman diterbitkan", ["Ejaan rasmi nama", "Poskod rasmi (Google Maps 94700 / KISWA & JAIS 94800)", "WhatsApp (telefon 013-950 2025 daripada poster 12 Nov 2026 telah dipaparkan)", "E-mel urusan", "Pegawai yang menjawab pertanyaan", "Izin penerbitan foto (terutama imej pelajar)"]],
       ["Sebelum membuka permohonan", K.kemasukan.perluDisahkan],
       ["Sebelum memaparkan sumbangan", K.sumbangan.perluDisahkan],
-      ["Untuk Tentang Kami", ["Pengasas", "Sejarah", "Tarikh mula operasi", "Visi/misi yang diluluskan", "Pengurusan terkini", "Nombor dan tempoh kelulusan"]],
+      ["Untuk Tentang Kami", ["Visi/misi yang diluluskan", "Pengurusan terkini", "Nombor dan tempoh kelulusan", "Pengesahan pengurusan bagi sejarah dan program (kini menurut Media Gedong)"]],
       ["Untuk Pengajian", K.pengajian.belumAda],
       ["Untuk statistik", ["Jumlah pelajar dan guru semasa", "Alumni", "Bilangan tamat hafazan", "Tarikh rujukan setiap statistik"]],
       ["Untuk kemudahan & keselamatan", ["Kapasiti asrama", "Penyelia", "Makan minum", "Peraturan lawatan", "Dokumen berkaitan keselamatan", "Foto terkini"]]

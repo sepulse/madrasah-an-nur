@@ -69,6 +69,9 @@ window.KANDUNGAN = {
     fbReels: { nama: "Galeri Reels Facebook madrasah", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/reels_tab" },
     fbVideoJemput: { nama: "Video Facebook — Jemput Hadir Semua", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/videos/jemput-hadir-semua/1303089271949572/" },
     fbReelZiarah: { nama: "Reel — Ziarah ke Ma’ahad Darul Falah", jenis: "facebook", url: "https://www.facebook.com/reel/4100472510095613/" },
+    fbMediaGedongWarisan: { nama: "Media Gedong (dikongsi madrasah) — Warisan Pembangunan Gedong, 20 Nov 2026", jenis: "media", url: "https://www.facebook.com/permalink.php?story_fbid=pfbid02MXVwX5yzCFx4cz3AzQAYYg8py99WmRKby9M6U8paeENtrnMnmeYT4amnrZCjZfjdl&id=61594755470710" },
+    fbMediaGedongTokoh: { nama: "Media Gedong (dikongsi madrasah) — Tokoh Inspirasi Gedong", jenis: "media", url: "https://www.facebook.com/permalink.php?story_fbid=pfbid0jEarn6rve2qBtnskwqR1Lv2Y4M9sFmUAF5or4Do4fW9cAo6aAP4RnvhPh6yvzXQBl&id=61594755470710" },
+    fbPosterPengambilan: { nama: "Facebook madrasah — poster pengambilan pelajar baharu, 12 Nov 2026", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/" },
     posterMaulid2026: { nama: "Poster Maulidur Rasul 2026 madrasah (diberikan pengguna)", jenis: "facebook", url: "" },
     laporan: { nama: "Laporan penyelidikan dalaman (22 Okt 2026)", jenis: "editorial", url: "" }
   },
@@ -109,21 +112,40 @@ window.KANDUNGAN = {
     { label: "Daerah / mukim", nilai: "Simunjan / Gedong", status: "rasmi", sumber: ["kiswaProfil"] },
     { label: "Bahasa pengantar", nilai: "Bahasa Melayu", status: "rasmi", sumber: ["kiswaProfil"] },
     { label: "Tarikh penubuhan", nilai: "1 Januari 2015", status: "sekunder", sumber: ["eduagama"],
-      catatan: "Daripada direktori sekunder yang mendakwa data SIMPENI/JAKIM; rekod asal belum disemak." },
+      catatan: "Daripada direktori sekunder yang mendakwa data SIMPENI/JAKIM; rekod asal belum disemak. Tahun 2015 disokong oleh Media Gedong (20 Nov 2026) tetapi tarikh penuh hanya daripada direktori." },
+    { label: "Ditubuhkan", nilai: "2015 — menurut Media Gedong", status: "media", sumber: ["fbMediaGedongWarisan"],
+      catatan: "Disiarkan Media Gedong (20 Nov 2026) dan dikongsi madrasah." },
+    { label: "Pendaftaran", nilai: "Menurut maklumat yang diperoleh Media Gedong: berdaftar di bawah JAKIM, Kod Sekolah YZH8301 dan rekod sekolah agama negeri MIS-IPIP-49", status: "media", sumber: ["fbMediaGedongWarisan"],
+      catatan: "Bukan pengesahan JAKIM. Status dalam senarai KISWA ialah Sementara; semak surat kelulusan semasa." },
     { label: "Kemasukan", nilai: "Lelaki dan perempuan", status: "sekunder", sumber: ["eduagama"],
       catatan: "Profil fasiliti KISWA hanya merekodkan asrama lelaki. Pengurusan perlu menjelaskan." },
     { label: "Sesi", nilai: "Pagi hingga petang", status: "sekunder", sumber: ["eduagama"] }
   ],
 
   sejarah: {
-    nilai: "",
-    status: "perlu-sahkan",
-    catatan: "Pengasas, sejarah, tarikh mula operasi dan visi/misi yang diluluskan belum diperoleh. Bahagian ini disembunyikan di laman awam sehingga diisi."
+    nilai: "Menurut Media Gedong, madrasah swasta di Gedong, Sarawak ini ditubuhkan pada 2015 untuk menyediakan pendidikan berteraskan Al-Quran dan ilmu agama.",
+    status: "media",
+    sumber: ["fbMediaGedongWarisan"],
+    atribusi: "Menurut Media Gedong (20 Nov 2026), dikongsi oleh madrasah:",
+    perenggan: [
+      "Penubuhan madrasah ialah inisiatif Ahli-Ahli Keluarga Allahyarham Hj. Bujang Pit Bin Mahmud, diketuai oleh Dato’ Ismaili Bujang Pit.",
+      "Pembangunan dilaksanakan dengan sumber kewangan sendiri daripada pihak keluarga serta bantuan geran kerajaan, di atas tanah milik sendiri keluarga.",
+      "Menurut maklumat yang diperoleh, madrasah berdaftar di bawah JAKIM dengan Kod Sekolah YZH8301 dan rekod sekolah agama negeri MIS-IPIP-49."
+    ],
+    moto: "Melahirkan Generasi Huffaz Berilmu, Berakhlak dan Berdaya Saing.",
+    program: [
+      { tajuk: "Hafazan Al-Quran", teks: "Bimbingan hafazan dan murajaah dengan sasaran hingga 30 juzuk." },
+      { tajuk: "Pendidikan Akademik", teks: "Berteraskan Kurikulum Standard Sekolah Menengah (KSSM)." },
+      { tajuk: "Pendidikan Diniyyah dan Amali Ibadah", teks: "Pengukuhan ilmu agama dan penghayatan amali ibadah." },
+      { tajuk: "Pembentukan Sahsiah dan Akhlak", teks: "Penekanan kepada disiplin, pembentukan peribadi dan akhlak." }
+    ],
+    catatan: "Sejarah, pengasas/inisiatif, pendaftaran dan program daripada Media Gedong (20 Nov 2026, dikongsi madrasah); dipaparkan dengan atribusi, bukan pengesahan rasmi JAKIM atau kelulusan. Visi dan misi yang diluluskan masih belum diperoleh dan kekal tersembunyi."
   },
 
   pengurusan: {
     senarai: [
-      { nama: "Dato’ Hj Ismaili Bin Hj Bujang Pit", jawatan: "Pengerusi", foto: "assets/img/foto/pengerusi-dato-ismaili.webp", status: "facebook", sumber: ["posterMaulid2026", "jiwabakti"], diluluskan: true,
+      { nama: "Dato’ Hj Ismaili Bin Hj Bujang Pit", jawatan: "Pengerusi", foto: "assets/img/foto/pengerusi-dato-ismaili.webp", status: "facebook", sumber: ["posterMaulid2026", "jiwabakti", "fbMediaGedongTokoh"], diluluskan: true,
+        keterangan: "Menurut Media Gedong (“Tokoh Inspirasi Gedong”, dikongsi madrasah): Pengerusi Tahfiz Annur Gedong; bekas Pengarah APMM Sarawak; dianugerahkan Indera Mahkota Pahang pada Januari 2018.",
         catatan: "Nama penuh dan jawatan disahkan melalui poster Maulidur Rasul 2026 madrasah yang diberikan pengguna (22 Okt 2026). Potret dipotong daripada poster itu dan dikemas dengan alat AI (Astra) atas permintaan pengguna — gantikan dengan foto asal jika ada." }
     ],
     catatan: "Nama dalam rekod tauliah KISWA (Asaad Arifin Taufikuridwan, Mohammad Sazali) dan nama dalam ruangan mudir JAIS tidak dimasukkan — tiada bukti jawatan semasa. Jangan bina carta organisasi berdasarkan nama sahaja."
@@ -333,7 +355,7 @@ window.KANDUNGAN = {
   /* ------------------------------------------------------------------ */
   hubungi: {
     facebook: { nilai: "https://www.facebook.com/asia.zalnirah/", label: "Madrasah Tahfiz An-Nur", status: "facebook", sumber: ["facebook"], diluluskan: true },
-    whatsapp: { nilai: "", aktif: false, catatan: "Aktifkan selepas nombor diluluskan dan penggunaan WhatsApp disahkan." },
+    whatsapp: { nilai: "", aktif: false, catatan: "Poster pengambilan tidak menyebut WhatsApp. Aktifkan hanya selepas penggunaan WhatsApp disahkan." },
     // Pin daripada penyenaraian Google Maps (disemak 22 Okt 2026; foto penyenaraian menunjukkan papan tanda madrasah)
     petaPin: {
       lat: 1.2400449, lng: 110.6916969, kodPlus: "6MRR+2M Simunjan, Sarawak",
@@ -342,6 +364,9 @@ window.KANDUNGAN = {
       catatan: "Pin dipilih pengguna daripada Google Maps. Poskod Google Maps (94700) berbeza daripada KISWA/JAIS (94800)."
     },
     rekod: [
+      { sumberNama: "Poster pengambilan madrasah (12 Nov 2026)", sumber: ["fbPosterPengambilan"],
+        alamat: "Lot 844, Blok 20, Kg Tengah Gedong, 94820 Gedong", telefon: "013-950 2025 (Admin)", emel: "",
+        catatan: "Sumber paling terkini; digunakan di laman awam." },
       { sumberNama: "Profil KISWA", sumber: ["kiswaProfil"],
         alamat: "Lot 844, Blok 20, Kampung Tengah Gedong, Jalan Gedong, 94800, Sarawak",
         telefon: "019-818 0210", emel: "komplektahfizannur@gmail.com" },
@@ -360,9 +385,13 @@ window.KANDUNGAN = {
       { sumberNama: "Direktori EduAgama (sekunder)", sumber: ["eduagama"],
         alamat: "", telefon: "", emel: "madrasahtahfizannurgedong@gmail.com" }
     ],
-    rekodCatatan: "Rekod rasmi dan sumber lain memaparkan alamat (Lot 844 / Lot 391), poskod (94800 / 94700) dan telefon berbeza. Belum ada bukti yang menentukan alamat lawatan dan nombor urusan terkini — semua medan ini ditahan daripada laman awam sehingga disahkan.",
-    // Lokasi mengikut Google Maps. Telefon dan e-mel masih ditahan (rekod bercanggah).
-    alamatDisahkan: { alamat: "Gedong, 94700 Simunjan, Sarawak", sumber: ["googleMaps"] },
+    rekodCatatan: "Alamat (Lot 844, Blok 20, Kg Tengah Gedong, 94820 Gedong) dan telefon (013-950 2025, Admin) di laman awam diambil daripada poster pengambilan madrasah bertarikh 12 Nov 2026. Rekod lama (KISWA, JAIS, InfaqPay, Google Maps, poster wakaf 2023) masih memaparkan alamat (Lot 844 / Lot 391), poskod (94800 / 94700) dan telefon berbeza; belum disahkan sama ada rekod itu telah dikemas kini. E-mel dan WhatsApp masih ditahan.",
+    // Alamat daripada poster pengambilan madrasah (12 Nov 2026). Pin peta kekal mengikut Google Maps.
+    alamatDisahkan: {
+      alamat: "Lot 844, Blok 20, Kg Tengah Gedong, 94820 Gedong",
+      status: "facebook", sumber: ["fbPosterPengambilan"],
+      atribusi: "Alamat mengikut poster pengambilan madrasah (12 Nov 2026). Pin peta mengikut Google Maps."
+    },
   },
 
   /* ------------------------------------------------------------------ */
@@ -414,7 +443,7 @@ window.KANDUNGAN = {
       { tajuk: "Laluan akademik", teks: "SPM → IPTA" },
       { tajuk: "Laluan pengajian Islam", teks: "SPM → STAM → Universiti Yaman" }
     ],
-    alamatPoster: "Lot 844, Blok 20, Kampung Tengah Gedong, Jalan Gedong, 94820 Gedong, Sarawak",
+    alamatPoster: "Lot 844, Blok 20, Kg Tengah Gedong, 94820 Gedong",
     sumber: "Poster rasmi madrasah"
   },
   sumbangan: {
@@ -443,7 +472,7 @@ window.KANDUNGAN = {
     "Warna diambil daripada logo: hijau (bangunan), kuning (bintang lapan) dan biru (jaringan geometri).",
     "Corak bintang lapan bucu daripada logo digunakan sebagai motif hiasan — bukan imej janaan yang menyerupai bangunan atau pelajar sebenar.",
     "Nama paparan menggunakan ejaan rekod institusi “An Nur” sementara menunggu keputusan pengurusan.",
-    "Lokasi dan pin peta mengikut penyenaraian Google Maps (dipilih pengguna, 22 Okt 2026). Telefon, e-mel dan WhatsApp masih ditahan.",
+    "Lokasi dan pin peta mengikut penyenaraian Google Maps (dipilih pengguna, 22 Okt 2026). Alamat dan telefon kini mengikut poster pengambilan madrasah (12 Nov 2026); e-mel dan WhatsApp masih ditahan.",
     "Tahun 2026 bagi catatan Facebook telah disahkan pengurusan.",
     "Laman statik (HTML, CSS, JavaScript) tanpa langkah binaan — boleh dibuka terus dari folder atau dihos di mana-mana pelayan statik."
   ],

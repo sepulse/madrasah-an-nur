@@ -431,51 +431,68 @@
     const fSurau = K.foto["foto-surau"];
     const hebahan = K.hebahan && K.hebahan.aktif ? K.hebahan : null;
 
-    const panel = [
-      { tab: "Hafazan Al-Quran", warna: "var(--hijau-900)", t: teras[0],
-        blok: [
-          { tajuk: "Al-Quran", teks: "Ujian al-Quran dalaman" },
-          { tajuk: "Hafazan", teks: "Ujian hafazan dalaman" },
-          { tajuk: "10 juzuk", teks: "Pelajar tamat hafazan, Okt 2026" }
-        ] },
-      { tab: "Pengajian Agama", warna: "var(--biru-900)", t: teras[1],
-        blok: [
-          { tajuk: "5 bidang", teks: "Tasawuf, feqah, sirah, hadith, tauhid" },
-          { tajuk: "Fardu ain", teks: "Pentaksiran dalaman" },
-          { tajuk: "Melayu", teks: "Bahasa pengantar" }
-        ] },
-      { tab: "Kokurikulum", warna: "var(--hijau-700)", t: teras[3],
-        blok: [
-          { tajuk: "Qasidah", teks: "Kumpulan Sautun Nur" },
-          { tajuk: "Futsal", teks: "Sukan pelajar" },
-          { tajuk: "Tilawah", teks: "Persembahan peringkat Bahagian Samarahan" }
-        ] },
-      { tab: "Kemudahan", warna: "var(--biru-700)",
-        t: { tajuk: "Kemudahan", teks: "Profil institusi merekodkan kemudahan pembelajaran, ibadah dan asrama di kawasan madrasah.", status: kemudahan.status, sumber: kemudahan.sumber, catatan: kemudahan.catatan },
-        blok: [
-          { tajuk: "Pembelajaran", teks: "Bilik kelas (2), perpustakaan, bilik mesyuarat" },
-          { tajuk: "Ibadah", teks: "Surau dan tempat wuduk", foto: boleh(fSurau) ? fSurau : null },
-          { tajuk: "Asrama", teks: "Asrama lelaki, dewan makan / kantin" }
-        ] },
-      { tab: "Rekod Pendaftaran", warna: "var(--hijau-950)",
-        t: { tajuk: "Rekod Pendaftaran", teks: "Disenaraikan dalam senarai IPIP JAIS sebagai tahfiz swasta, dan dalam KISWA dengan nombor rekod MIS-IPIP-49 berstatus Sementara.", status: "rasmi", sumber: ["kiswaSenarai", "jais"],
-          catatan: "Jangan tulis sebagai pendaftaran kekal atau diiktiraf sepenuhnya. Semak surat kelulusan semasa." },
-        blok: [
-          { tajuk: "JAIS", teks: "Senarai IPIP · tahfiz swasta" },
-          { tajuk: "MIS-IPIP-49", teks: "Nombor rekod KISWA" },
-          { tajuk: "Sementara", teks: "Status dalam KISWA" }
-        ] }
-    ];
+    const khatMengenali = `<span class="mengenali__khat arab" lang="ar" aria-hidden="true">النور</span>`;
+    const kepalaMengenali = `<h2 class="mengenali__judul" id="mengenali-judul"><span class="mengenali__label">Mengenali</span><span class="mengenali__nama"><span class="garis">An</span> Nur</span></h2>`;
+    const aktHafazan = K.aktiviti.find((a) => a.id === "hafazan-10-juzuk");
+    const rekod = { status: "rasmi", sumber: ["kiswaSenarai", "jais"],
+      catatan: "Jangan tulis sebagai pendaftaran kekal atau diiktiraf sepenuhnya. Semak surat kelulusan semasa." };
 
-    const fakta = [
-      { nilai: "MIS-IPIP-49", label: "No. rekod KISWA", status: "rasmi", sumber: ["kiswaSenarai"] },
-      { nilai: "Sementara", label: "Status pendaftaran dalam KISWA", status: "rasmi", sumber: ["kiswaSenarai"] },
-      { nilai: "3", label: "Peringkat dalam rekod", kecil: "Rendah, menengah, lepasan SPM", status: "rasmi", sumber: ["kiswaSenarai"] },
-      { nilai: "5", label: "Bidang pengajian agama", kecil: "Tasawuf, feqah, sirah, hadith, tauhid", status: "rasmi", sumber: ["kiswaProfil"] },
-      { nilai: "Melayu", label: "Bahasa pengantar", status: "rasmi", sumber: ["kiswaProfil"] },
-      { nilai: "Samarahan", label: "Bahagian", kecil: "Daerah Simunjan, mukim Gedong", status: "rasmi", sumber: ["kiswaProfil"] },
-      { nilai: "2015", label: "Tahun penubuhan", kecil: "Menurut direktori sekunder", status: "sekunder", sumber: ["eduagama"], catatan: "Rekod asal SIMPENI/JAKIM belum disemak." }
-    ].filter(boleh);
+    function mengenaliBento() {
+      const agama = K.pengajian.teras[1];
+      const koko = K.pengajian.teras[3];
+      return `
+    <section class="mengenali corak atas-gelap" aria-labelledby="mengenali-judul">
+      ${khatMengenali}
+      <div class="bekas">
+        ${kepalaMengenali}
+        <div class="bento">
+          <article class="bento__petak bento__petak--sorot">
+            <h3 class="bento__label">Hafazan Al-Quran</h3>
+            <p class="bento__angka"><span>10</span> juzuk</p>
+            <p class="bento__teks">Seorang pelajar kelas sepenuh masa tamat hafazan 10 juzuk, Oktober 2026.</p>
+            ${boleh(aktHafazan) ? `<div>${lencana(aktHafazan)}</div>${nota(aktHafazan.had)}` : ""}
+            <p class="bento__kaki">Pentaksiran dalaman: ujian al-Quran dan ujian hafazan. ${lencana(teras[0])}</p>
+          </article>
+          <article class="bento__petak bento__petak--agama">
+            <h3 class="bento__label">Pengajian Agama</h3>
+            <p class="bento__tajuk">5 bidang pengajian</p>
+            <ul class="bento__bidang" role="list">${["Tasawuf", "Feqah", "Sirah", "Hadith", "Tauhid"].map((b) => `<li>${b}</li>`).join("")}</ul>
+            <dl class="bento__meta">
+              <div><dt>Fardu ain</dt><dd>Pentaksiran dalaman</dd></div>
+              <div><dt>Bahasa pengantar</dt><dd>Melayu</dd></div>
+            </dl>
+            <div>${lencana(agama)}</div>
+          </article>
+          <article class="bento__petak bento__petak--kemudahan">
+            ${boleh(fSurau) ? `<img class="bento__foto" src="${esc(fSurau.fail)}" alt=""${dimensi(fSurau)} loading="lazy">` : ""}
+            <h3 class="bento__label">Kemudahan</h3>
+            <ul class="bento__senarai" role="list">
+              <li><strong>Pembelajaran</strong> Bilik kelas (2), perpustakaan, bilik mesyuarat</li>
+              <li><strong>Ibadah</strong> Surau dan tempat wuduk</li>
+              <li><strong>Asrama</strong> Asrama lelaki, dewan makan / kantin</li>
+            </ul>
+            <div>${lencana(kemudahan)}</div>${nota(kemudahan.catatan)}
+          </article>
+          <article class="bento__petak bento__petak--koko">
+            <h3 class="bento__label">Kokurikulum</h3>
+            <p class="bento__tajuk">Qasidah Sautun Nur</p>
+            <p class="bento__teks">Persembahan dalam majlis tilawah peringkat Bahagian Samarahan.</p>
+            <p class="bento__tag">Qasidah <span aria-hidden="true">·</span> Futsal</p>
+            <div>${lencana(koko)}</div>
+          </article>
+          <div class="bento__rekod">
+            <h3 class="bento__label">Rekod pendaftaran</h3>
+            <dl>
+              <div><dt>JAIS</dt><dd>Senarai IPIP, tahfiz swasta</dd></div>
+              <div><dt>KISWA</dt><dd>No. rekod MIS-IPIP-49</dd></div>
+              <div><dt>Status</dt><dd>Sementara</dd></div>
+            </dl>
+            <div>${lencana(rekod)}</div>${nota(rekod.catatan)}
+          </div>
+        </div>
+      </div>
+    </section>`;
+    }
 
     return `
     <section class="hero" aria-labelledby="hero-judul">
@@ -527,30 +544,7 @@
       </div>
     </section>
 
-    <section class="mengenali corak atas-gelap" aria-labelledby="mengenali-judul" style="--latar:${panel[0].warna}">
-      <span class="mengenali__khat arab" lang="ar" aria-hidden="true">النور</span>
-      <div class="bekas">
-        <h2 class="mengenali__judul" id="mengenali-judul"><span class="mengenali__label">Mengenali</span><span class="mengenali__nama"><span class="garis">An</span> Nur</span></h2>
-        <div class="tab-bar" role="tablist" aria-label="Mengenali An Nur">
-          ${panel.map((p, i) => `<button type="button" role="tab" id="tab-${i}" aria-controls="panel-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${esc(p.tab)}</button>`).join("")}
-        </div>
-        ${panel.map((p, i) => `
-          <div class="mengenali__panel" role="tabpanel" id="panel-${i}" aria-labelledby="tab-${i}" tabindex="0" ${i ? "hidden" : ""} data-warna="${p.warna}">
-            <div>
-              <h3>${esc(p.t.tajuk)}</h3>
-              <p>${esc(p.t.teks)}</p>
-              <div>${lencana(p.t)}</div>
-              ${nota(p.t.catatan || p.t.tambahan)}
-            </div>
-            <div class="panel-blok">${p.blok.map((b, j) => `<div class="panel-blok__item">
-              ${b.foto ? `<img class="panel-blok__foto" src="${esc(b.foto.fail)}" alt=""${dimensi(b.foto)} loading="lazy">` : ""}
-              ${bintangHiasan()}
-              <div><span class="kad-peringkat__no">0${j + 1}</span><strong>${esc(b.tajuk)}</strong><span>${esc(b.teks)}</span></div>
-              <span class="kad-peringkat__garis"></span>
-            </div>`).join("")}</div>
-          </div>`).join("")}
-      </div>
-    </section>
+    ${mengenaliBento()}
 
     <section class="seksyen">
       <div class="bekas">
@@ -563,17 +557,7 @@
       </div>
     </section>
 
-    <section class="seksyen seksyen--krim corak--gelap">
-      <div class="bekas">
-        <div class="sepintas-kepala muncul"><p class="gergasi" aria-hidden="true">An Nur</p><h2 class="jalur">Sepintas Lalu</h2></div>
-        <div class="grid-fakta">
-          ${fakta.map((f) => `<div class="fakta muncul"><span class="fakta__nilai">${esc(f.nilai)}</span><span class="fakta__label">${esc(f.label)}${f.kecil ? `<small>${esc(f.kecil)}</small>` : ""}<br>${lencana(f)}${nota(f.catatan)}</span></div>`).join("")}
-        </div>
-        ${draf ? `<p style="margin-top:24px;font-size:14px;color:var(--teks-lembut)">Angka di atas ialah butiran rekod portal, bukan statistik pelajar atau graduan.</p>` : ""}
-      </div>
-    </section>
-
-    ${aktiviti.length ? `<section class="seksyen" id="terkini">
+    ${aktiviti.length ? `<section class="seksyen seksyen--krim corak--gelap" id="terkini">
       <div class="bekas">
         <div class="kepala-seksyen">
           <div><span class="label-atas">Aktiviti & berita</span><h2 class="tajuk-seksyen">Terkini dari <span class="tajuk-sorot">madrasah</span></h2></div>
@@ -1154,32 +1138,6 @@
     };
     set(kurang);
     btn.addEventListener("click", () => set(!ticker.classList.contains("jeda")));
-  }
-
-  // Tab "Mengenali An Nur"
-  const senaraiTab = $$('.tab-bar [role="tab"]');
-  if (senaraiTab.length) {
-    const seksyen = $(".mengenali");
-    const pilih = (i, fokus) => {
-      senaraiTab.forEach((t, j) => {
-        const aktif = i === j;
-        t.setAttribute("aria-selected", String(aktif));
-        t.tabIndex = aktif ? 0 : -1;
-        $("#panel-" + j).hidden = !aktif;
-      });
-      seksyen.style.setProperty("--latar", $("#panel-" + i).dataset.warna);
-      if (fokus) senaraiTab[i].focus();
-    };
-    senaraiTab.forEach((t, i) => {
-      t.addEventListener("click", () => pilih(i));
-      t.addEventListener("keydown", (e) => {
-        const n = senaraiTab.length;
-        if (e.key === "ArrowRight") { e.preventDefault(); pilih((i + 1) % n, true); }
-        if (e.key === "ArrowLeft") { e.preventDefault(); pilih((i - 1 + n) % n, true); }
-        if (e.key === "Home") { e.preventDefault(); pilih(0, true); }
-        if (e.key === "End") { e.preventDefault(); pilih(n - 1, true); }
-      });
-    });
   }
 
   // Penapis aktiviti

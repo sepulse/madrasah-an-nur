@@ -294,7 +294,7 @@ a.lencana:hover { filter: brightness(.9); }
 .hero__siluet .masjid { position: absolute; left: 50%; bottom: 62px; width: min(440px, 70vw); transform: translateX(-50%); }
 @media (max-width: 720px) {
   .hero__bingkai { inset: calc(var(--tinggi-utiliti) + var(--tinggi-kepala) + 12px) 12px 120px; }
-  .hero__isi { padding-bottom: 170px; }
+  .hero__isi { padding-bottom: 200px; }
   .hero__kapsyen { display: none; }
   .hero__tatal { bottom: 132px; }
   .hero__siluet .gelombang { height: 60px; }

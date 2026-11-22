@@ -428,6 +428,7 @@
     const teras = K.pengajian.teras;
     const kemudahan = K.kemudahan;
     const fSurau = K.foto["foto-surau"];
+    const hebahan = K.hebahan && K.hebahan.aktif ? K.hebahan : null;
 
     const panel = [
       { tab: "Hafazan Al-Quran", warna: "var(--hijau-900)", t: teras[0],
@@ -489,11 +490,12 @@
         <div>${lencana(K.identiti.nama)}</div>
         <p class="hero__lokasi">${ikon("lokasi")} ${esc(lokasi)} · Bahagian Samarahan</p>
         <div class="hero__aksi">
-          <a class="btn btn--kuning" href="pengajian.html">Lihat pengajian ${ikon("anakPanah")}</a>
+          ${hebahan ? `<a class="btn btn--kuning" href="#hebahan">Pengambilan ${esc(hebahan.sesi.replace(/^Sesi\s+/i, ""))} dibuka ${ikon("anakPanah")}</a>` : ""}
+          <a class="btn ${hebahan ? "btn--garis-putih" : "btn--kuning"}" href="pengajian.html">Lihat pengajian ${ikon("anakPanah")}</a>
           <a class="btn btn--garis-putih" href="${esc(fb)}" target="_blank" rel="noopener">${ikon("facebook")} Facebook madrasah<span class="sr-only"> (pautan luar)</span></a>
         </div>
       </div>
-      <a class="hero__tatal" href="#kenali" aria-label="Tatal ke bawah">${ikon("bawah")}</a>
+      <a class="hero__tatal" href="${hebahan ? "#hebahan" : "#kenali"}" aria-label="Tatal ke bawah">${ikon("bawah")}</a>
       <div class="hero__siluet" aria-hidden="true">${MASJID}${GELOMBANG}</div>
     </section>
 
@@ -504,6 +506,8 @@
       </ul></div>
       <button type="button" class="ticker__jeda" aria-label="Jeda tatalan">${ikon("jeda")}</button>
     </section>` : ""}
+
+    ${hebahanRingkas()}
 
     <section class="seksyen" id="kenali">
       <div class="bekas pengenalan">
@@ -521,8 +525,6 @@
         </div>
       </div>
     </section>
-
-    ${hebahanRingkas()}
 
     <section class="mengenali corak atas-gelap" aria-labelledby="mengenali-judul" style="--latar:${panel[0].warna}">
       <span class="mengenali__khat arab" lang="ar" aria-hidden="true">النور</span>

@@ -227,7 +227,7 @@ window.KANDUNGAN = {
   foto: {
     // Latar hero beranda — dari album Facebook madrasah, belum disahkan pengurusan secara khusus.
     "foto-bangunan": {
-      fail: "assets/img/foto/foto-bangunan-madrasah.jpg",
+      fail: "assets/img/foto/foto-bangunan-madrasah.webp", w: 1600, h: 1200,
       alt: "Bangunan dua tingkat madrasah berwarna putih dengan balkoni berpanel kerawang bintang lapan, dilihat dari bawah dengan langit biru.",
       kapsyen: "Bangunan Madrasah Tahfiz An-Nur Gedong.",
       status: "facebook", sumber: ["fotoBangunan"],
@@ -235,7 +235,7 @@ window.KANDUNGAN = {
     },
     // Slaid kedua hero beranda — pelajar dilihat dari jauh/belakang; wajah tidak dikenal pasti.
     "foto-pelajar": {
-      fail: "assets/img/foto/foto-pelajar-mengaji.jpg",
+      fail: "assets/img/foto/foto-pelajar-mengaji.webp", w: 1600, h: 1200,
       alt: "Pelajar berpakaian putih dan berserban duduk bersila di ruang surau madrasah menghadap guru yang mengetuai majlis bacaan.",
       kapsyen: "Pelajar mengikuti majlis bacaan di surau madrasah.",
       status: "facebook", sumber: ["fotoPelajar"],
@@ -243,21 +243,21 @@ window.KANDUNGAN = {
     },
     // Foto disahkan pengurusan untuk penerbitan.
     "foto-maulid": {
-      fail: "assets/img/foto/foto-majlis-maulid.jpg",
+      fail: "assets/img/foto/foto-majlis-maulid.webp", w: 1600, h: 1200,
       alt: "Peserta berkopiah dan berserban putih duduk mengikuti majlis di ruang surau madrasah, dengan rak buku dan ruang hadapan berwarna hijau kuning.",
       kapsyen: "Suasana majlis maulid yang dikongsikan oleh Madrasah Tahfiz An-Nur Gedong, 8 Oktober 2026.",
       sumber: ["fotoMaulid"], diluluskan: true,
       catatan: "Jangan namakan individu."
     },
     "foto-bomba": {
-      fail: "assets/img/foto/foto-lawatan-bomba.jpg",
+      fail: "assets/img/foto/foto-lawatan-bomba.webp", w: 1600, h: 1317,
       alt: "Lima orang bergambar bersama di pintu masuk bangunan madrasah, termasuk pegawai bomba beruniform.",
       kapsyen: "Lawatan pemeriksaan keselamatan dan bangunan oleh pihak bomba, 14 Oktober 2026.",
       sumber: ["fotoBomba"], diluluskan: true,
       catatan: "Bukan bukti sijil atau kelulusan keselamatan."
     },
     "foto-surau": {
-      fail: "assets/img/foto/foto-pemeriksaan-ruang-surau.jpg",
+      fail: "assets/img/foto/foto-pemeriksaan-ruang-surau.webp", w: 1536, h: 2048,
       alt: "Pegawai bomba memeriksa peralatan di siling sebuah ruang berkarpet dengan tiang hijau muda.",
       kapsyen: "Pemeriksaan ruang berkarpet di madrasah oleh pihak bomba, 14 Oktober 2026.",
       sumber: ["fotoRuang"], diluluskan: true,

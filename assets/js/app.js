@@ -173,6 +173,10 @@
   const nama = K.identiti.nama.nilai;
   const fb = K.hubungi.facebook.nilai;
   const lokasi = K.identiti.lokasiUmum.nilai;
+  // Dimensi asal foto (w/h dalam kandungan.js) supaya susun atur tidak melompat semasa imej dimuat
+  function dimensi(f) {
+    return f && f.w && f.h ? ` width="${f.w}" height="${f.h}"` : "";
+  }
 
   function binaBarDraf() {
     if (modAsal !== "draf") return "";
@@ -242,7 +246,7 @@
           <div class="kaki__atas-baris">
             <div>
               <a class="kaki__jenama" href="index.html">
-                <img src="${esc(K.tetapan.logo)}" alt="Logo ${esc(nama)}" loading="lazy">
+                <img src="${esc(K.tetapan.logo)}" alt="Logo ${esc(nama)}" width="88" height="88" loading="lazy">
                 <span class="kaki__nama"><span class="kaki__nama-kecil">Madrasah Tahfiz</span><span class="kaki__nama-besar">An Nur Gedong</span></span>
               </a>
               ${lencana(K.identiti.nama)}
@@ -293,8 +297,9 @@
   function kadAktiviti(a) {
     const f = a.foto && K.foto[a.foto];
     const media = f && boleh(f)
-      ? `<img src="${esc(f.fail)}" alt="${esc(f.alt)}" loading="lazy">`
+      ? `<img src="${esc(f.fail)}" alt="${esc(f.alt)}"${dimensi(f)} loading="lazy">`
       : `<div class="kad-aktiviti__corak corak">${ikon(a.ikon || "bintang")}</div>`;
+    const sumber = pautanSumber(a);
     return `<article class="kad-aktiviti muncul" id="${esc(a.id || "")}" data-jenis="${esc(a.jenis || "madrasah")}">
       <div class="kad-aktiviti__media">${media}${a.tarikhPenuh ? `<span class="kad-aktiviti__tarikh">${esc(a.tarikhPenuh)}</span>` : tarikhAktiviti(a)}</div>
       <div class="kad-aktiviti__isi">
@@ -303,7 +308,7 @@
         <p>${esc(a.ringkasan)}</p>
         ${draf && a.had ? `<p class="kad-aktiviti__had">${esc(a.had)}</p>` : ""}
         ${nota(a.catatan)}
-        ${pautanSumber(a)}
+        ${sumber ? `<div class="kad-aktiviti__kaki">${sumber}</div>` : ""}
       </div>
     </article>`;
   }
@@ -331,7 +336,7 @@
     const f = K.foto[id];
     if (!boleh(f)) return "";
     return `<figure class="foto-galeri ${kelas || ""} muncul">
-      <button type="button" data-lampu="${esc(id)}" aria-label="Besarkan foto: ${esc(f.kapsyen)}"><img src="${esc(f.fail)}" alt="${esc(f.alt)}" loading="lazy"></button>
+      <button type="button" data-lampu="${esc(id)}" aria-label="Besarkan foto: ${esc(f.kapsyen)}"><img src="${esc(f.fail)}" alt="${esc(f.alt)}"${dimensi(f)} loading="lazy"></button>
       <figcaption>${esc(f.kapsyen)}</figcaption>
     </figure>`;
   }
@@ -447,7 +452,7 @@
         t: { tajuk: "Kemudahan", teks: "Profil institusi merekodkan kemudahan pembelajaran, ibadah dan asrama di kawasan madrasah.", status: kemudahan.status, sumber: kemudahan.sumber, catatan: kemudahan.catatan },
         blok: [
           { tajuk: "Pembelajaran", teks: "Bilik kelas (2), perpustakaan, bilik mesyuarat" },
-          { tajuk: "Ibadah", teks: "Surau dan tempat wuduk", foto: boleh(fSurau) ? fSurau.fail : "" },
+          { tajuk: "Ibadah", teks: "Surau dan tempat wuduk", foto: boleh(fSurau) ? fSurau : null },
           { tajuk: "Asrama", teks: "Asrama lelaki, dewan makan / kantin" }
         ] },
       { tab: "Rekod Pendaftaran", warna: "var(--hijau-950)",
@@ -472,7 +477,7 @@
 
     return `
     <section class="hero" aria-labelledby="hero-judul">
-      <div class="hero__latar ${fHero.length ? "" : "corak"}">${fHero.map((f, i) => `<img src="${esc(f.fail)}" alt=""${i ? ' decoding="async"' : ' fetchpriority="high" class="aktif zum"'}>`).join("")}</div>
+      <div class="hero__latar ${fHero.length ? "" : "corak"}">${fHero.map((f, i) => `<img src="${esc(f.fail)}" alt=""${dimensi(f)}${i ? ' decoding="async"' : ' fetchpriority="high" class="aktif zum"'}>`).join("")}</div>
       <div class="hero__bingkai" aria-hidden="true"></div>
       <div class="hero__isi">
         <p class="hero__arab arab" lang="ar">${esc(K.identiti.namaArab)}</p>
@@ -535,7 +540,7 @@
               ${nota(p.t.catatan || p.t.tambahan)}
             </div>
             <div class="panel-blok">${p.blok.map((b, j) => `<div class="panel-blok__item">
-              ${b.foto ? `<img class="panel-blok__foto" src="${esc(b.foto)}" alt="" loading="lazy">` : ""}
+              ${b.foto ? `<img class="panel-blok__foto" src="${esc(b.foto.fail)}" alt=""${dimensi(b.foto)} loading="lazy">` : ""}
               ${bintangHiasan()}
               <div><span class="kad-peringkat__no">0${j + 1}</span><strong>${esc(b.tajuk)}</strong><span>${esc(b.teks)}</span></div>
               <span class="kad-peringkat__garis"></span>
@@ -608,14 +613,14 @@
     const profil = K.profil.filter(boleh);
     const pengurusan = K.pengurusan.senarai.filter(boleh);
     const projek = K.sumbangan.projek;
-    return heroHalaman("Tentang <em>Kami</em>", "Profil institusi berdasarkan rekod yang tersedia. Bahagian sejarah dan pengurusan akan dipaparkan selepas disahkan.", "Tentang Kami", K.identiti.namaArab) + `
+    return heroHalaman("Tentang <em>Kami</em>", "Profil institusi berdasarkan rekod yang tersedia. Bahagian sejarah akan dipaparkan selepas disahkan.", "Tentang Kami", K.identiti.namaArab) + `
     <div class="seksyen"><div class="bekas dua-lajur">
       <aside class="dua-lajur__sisi">
         <span class="label-atas">Profil</span>
         <h2>${esc(nama)}</h2>
         <p style="color:var(--teks-lembut)">${esc(lokasi)} · Bahagian Samarahan</p>
         ${lencana(K.identiti.nama)}${nota(K.identiti.nama.catatan)}
-        <img src="${esc(K.tetapan.logo)}" alt="Logo ${esc(nama)}: bintang lapan kuning dengan bangunan hijau, jaringan geometri biru dan khat nama madrasah." style="width:200px;margin-top:24px">
+        <img src="${esc(K.tetapan.logo)}" alt="Logo ${esc(nama)}: bintang lapan kuning dengan bangunan hijau, jaringan geometri biru dan khat nama madrasah." width="200" height="200" style="width:200px;height:auto;margin-top:24px">
         ${nota(K.tetapan.logoCatatan)}
       </aside>
       <div>
@@ -1004,11 +1009,26 @@
     </div></div>`;
   }
 
+  /* ---------------- Halaman: 404 ---------------- */
+  function halaman404() {
+    return heroHalaman("Halaman <em>tidak ditemui</em>", "Maaf, halaman yang anda cari tiada atau telah dipindahkan.", "404") + `
+    <div class="seksyen"><div class="bekas">
+      ${notis("", "maklumat", "Pautan tidak ditemui", `<p>Sila kembali ke beranda atau pilih halaman di bawah.</p>
+        <div class="hero__aksi">
+          <a class="btn btn--hijau" href="index.html">${ikon("rumah")} Kembali ke Beranda</a>
+          <a class="btn btn--garis" href="kemasukan.html">Kemasukan</a>
+          <a class="btn btn--garis" href="hubungi.html">Hubungi</a>
+        </div>`)}
+    </div></div>`;
+  }
+
   /* ---------------- Pasang ---------------- */
-  const PEMBINA = { beranda, tentang, pengajian, aktiviti, galeri, kemasukan, "daftar-minat": daftarMinat, sumbangan, hubungi, semakan };
+  const PEMBINA = { beranda, tentang, pengajian, aktiviti, galeri, kemasukan, "daftar-minat": daftarMinat, sumbangan, hubungi, semakan, "404": halaman404 };
   $("#kepala").innerHTML = binaKepala();
   $("#utama").innerHTML = (PEMBINA[halaman] || beranda)();
   $("#kaki").innerHTML = binaKaki();
+  // 404.html memakai <base href="/">: pautan #anchor perlu laluan semasa supaya kekal dalam halaman ini
+  if (halaman === "404") $$('a[href^="#"]').forEach((a) => a.setAttribute("href", location.pathname + a.getAttribute("href")));
   // Kotak lampu foto dikongsi: dijana pada mana-mana halaman yang ada butang besarkan foto
   if ($("[data-lampu]")) {
     document.body.insertAdjacentHTML("beforeend", `<div class="kotak-lampu" role="dialog" aria-modal="true" aria-label="Paparan foto">
@@ -1196,10 +1216,18 @@
       mesej.innerHTML = html;
       mesej.hidden = false;
     }
+    // Tanda medan yang salah (aria-invalid) dan buang tanda apabila pengguna membetulkannya
+    const medanBorang = $$("input:not([type=hidden]), select, textarea", f);
+    const tandaSalah = () => medanBorang.forEach((m) => {
+      if (m.checkValidity()) m.removeAttribute("aria-invalid"); else m.setAttribute("aria-invalid", "true");
+    });
+    f.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
+    f.addEventListener("change", (e) => e.target.removeAttribute("aria-invalid"));
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const tel = f.elements.telefon;
       tel.setCustomValidity(/^[0-9+\-\s()]{9,20}$/.test(tel.value.trim()) || !tel.value ? "" : "Nombor telefon tidak sah");
+      tandaSalah();
       if (!f.checkValidity()) {
         const salah = $(":invalid:not(fieldset)", f);
         papar("ralat", salah === tel && tel.value

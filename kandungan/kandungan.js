@@ -40,6 +40,10 @@ window.KANDUNGAN = {
     kiswaSenarai: { nama: "Senarai IPIP KISWA", jenis: "rasmi", url: "https://kiswa.sarawak.gov.my/kiswa/pddk/ipip/list_ajax/?order_by=&page=3&search_district=&search_division=&search_mukim=&search_txt=&sort=" },
     kiswaProfil: { nama: "Profil institusi KISWA", jenis: "rasmi", url: "https://kiswa.sarawak.gov.my/kiswa/pddk/ipip/p_view/V2VJSzVRUnFvdWhRWDJ3M1R3Slpmdz09Ojr08e2NEEillXm0Q0sz37EV" },
     eduagama: { nama: "Direktori EduAgama", jenis: "sekunder", url: "https://eduagama.my/sekolah/madrasah-tahfiz-an-nur-gedong-samarahan/" },
+    fbUjianAkhir: { nama: "Facebook madrasah — Ujian Akhir Tahun 2026", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/posts/pfbid0t4nAhNvprSHF24q3ayH9ziZRGsaUiZyoDXCJGDD6T9pXMwVm6pFPr7SyULghDp7fl" },
+    fbMaulidMingguan: { nama: "Facebook madrasah — Maulid Mingguan", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/posts/pfbid0DSE15SnaRT7n6YSvFsrKdw12L24BJci5YvkHDoTHHse2hqrgVqn2zftTts1MA6DXl" },
+    fbYasin: { nama: "Facebook madrasah — Majlis Bacaan Yasin 7 Mubin", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/posts/pfbid02yjcNHdBAaXF6ApB8A85GKb6zVUNVRRSQvxfd9qVtoiAPqbMDzgrt8zhAos2Q43cnl" },
+    fbKesihatan: { nama: "Facebook madrasah — pemeriksaan kesihatan dan kebersihan", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/posts/pfbid02wz9ufM2Y87WPuJ1FyGt4oSSKYmanXk1Z8tjUHz1p7sA9mtHBtXpDdXgb4GZo4Zmrl" },
     fbBomba: { nama: "Catatan Facebook — pemeriksaan bomba", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/posts/pfbid02XtnyqF7J1gPsVQbNsmsfBXHg1KYzMWya4tBWa6knWAn5RRfaayxxn1LwH6KL9WLzl" },
     fbHafazan: { nama: "Catatan Facebook — hafazan 10 juzuk", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/posts/pfbid0bvqBDYmP6nvGebMpmffA6U6ChFR9i1QF9h3nst7qJ7DofjYck9iPikn5dAL9QBc7l" },
     fbBacaan: { nama: "Catatan Facebook — bacaan Al-Kahfi", jenis: "facebook", url: "https://www.facebook.com/asia.zalnirah/posts/pfbid0KvSFzfmH2f7xdK3Frg7pEhsbG5qKVFQkHnx9yvnoUZ1Uuv3qWbvE8i8gSWNk5gAdl" },
@@ -170,6 +174,24 @@ window.KANDUNGAN = {
   /* AKTIVITI (Facebook) — tahun 2026 disahkan pengurusan */
   /* ------------------------------------------------------------------ */
   aktiviti: [
+    { id: "ujian-akhir-2026", tarikh: "20 Nov", tahun: "2026", tahunDisahkan: true,
+      tajuk: "Ujian Akhir Tahun 2026 MTANG",
+      ringkasan: "Ujian Akhir Tahun 2026 berlangsung pada 16 hingga 20 November 2026, Isnin hingga Jumaat, 5.00 petang hingga 9.00 malam. Ujian Fardu Ain Kelas Kitab diadakan pada 16 hingga 18 November: Tauhid pada Isnin, Feqah pada Selasa dan Tasawwuf pada Rabu.",
+      foto: "foto-ujian-akhir-2026", ikon: "kitab", status: "facebook", sumber: ["fbUjianAkhir"] },
+    { id: "maulid-mingguan", tarikh: "12 Nov", tahun: "2026", tahunDisahkan: true,
+      tajuk: "Maulid Mingguan setiap Khamis",
+      ringkasan: "Maulid Mingguan diadakan setiap Khamis selepas Maghrib hingga selesai di Surau An-Nur MTANG. Aturcara tentatif mengikut poster: solat Maghrib berjemaah, bacaan Maulid (Ad Dhiya’ulami), qasidah, tazkirah, solat Isyak dan jamuan.",
+      had: "Aturcara tentatif mengikut poster madrasah.",
+      foto: "poster-maulid-mingguan", ikon: "bintang", status: "facebook", sumber: ["fbMaulidMingguan"] },
+    { id: "bacaan-yasin-7-mubin", tarikh: "5 Nov", tahun: "2026", tahunDisahkan: true,
+      tajuk: "Majlis Bacaan Yasin 7 Mubin bersama Taman Elmu",
+      ringkasan: "Majlis Bacaan Yasin 7 Mubin diadakan bersama rombongan Pusat Pengajian Taman Elmu Kuching yang tiba dengan dua bas, di madrasah pada 3 November 2026.",
+      foto: "foto-yasin-7-mubin", ikon: "quran", status: "facebook", sumber: ["fbYasin"] },
+    { id: "pemeriksaan-kesihatan", tarikh: "5 Nov", tahun: "2026", tahunDisahkan: true,
+      tajuk: "Pemeriksaan kesihatan dan kebersihan",
+      ringkasan: "Pemeriksaan Kesihatan dan Kebersihan oleh Pejabat Kesihatan Simunjan dijalankan pada Khamis 22 Oktober 2026 untuk pembaharuan IPIP 2027.",
+      had: "Tidak membuktikan kelulusan atau pembaharuan telah diberikan.",
+      foto: "foto-pemeriksaan-kesihatan", ikon: "maklumat", status: "facebook", sumber: ["fbKesihatan"] },
     { id: "pemeriksaan-bomba", tarikh: "14 Okt", tahun: "2026", tahunDisahkan: true,
       tajuk: "Pemeriksaan keselamatan oleh Bomba",
       ringkasan: "Madrasah mengumumkan selesainya pemeriksaan keselamatan dan bangunan oleh Balai Bomba Siburan / Bomba Zon 2 Samarahan.",
@@ -255,6 +277,34 @@ window.KANDUNGAN = {
       kapsyen: "Lawatan pemeriksaan keselamatan dan bangunan oleh pihak bomba, 14 Oktober 2026.",
       sumber: ["fotoBomba"], diluluskan: true,
       catatan: "Bukan bukti sijil atau kelulusan keselamatan."
+    },
+    "foto-ujian-akhir-2026": {
+      fail: "assets/img/foto/foto-ujian-akhir-2026.webp", w: 1600, h: 1200,
+      alt: "Beberapa pelajar berpakaian putih dan berkopiah duduk bersila menulis di atas meja lipat biru di ruang surau berkarpet semasa ujian.",
+      kapsyen: "Suasana Ujian Akhir Tahun 2026 di madrasah, 16 hingga 20 November 2026.",
+      sumber: ["fbUjianAkhir"], diluluskan: true,
+      catatan: "Jangan namakan individu."
+    },
+    "poster-maulid-mingguan": {
+      fail: "assets/img/foto/poster-maulid-mingguan.webp", w: 1080, h: 720,
+      alt: "Poster Maulid Mingguan Madrasah Tahfiz An-Nur Gedong: setiap Khamis selepas Maghrib hingga selesai di Surau An-Nur MTANG, dengan aturcara tentatif dan gambar bangunan madrasah.",
+      kapsyen: "Poster Maulid Mingguan yang dikongsikan madrasah, 12 November 2026.",
+      sumber: ["fbMaulidMingguan"], diluluskan: true,
+      catatan: "Poster rasmi madrasah; aturcara tentatif."
+    },
+    "foto-yasin-7-mubin": {
+      fail: "assets/img/foto/foto-yasin-7-mubin.webp", w: 1280, h: 720,
+      alt: "Ramai peserta wanita berbaju gelap dan berselendang hijau duduk berkumpul beramai-ramai di ruang surau madrasah semasa majlis bacaan Yasin 7 Mubin.",
+      kapsyen: "Peserta Majlis Bacaan Yasin 7 Mubin bersama rombongan Taman Elmu, 3 November 2026.",
+      sumber: ["fbYasin"], diluluskan: true,
+      catatan: "Jangan namakan individu."
+    },
+    "foto-pemeriksaan-kesihatan": {
+      fail: "assets/img/foto/foto-pemeriksaan-kesihatan.webp", w: 1536, h: 1024,
+      alt: "Dua pegawai berpakaian seragam semak dokumen di meja rendah bersama seorang wanita bertudung di ruang pejabat, dengan carta dan sijil di dinding.",
+      kapsyen: "Pemeriksaan kesihatan dan kebersihan oleh Pejabat Kesihatan Simunjan, 22 Oktober 2026.",
+      sumber: ["fbKesihatan"], diluluskan: true,
+      catatan: "Bukan bukti kelulusan atau pembaharuan pendaftaran."
     },
     "foto-surau": {
       fail: "assets/img/foto/foto-pemeriksaan-ruang-surau.webp", w: 1536, h: 2048,

@@ -294,13 +294,13 @@
     return `<span class="kad-aktiviti__tarikh">${esc(a.tarikh)}${thn}</span>`;
   }
 
-  function kadAktiviti(a) {
+  function kadAktiviti(a, i) {
     const f = a.foto && K.foto[a.foto];
     const media = f && boleh(f)
       ? `<img src="${esc(f.fail)}" alt="${esc(f.alt)}"${dimensi(f)} loading="lazy">`
       : `<div class="kad-aktiviti__corak corak">${ikon(a.ikon || "bintang")}</div>`;
     const sumber = pautanSumber(a);
-    return `<article class="kad-aktiviti muncul" id="${esc(a.id || "")}" data-jenis="${esc(a.jenis || "madrasah")}">
+    return `<article class="kad-aktiviti muncul" id="${esc(a.id || "")}" data-jenis="${esc(a.jenis || "madrasah")}" style="--i:${(i || 0) % 3}">
       <div class="kad-aktiviti__media">${media}${f && f.kredit && boleh(f) ? `<span class="kad-aktiviti__kredit">${esc(f.kredit)}</span>` : ""}${a.tarikhPenuh ? `<span class="kad-aktiviti__tarikh">${esc(a.tarikhPenuh)}</span>` : tarikhAktiviti(a)}</div>
       <div class="kad-aktiviti__isi">
         <div>${lencana(a)}${f ? lencanaFoto(f) : ""}</div>
@@ -322,14 +322,21 @@
   }
 
   function garisMasa(senarai, menegak) {
-    return `<ol class="garis-masa ${menegak ? "garis-masa--menegak" : ""}">${senarai.filter(boleh).map((l) => `
-      <li class="muncul">
+    return `<ol class="garis-masa ${menegak ? "garis-masa--menegak" : ""}">${senarai.filter(boleh).map((l, i) => {
+      const f = !menegak && l.foto && K.foto[l.foto];
+      const gambar = f && boleh(f)
+        ? `<div class="garis-masa__foto"><img src="${esc(f.fail)}" alt="${esc(f.alt)}"${dimensi(f)} loading="lazy">${f.kredit ? `<span class="kad-aktiviti__kredit">${esc(f.kredit)}</span>` : ""}</div>`
+        : "";
+      return `
+      <li class="muncul" style="--i:${i}">
+        ${gambar}
         <time>${esc(l.tarikh)}</time>
         <p class="penerbit">${esc(l.penerbit)}</p>
         <p>${esc(l.ringkasan)}</p>
         ${nota(l.catatan)}
         ${sumberPertama(l).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">Baca di ${esc(s.nama)} ↗<span class="sr-only"> (pautan luar)</span></a>`).join("<br>")}
-      </li>`).join("")}</ol>`;
+      </li>`;
+    }).join("")}</ol>`;
   }
 
   function fotoFigura(id, kelas) {

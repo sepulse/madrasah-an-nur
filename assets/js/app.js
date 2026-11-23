@@ -612,7 +612,8 @@
       </aside>
       <div>
         <section class="blok">
-          <h2>Profil institusi</h2>
+          <span class="label-atas">Tentang kami</span>
+          <h2>Profil <span class="tajuk-sorot">institusi</span></h2>
           <p>Butiran daripada rekod JAIS dan KISWA.${draf ? " Rekod portal mungkin belum dikemas kini oleh penerbitnya." : ""}</p>
           <table class="jadual-fakta"><tbody>
             ${profil.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td><strong>${esc(r.nilai)}</strong><br>${lencana(r)}${nota(r.catatan)}</td></tr>`).join("")}
@@ -624,7 +625,8 @@
         </section>` : ""}
 
         ${boleh(K.sejarah) && K.sejarah.nilai ? `<section class="blok">
-          <h2>Sejarah penubuhan</h2>
+          <span class="label-atas">Tentang kami</span>
+          <h2>Sejarah <span class="tajuk-sorot">penubuhan</span></h2>
           <p>${esc(K.sejarah.nilai)}</p>
           <p style="color:var(--teks-lembut)">${esc(K.sejarah.atribusi)}</p>
           ${K.sejarah.perenggan.map((p) => `<p>${esc(p)}</p>`).join("")}
@@ -635,6 +637,7 @@
         </section>` : ""}
 
         ${pengurusan.length ? `<section class="blok">
+          <span class="label-atas">Tentang kami</span>
           <h2>Pengurusan</h2>
           <div class="pengurusan">${pengurusan.map((p) => `<figure class="profil-orang">
             ${p.foto ? `<img src="${esc(p.foto)}" alt="Potret ${esc(p.nama)}" width="600" height="987" loading="lazy">` : ""}
@@ -644,6 +647,7 @@
         </section>` : ""}
 
         ${boleh(projek) ? `<section class="blok">
+          <span class="label-atas">Tentang kami</span>
           <h2>${esc(projek.tajuk)}</h2>
           <p>${esc(projek.teks)}</p>${lencana(projek)}${nota(projek.catatan)}
         </section>` : ""}
@@ -653,7 +657,8 @@
         </section>` : ""}
 
         <section class="blok" id="liputan">
-          <h2>Liputan media</h2>
+          <span class="label-atas">Liputan luar</span>
+          <h2>Liputan <span class="tajuk-sorot">media</span></h2>
           <p>Ringkasan laporan luar yang menyebut madrasah. Baca laporan penuh di laman penerbit.</p>
           <div class="atas-gelap" style="background:var(--hijau-900);border-radius:var(--radius);padding:32px 28px 4px">${garisMasa(K.liputan, true)}</div>
           ${draf ? `<p style="margin-top:14px;font-size:14px;color:var(--teks-lembut)">${esc(K.liputanCatatan)}</p>` : ""}
@@ -683,13 +688,13 @@
       </section>
 
       <section class="blok">
-        <div class="kepala-seksyen" style="margin-bottom:28px"><div><span class="label-atas">Peringkat</span><h2 class="tajuk-seksyen">Peringkat dalam rekod portal</h2></div></div>
+        <div class="kepala-seksyen" style="margin-bottom:28px"><div><span class="label-atas">Peringkat</span><h2 class="tajuk-seksyen">Peringkat dalam rekod <span class="tajuk-sorot">portal</span></h2></div></div>
         <div class="peringkat">${p.peringkat.filter(boleh).map(kadPeringkat).join("")}</div>
         ${draf ? notis("", "maklumat", "", `<p>${esc(p.peringkatCatatan)} Butiran ini tidak membuktikan penawaran SPM, KSSM atau sijil kebangsaan.</p>`, 'style="margin-top:20px"') : ""}
       </section>
 
       <section class="blok" id="kemudahan">
-        <div class="kepala-seksyen" style="margin-bottom:28px"><div><span class="label-atas">Kemudahan</span><h2 class="tajuk-seksyen">Kemudahan di madrasah</h2></div></div>
+        <div class="kepala-seksyen" style="margin-bottom:28px"><div><span class="label-atas">Kemudahan</span><h2 class="tajuk-seksyen">Kemudahan di <span class="tajuk-sorot">madrasah</span></h2></div></div>
         <div class="susun-kemudahan">
           <div>
             <ul class="grid-kemudahan">${K.kemudahan.senarai.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
@@ -723,7 +728,7 @@
       </div>
       <h2 class="sr-only">Catatan madrasah</h2>
       <div class="grid-aktiviti" id="senarai-aktiviti">${ak.map(kadAktiviti).join("")}</div>
-      <h2 class="tajuk-seksyen" id="liputan" style="margin:72px 0 28px" data-kumpulan="media">Liputan media</h2>
+      <div class="kepala-seksyen" style="margin:72px 0 28px" data-kumpulan="media"><div><span class="label-atas">Liputan luar</span><h2 class="tajuk-seksyen" id="liputan">Liputan <span class="tajuk-sorot">media</span></h2></div></div>
       <div class="grid-aktiviti" data-kumpulan="media">${li.map(kadAktiviti).join("")}</div>
       ${draf ? `<p style="margin-top:18px;font-size:14px;color:var(--teks-lembut)" data-kumpulan="media">${esc(K.liputanCatatan)}</p>` : ""}
       <div class="blok" style="margin-top:56px">
@@ -748,6 +753,7 @@
       </section>` : ""}
 
       ${video.length ? `<section class="blok" style="margin-top:56px">
+        <span class="label-atas">Galeri</span>
         <h2>Video</h2>
         <p>Video madrasah dikongsikan di Facebook. ${draf ? "Tiada saluran YouTube rasmi ditemui setakat ini." : ""}</p>
         <div class="grid-hubungi">${video.map((v) => `<article class="kad-hubungi">
@@ -772,7 +778,8 @@
       </div>
 
       <section class="blok">
-        <h2>Peringkat dalam rekod</h2>
+        <span class="label-atas">Kemasukan</span>
+        <h2>Peringkat dalam <span class="tajuk-sorot">rekod</span></h2>
         <p>Peringkat yang disenaraikan dalam rekod portal.${draf ? " Penawaran semasa, umur dan tempoh pengajian akan disahkan pengurusan." : ""}</p>
         <div class="peringkat">${K.pengajian.peringkat.filter(boleh).map(kadPeringkat).join("")}</div>
       </section>
@@ -783,7 +790,8 @@
       </section>` : ""}
 
       <section class="blok" id="borang">
-        <h2>Daftar minat &amp; pertanyaan</h2>
+        <span class="label-atas">Kemasukan</span>
+        <h2>Daftar minat &amp; <span class="tajuk-sorot">pertanyaan</span></h2>
         <p>Untuk pengambilan pelajar baharu, isi borang daftar minat. Untuk soalan lain, hubungi ${esc(K.hebahan.telefonPeranan)} di <a href="${esc(K.hebahan.telefonHref)}">${esc(K.hebahan.telefon)}</a>.</p>
         <div class="hero__aksi">
           <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>

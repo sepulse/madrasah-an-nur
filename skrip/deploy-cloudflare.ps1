@@ -8,6 +8,10 @@ $keluar = Join-Path $env:TEMP "madrasah-an-nur-deploy"
 if (Test-Path $keluar) { Remove-Item -Recurse -Force $keluar }
 New-Item -ItemType Directory -Force $keluar | Out-Null
 Copy-Item (Join-Path $repo "*.html") $keluar
+# semakan.html ialah halaman semakan dalaman (nota penyelidikan) — jangan terbitkan.
+Remove-Item (Join-Path $keluar "semakan.html") -ErrorAction SilentlyContinue
+Copy-Item (Join-Path $repo "robots.txt") $keluar
+Copy-Item (Join-Path $repo "sitemap.xml") $keluar
 Copy-Item -Recurse (Join-Path $repo "assets") $keluar
 Copy-Item -Recurse (Join-Path $repo "kandungan") $keluar
 Push-Location $repo

@@ -90,11 +90,22 @@ menggunakan akaun yang salah.
 Apps Script (borang daftar minat → Google Sheet) dikemas kini melalui clasp. Lihat
 `docs/apps-script/ARAHAN.md`.
 
+## SEO
+
+- Halaman awam boleh diindeks. `404.html` dan `semakan.html` kekal `noindex`, dan `semakan.html`
+  tidak dimuat naik oleh skrip deploy.
+- Cloudflare Pages membuang `.html` daripada URL (`/kemasukan.html` → `/kemasukan`), jadi
+  `canonical`, `og:url` dan `sitemap.xml` menggunakan URL tanpa `.html`.
+- `robots.txt` dan `sitemap.xml` di akar repo. Tambah halaman baharu ke `sitemap.xml` dan
+  kemas kini `lastmod` apabila kandungan berubah.
+- `index.html` mengandungi data berstruktur JSON-LD (`School`): nama, alamat, telefon, logo, Facebook.
+- Cloudflare menambah blok "content signals" sendiri di atas `robots.txt` (tetapan *Managed robots.txt*).
+
 ## Perkara tertunggak
 
-- Setiap fail `.html` masih mengandungi `<meta name="robots" content="noindex, nofollow">` daripada
-  peringkat draf. Selagi baris ini ada, enjin carian tidak mengindeks mtag.com.my.
-- `semakan.html` (halaman semakan dalaman) masih ikut dimuat naik oleh skrip deploy.
+- `www.mtag.com.my` memaparkan laman yang sama tanpa redirect. Tambah redirect 301 ke
+  `https://mtag.com.my` dalam papan pemuka Cloudflare (Rules → Redirect Rules).
+- Daftar laman di Google Search Console dan hantar `https://mtag.com.my/sitemap.xml`.
 
 ## Struktur
 

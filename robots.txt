@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /semakan
+
+Sitemap: https://mtag.com.my/sitemap.xml

@@ -918,7 +918,7 @@
       <input type="hidden" name="jenis" value="${esc(jenis)}">
       <div class="borang__perangkap" aria-hidden="true"><label for="b-laman">Jangan isi medan ini</label><input id="b-laman" name="laman" tabindex="-1" autocomplete="off"></div>
       <div class="borang__baris">
-        <div class="medan"><label for="b-nama">Nama penjaga <span class="wajib" aria-hidden="true">*</span></label><input id="b-nama" name="nama" autocomplete="name" maxlength="100" required></div>
+        <div class="medan"><label for="b-nama">Nama pelajar <span class="wajib" aria-hidden="true">*</span></label><input id="b-nama" name="nama" autocomplete="off" maxlength="100" required></div>
         <div class="medan"><label for="b-tel">No. telefon <span class="wajib" aria-hidden="true">*</span></label><input id="b-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="cth. 012-345 6789" required></div>
       </div>
       <div class="medan"><label for="b-emel">E-mel <span class="medan__nota">(pilihan, untuk menerima pengesahan)</span></label><input id="b-emel" name="emel" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="cth. nama@gmail.com"></div>

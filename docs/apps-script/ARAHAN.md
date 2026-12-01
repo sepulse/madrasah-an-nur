@@ -93,7 +93,7 @@ penghantaran gagal, pendaftaran tetap disimpan.
 
 ## Privasi (PDPA 2010)
 
-- Borang mengumpul nama penjaga, telefon, e-mel (pilihan), peringkat, umur
+- Borang mengumpul nama pelajar, telefon ibu bapa/penjaga, e-mel (pilihan), peringkat, umur
   anak dan mesej sahaja. Jangan tambah No. MyKad, alamat atau maklumat kesihatan.
 - Penjaga mesti menandakan kotak persetujuan sebelum menghantar; lajur
   *Persetujuan PDPA* merekodkannya.

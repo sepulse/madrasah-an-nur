@@ -7,7 +7,7 @@
  */
 
 const NAMA_TAB = "Pendaftaran";
-const LAJUR = ["Masa", "Jenis", "Nama penjaga", "No. telefon", "Peringkat", "Umur anak", "Mesej", "Persetujuan PDPA", "E-mel", "Pengesahan e-mel"];
+const LAJUR = ["Masa", "Jenis", "Nama pelajar", "No. telefon", "Peringkat", "Umur anak", "Mesej", "Persetujuan PDPA", "E-mel", "Pengesahan e-mel"];
 const JENIS = ["Daftar minat", "Pertanyaan kemasukan"];
 const MADRASAH = "Madrasah Tahfiz An Nur Gedong";
 const HAD_EMEL_SEHARI = 50; // had e-mel pengesahan sehari, di bawah kuota Gmail (~100)
@@ -69,7 +69,7 @@ function doPost(e) {
   return balas({ ok: true, emel: emelDihantar });
 }
 
-// E-mel pengesahan automatik kepada penjaga. Kegagalan menghantar tidak
+// E-mel pengesahan automatik kepada ibu bapa / penjaga (medan nama ialah nama pelajar). Kegagalan menghantar tidak
 // menggagalkan pendaftaran; status direkodkan dalam lajur "Pengesahan e-mel".
 // Had: satu e-mel bagi setiap alamat setiap 10 minit, dan kuota harian Gmail.
 function hantarPengesahan(cache, emel, nama, jenis, peringkat) {
@@ -81,7 +81,8 @@ function hantarPengesahan(cache, emel, nama, jenis, peringkat) {
   const bilHari = Number(prop.getProperty(kunciHari) || 0);
   if (bilHari >= HAD_EMEL_SEHARI) return false;
   // Nama hanya huruf, ruang dan . ' @ / - supaya e-mel tidak boleh membawa pautan atau teks lain.
-  nama = nama.replace(/[^\p{L}\s.'@\/-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60) || "Tuan/Puan";
+  nama = nama.replace(/[^\p{L}\s.'@\/-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  const bagi = nama ? " bagi " + nama : "";
   try {
     if (MailApp.getRemainingDailyQuota() < 1) return false;
     const masa = Utilities.formatDate(new Date(), "Asia/Kuala_Lumpur", "d/M/yyyy, h:mm a");
@@ -90,9 +91,9 @@ function hantarPengesahan(cache, emel, nama, jenis, peringkat) {
       name: MADRASAH,
       subject: "Pengesahan: " + jenis + " diterima — " + MADRASAH,
       body: [
-        "Assalamualaikum " + nama + ",",
+        "Assalamualaikum Tuan/Puan,",
         "",
-        "Terima kasih. Maklumat " + jenis.toLowerCase() + " anda untuk " + peringkat + " telah kami terima pada " + masa + ".",
+        "Terima kasih. Maklumat " + jenis.toLowerCase() + bagi + " untuk " + peringkat + " telah kami terima pada " + masa + ".",
         "",
         "Pihak madrasah akan menghubungi anda melalui nombor telefon yang diberikan.",
         "Untuk pertanyaan, hubungi Admin Madrasah di " + ADMIN_TEL + ".",
@@ -126,8 +127,8 @@ function helaian() {
     sh.appendRow(LAJUR);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, LAJUR.length).setFontWeight("bold");
-  } else if (sh.getRange(1, LAJUR.length).getValue() !== LAJUR[LAJUR.length - 1]) {
-    // Tab sedia ada (sebelum lajur e-mel ditambah): lengkapkan baris tajuk.
+  } else if (sh.getRange(1, 1, 1, LAJUR.length).getValues()[0].join("|") !== LAJUR.join("|")) {
+    // Tab sedia ada dengan tajuk lama (cth. sebelum lajur e-mel, atau "Nama penjaga"): kemas kini baris tajuk.
     sh.getRange(1, 1, 1, LAJUR.length).setValues([LAJUR]).setFontWeight("bold");
   }
   return sh;

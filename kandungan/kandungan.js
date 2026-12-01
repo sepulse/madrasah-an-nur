@@ -103,34 +103,29 @@ window.KANDUNGAN = {
   /* ------------------------------------------------------------------ */
   profil: [
     { label: "Jenis institusi", nilai: "Tahfiz swasta", status: "rasmi", sumber: ["jais"] },
-    { label: "Peringkat dalam rekod", nilai: "Rendah, menengah dan lepasan SPM", status: "rasmi", sumber: ["kiswaSenarai"],
+    { label: "Peringkat pengajian", nilai: "Rendah, menengah dan lepasan SPM", status: "rasmi", sumber: ["kiswaSenarai"],
       catatan: "JAIS menyenaraikan rendah dan menengah; KISWA menambah lepasan SPM. “Lepasan SPM” ialah peringkat pelajar, bukan penawaran peperiksaan SPM." },
-    { label: "No. rekod KISWA", nilai: "MIS-IPIP-49", status: "rasmi", sumber: ["kiswaSenarai"] },
-    { label: "Status dalam KISWA", nilai: "Sementara", status: "rasmi", sumber: ["kiswaSenarai"],
-      catatan: "Jangan tulis sebagai pendaftaran kekal atau diiktiraf sepenuhnya. Semak surat kelulusan semasa." },
     { label: "Bahagian", nilai: "Samarahan", status: "rasmi", sumber: ["jais", "kiswaProfil"] },
     { label: "Daerah / mukim", nilai: "Simunjan / Gedong", status: "rasmi", sumber: ["kiswaProfil"] },
     { label: "Bahasa pengantar", nilai: "Bahasa Melayu", status: "rasmi", sumber: ["kiswaProfil"] },
-    { label: "Tarikh penubuhan", nilai: "1 Januari 2015", status: "sekunder", sumber: ["eduagama"],
-      catatan: "Daripada direktori sekunder yang mendakwa data SIMPENI/JAKIM; rekod asal belum disemak. Tahun 2015 disokong oleh Media Gedong (20 Nov 2026) tetapi tarikh penuh hanya daripada direktori." },
-    { label: "Ditubuhkan", nilai: "2015 — menurut Media Gedong", status: "media", sumber: ["fbMediaGedongWarisan"],
+    { label: "Ditubuhkan", nilai: "2015", status: "media", sumber: ["fbMediaGedongWarisan"],
       catatan: "Disiarkan Media Gedong (20 Nov 2026) dan dikongsi madrasah." },
-    { label: "Pendaftaran", nilai: "Menurut maklumat yang diperoleh Media Gedong: berdaftar di bawah JAKIM, Kod Sekolah YZH8301 dan rekod sekolah agama negeri MIS-IPIP-49", status: "media", sumber: ["fbMediaGedongWarisan"],
-      catatan: "Bukan pengesahan JAKIM. Status dalam senarai KISWA ialah Sementara; semak surat kelulusan semasa." },
+    { label: "Pendaftaran", nilai: "Majlis Islam Sarawak: MIS-SAR-49 · JAKIM: YZH 8301", status: "media", sumber: ["fbMediaGedongWarisan"],
+      catatan: "Nombor pendaftaran mengikut borang permohonan rasmi madrasah (2027)." },
     { label: "Kemasukan", nilai: "Lelaki dan perempuan", status: "sekunder", sumber: ["eduagama"],
       catatan: "Profil fasiliti KISWA hanya merekodkan asrama lelaki. Pengurusan perlu menjelaskan." },
     { label: "Sesi", nilai: "Pagi hingga petang", status: "sekunder", sumber: ["eduagama"] }
   ],
 
   sejarah: {
-    nilai: "Menurut Media Gedong, madrasah swasta di Gedong, Sarawak ini ditubuhkan pada 2015 untuk menyediakan pendidikan berteraskan Al-Quran dan ilmu agama.",
+    nilai: "Madrasah swasta di Gedong, Sarawak ini ditubuhkan pada 2015 untuk menyediakan pendidikan berteraskan Al-Quran dan ilmu agama.",
     status: "media",
     sumber: ["fbMediaGedongWarisan"],
-    atribusi: "Menurut Media Gedong (20 Nov 2026), dikongsi oleh madrasah:",
+    atribusi: "",
     perenggan: [
       "Penubuhan madrasah ialah inisiatif Ahli-Ahli Keluarga Allahyarham Hj. Bujang Pit Bin Mahmud, diketuai oleh Dato’ Ismaili Bujang Pit.",
       "Pembangunan dilaksanakan dengan sumber kewangan sendiri daripada pihak keluarga serta bantuan geran kerajaan, di atas tanah milik sendiri keluarga.",
-      "Menurut maklumat yang diperoleh, madrasah berdaftar di bawah JAKIM dengan Kod Sekolah YZH8301 dan rekod sekolah agama negeri MIS-IPIP-49."
+      "Madrasah berdaftar dengan Majlis Islam Sarawak (MIS-SAR-49) dan JAKIM (YZH 8301)."
     ],
     moto: "Melahirkan Generasi Huffaz Berilmu, Berakhlak dan Berdaya Saing.",
     program: [
@@ -145,7 +140,7 @@ window.KANDUNGAN = {
   pengurusan: {
     senarai: [
       { nama: "Dato’ Hj Ismaili Bin Hj Bujang Pit", jawatan: "Pengerusi", foto: "assets/img/foto/pengerusi-dato-ismaili.webp", status: "facebook", sumber: ["posterMaulid2026", "jiwabakti", "fbMediaGedongTokoh"], diluluskan: true,
-        keterangan: "Menurut Media Gedong (“Tokoh Inspirasi Gedong”, dikongsi madrasah): Pengerusi Tahfiz Annur Gedong; bekas Pengarah APMM Sarawak; dianugerahkan Indera Mahkota Pahang pada Januari 2018.",
+        keterangan: "Pengerusi Tahfiz Annur Gedong; bekas Pengarah APMM Sarawak; dianugerahkan Indera Mahkota Pahang pada Januari 2018.",
         catatan: "Nama penuh dan jawatan disahkan melalui poster Maulidur Rasul 2026 madrasah yang diberikan pengguna (22 Okt 2026). Potret dipotong daripada poster itu dan dikemas dengan alat AI (Astra) atas permintaan pengguna — gantikan dengan foto asal jika ada." }
     ],
     catatan: "Nama dalam rekod tauliah KISWA (Asaad Arifin Taufikuridwan, Mohammad Sazali) dan nama dalam ruangan mudir JAIS tidak dimasukkan — tiada bukti jawatan semasa. Jangan bina carta organisasi berdasarkan nama sahaja."
@@ -178,9 +173,9 @@ window.KANDUNGAN = {
         status: "rasmi", sumber: ["kiswaProfil", "ukas"] }
     ],
     peringkat: [
-      { nama: "Rendah", teks: "Disenaraikan dalam rekod JAIS dan KISWA.", status: "rasmi", sumber: ["jais", "kiswaSenarai"] },
-      { nama: "Menengah", teks: "Disenaraikan dalam rekod JAIS dan KISWA.", status: "rasmi", sumber: ["jais", "kiswaSenarai"] },
-      { nama: "Lepasan SPM", teks: "Disenaraikan dalam rekod KISWA. Ini peringkat pelajar, bukan penawaran peperiksaan SPM.", status: "rasmi", sumber: ["kiswaSenarai"] }
+      { nama: "Rendah", teks: "Pelajar peringkat sekolah rendah.", status: "rasmi", sumber: ["jais", "kiswaSenarai"] },
+      { nama: "Menengah", teks: "Pelajar peringkat sekolah menengah.", status: "rasmi", sumber: ["jais", "kiswaSenarai"] },
+      { nama: "Lepasan SPM", teks: "Pelajar lepasan SPM.", status: "rasmi", sumber: ["kiswaSenarai"] }
     ],
     peringkatCatatan: "Peringkat di atas ialah rekod portal. Penawaran semasa, umur, tempoh dan pilihan pengajian perlu disahkan pengurusan.",
     belumAda: ["Jadual harian", "Sasaran hafazan", "Kaedah tasmi’ dan murajaah", "Silibus", "Peperiksaan luar (jika ada)", "Pilihan pengajian dan tempoh"]
@@ -202,7 +197,7 @@ window.KANDUNGAN = {
       foto: "foto-ujian-akhir-2026", ikon: "kitab", status: "facebook", sumber: ["fbUjianAkhir"] },
     { id: "maulid-mingguan", tarikh: "12 Nov", tahun: "2026", tahunDisahkan: true,
       tajuk: "Maulid Mingguan setiap Khamis",
-      ringkasan: "Maulid Mingguan diadakan setiap Khamis selepas Maghrib hingga selesai di Surau An-Nur MTANG. Aturcara tentatif mengikut poster: solat Maghrib berjemaah, bacaan Maulid (Ad Dhiya’ulami), qasidah, tazkirah, solat Isyak dan jamuan.",
+      ringkasan: "Maulid Mingguan diadakan setiap Khamis selepas Maghrib hingga selesai di Surau An-Nur MTANG. Aturcara: solat Maghrib berjemaah, bacaan Maulid (Ad Dhiya’ulami), qasidah, tazkirah, solat Isyak dan jamuan.",
       had: "Aturcara tentatif mengikut poster madrasah.",
       foto: "poster-maulid-mingguan", ikon: "bintang", status: "facebook", sumber: ["fbMaulidMingguan"] },
     { id: "bacaan-yasin-7-mubin", tarikh: "5 Nov", tahun: "2026", tahunDisahkan: true,
@@ -408,9 +403,8 @@ window.KANDUNGAN = {
     { tajuk: "Galeri Reels madrasah", sumber: ["fbReels"], status: "facebook", diluluskan: true,
       teks: "Video aktiviti yang dikongsikan di Facebook madrasah." },
     { tajuk: "Jemput Hadir Semua (16 saat, 25 Mei 2026)", sumber: ["fbVideoJemput"], status: "perlu-sahkan",
-      teks: "Tajuk dan akaun disahkan; kandungan penuh belum ditonton (halangan log masuk)." },
-    { tajuk: "Ziarah ke Ma’ahad Darul Falah", sumber: ["fbReelZiarah"], status: "perlu-sahkan",
-      teks: "Asal daripada akaun Ma’ahad Darul Falah; semak video penuh dan izin tuan punya sebelum menyemat." }
+      teks: "Video jemputan di Facebook madrasah." },
+    // Ziarah ke Ma’ahad Darul Falah (fbReelZiarah) dibuang: video milik akaun institusi lain.
   ],
 
   /* ------------------------------------------------------------------ */
@@ -453,7 +447,7 @@ window.KANDUNGAN = {
     alamatDisahkan: {
       alamat: "Lot 844, Blok 20, Kg Tengah Gedong, 94820 Gedong",
       status: "facebook", sumber: ["fbPosterPengambilan"],
-      atribusi: "Alamat mengikut poster pengambilan madrasah (12 Nov 2026). Pin peta mengikut Google Maps."
+      atribusi: ""
     },
   },
 
@@ -471,7 +465,88 @@ window.KANDUNGAN = {
     borangUrl: "https://script.google.com/macros/s/AKfycbyo3IUrIZxt0Rum3DJiZAPEEfu9QCpgIi0sbqdpXJKQ31CRMeqqCmiQulO_WeWJRxMPlA/exec",
     pilihanPeringkat: ["Tingkatan 1", "Tingkatan 2", "Tingkatan 3"],
     persetujuan: "Saya bersetuju Madrasah Tahfiz An Nur Gedong menyimpan dan menggunakan maklumat ini untuk menghubungi saya berkaitan kemasukan pelajar.",
-    notisPrivasi: "Maklumat disimpan dalam Google Sheet milik madrasah (pelayan Google) dan hanya dibuka oleh pentadbir yang menguruskan kemasukan. Ia tidak dikongsi dengan pihak lain dan dipadam apabila tidak lagi diperlukan untuk urusan kemasukan. Untuk menyemak, membetulkan atau memadam maklumat anda, hubungi Admin Madrasah di 013-950 2025."
+    notisPrivasi: "Maklumat disimpan dalam Google Sheet milik madrasah (pelayan Google) dan hanya dibuka oleh pentadbir yang menguruskan kemasukan. Ia tidak dikongsi dengan pihak lain dan dipadam apabila tidak lagi diperlukan untuk urusan kemasukan. Untuk menyemak, membetulkan atau memadam maklumat anda, hubungi Admin Madrasah di 013-950 2025.",
+
+    // Dokumen rasmi untuk dimuat turun ibu bapa (fail dalam assets/dokumen/).
+    dokumen: [
+      { tajuk: "Borang Permohonan Kemasukan Pelajar", keterangan: "Program Akademik · Sesi 2027 · 3 halaman. Cetak, isi dengan HURUF BESAR dan sertakan dokumen sokongan.",
+        fail: "assets/dokumen/borang-permohonan-akademik-mtang-2027.pdf", saiz: "PDF · 306 KB", utama: true },
+      { tajuk: "Panduan Kemasukan & Program Akademik MTANG 2027", keterangan: "Pengenalan program, kurikulum, jadual, syarat, proses permohonan dan yuran · 16 halaman.",
+        fail: "assets/dokumen/panduan-kemasukan-akademik-mtang-2027.pdf", saiz: "PDF · 5.0 MB" }
+    ],
+
+    // Ringkasan daripada "Panduan Kemasukan & Program Akademik MTANG 2027" (taklimat 29 Nov 2026).
+    panduan: {
+      sumber: "Panduan Kemasukan & Program Akademik MTANG 2027 (taklimat 29 November 2026)",
+      pengenalan: "Program Akademik MTANG 2027 ialah inisiatif Madrasah Tahfiz Annur Gedong yang menggabungkan tiga komponen utama: pendidikan akademik, pendidikan Al-Quran dan pendidikan Diniyyah. Matlamatnya membentuk pelajar yang bukan sahaja cemerlang dalam akademik, malah menguasai Al-Quran dan mempunyai asas ilmu agama yang kukuh.",
+      matlamat: "Melahirkan pelajar yang seimbang dari segi pencapaian akademik, penguasaan Al-Quran dan pembentukan ilmu serta amalan diniyyah.",
+      objektif: [
+        "Memberi peluang kepada pelajar mengikuti pendidikan akademik secara terancang.",
+        "Memperkukuh hafazan, bacaan dan penguasaan Al-Quran.",
+        "Membentuk pelajar berilmu, berakhlak dan berdisiplin.",
+        "Menyediakan laluan pendidikan yang sesuai dengan potensi pelajar."
+      ],
+      struktur: [
+        { tajuk: "Tingkatan 1–3", sub: "Menengah Rendah", fokus: ["Pengajian Al-Quran & hafazan", "Pengajian Diniyyah", "Pembelajaran teras akademik"] },
+        { tajuk: "Tingkatan 4–5", sub: "Menengah Atas", fokus: ["Pengajian Al-Quran & hafazan", "Pengajian Diniyyah", "Persediaan peperiksaan SPM"] }
+      ],
+      kurikulum: [
+        { tajuk: "Pendidikan Akademik", senarai: ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Pendidikan Islam", "Bahasa Arab"] },
+        { tajuk: "Pendidikan Al-Quran", senarai: ["Hafazan Al-Quran (sabaq)", "Murajaah (ulangan hafazan)", "Pengukuhan bacaan dan tajwid", "Penilaian dan pemantauan hafazan"] },
+        { tajuk: "Pendidikan Diniyyah", senarai: ["Pengajian ilmu-ilmu agama", "Pengukuhan kefahaman Islam", "Pembentukan akhlak dan adab", "Penghayatan dan amalan Islam"] }
+      ],
+      jadual: {
+        masa: ["7.00–7.30 pg", "7.30–10.00 pg", "10.00–11.00 pg", "11.00–12.00 tgh", "12.00–1.30 ptg", "1.30–2.30 ptg", "2.30–3.30 ptg", "3.30–4.00 ptg"],
+        hari: [
+          { hari: "Isnin", subjek: ["Sains", "Bahasa Melayu", "Matematik"] },
+          { hari: "Selasa", subjek: ["Sains", "Bahasa Melayu", "Pendidikan Islam"] },
+          { hari: "Rabu", subjek: ["Bahasa Arab", "Bahasa Inggeris", "Pendidikan Islam"] },
+          { hari: "Khamis", subjek: ["Bahasa Inggeris", "Sejarah", "Matematik"] }
+        ],
+        tetap: { awal: "Solat Dhuha & amalan", quran: "Kelas Al-Quran", diniyyah: "Kelas Diniyyah", rehat: "Makan & solat Zohor", akhir: "Solat Asar & pulang" },
+        nota: "Jumaat: rehat dan Kelas Manzil. Sabtu dan Ahad: cuti."
+      },
+      syarat: [
+        "Berumur 13 hingga 15 tahun pada tahun 2027.",
+        "Mempunyai asas bacaan Al-Quran.",
+        "Mempunyai minat dan kesungguhan untuk mengikuti program pendidikan bersepadu.",
+        "Bersedia mengikuti pengajian akademik, hafazan Al-Quran dan pendidikan diniyyah.",
+        "Mempunyai disiplin, akhlak dan sahsiah yang baik.",
+        "Mempunyai tahap kesihatan yang sesuai untuk mengikuti pembelajaran sepenuh masa.",
+        "Bersedia mengikuti jadual pembelajaran, aktiviti dan program yang ditetapkan oleh pihak madrasah.",
+        "Mendapat persetujuan serta sokongan ibu bapa atau penjaga.",
+        "Bersedia menjalani sesi temu duga dan penilaian kemasukan.",
+        "Bersetuju mematuhi segala peraturan dan ketetapan pihak madrasah."
+      ],
+      proses: [
+        { tajuk: "Makluman minat & pra pendaftaran", teks: "Hubungi Admin MTANG di 013-950 2025 dan sertai kumpulan WhatsApp khas Pra Pendaftaran Akademik MTANG untuk maklumat dan hebahan lanjut." },
+        { tajuk: "Pengisian borang permohonan", teks: "Muat turun borang permohonan, isi dengan lengkap dan sertakan dokumen sokongan." },
+        { tajuk: "Temu duga dan penilaian", teks: "Pemohon dan ibu bapa hadir ke sesi temu duga dan penilaian kemasukan." },
+        { tajuk: "Pengesahan penerimaan", teks: "Pihak madrasah memaklumkan keputusan permohonan." },
+        { tajuk: "Pendaftaran & taklimat rasmi", teks: "Pendaftaran pelajar dan taklimat rasmi kepada ibu bapa." },
+        { tajuk: "Kemasukan sesi 2027", teks: "Pelajar memulakan pengajian sesi 2027." }
+      ],
+      dokumenSokongan: [
+        "2 salinan MyKad / MyKid pelajar",
+        "2 salinan sijil lahir pelajar",
+        "2 salinan MyKad ibu dan bapa / penjaga",
+        "1 salinan sijil lahir adik-beradik",
+        "1 salinan keputusan peperiksaan terkini",
+        "1 salinan sijil berhenti sekolah",
+        "2 keping gambar berukuran pasport",
+        "Dokumen sokongan lain (jika ada)"
+      ],
+      yuran: [
+        { tajuk: "Yuran pendaftaran", jumlah: "RM 200.00" },
+        { tajuk: "Yuran bulanan", jumlah: "RM 350.00" }
+      ],
+      yuranNota: "Sebarang bayaran tambahan bagi keperluan pengajian, pembelajaran dan aktiviti pelajar akan dimaklumkan kepada ibu bapa semasa hari pendaftaran.",
+      baitulmal: "Pihak madrasah menggalakkan ibu bapa memohon bantuan Baitulmal bagi meringankan kos pengajian anak, tertakluk kepada kelayakan dan ketetapan pihak Baitulmal.",
+      komitmen: [
+        { tajuk: "Komitmen pelajar", senarai: ["Mengikuti semua komponen pengajian Akademik, Al-Quran dan Diniyyah.", "Mematuhi jadual pembelajaran yang ditetapkan.", "Menjaga disiplin, adab dan akhlak.", "Memberikan komitmen terhadap tugasan akademik, hafazan dan murajaah.", "Mematuhi peraturan serta arahan pihak madrasah."] },
+        { tajuk: "Komitmen ibu bapa", senarai: ["Memberikan sokongan dan galakan terhadap pembelajaran anak.", "Memastikan kehadiran dan ketepatan masa anak.", "Memantau perkembangan akademik dan hafazan anak.", "Memberikan kerjasama dalam program serta aktiviti madrasah.", "Memastikan keperluan pembelajaran anak disediakan.", "Menjalinkan komunikasi yang baik dengan pihak madrasah."] }
+      ]
+    }
   },
   /* ------------------------------------------------------------------ */
   /* HEBAHAN — poster pengambilan pelajar baharu (disediakan pengurusan)  */
@@ -481,7 +556,7 @@ window.KANDUNGAN = {
     tajuk: "Pengambilan Pelajar Baharu Tingkatan 1, 2 & 3",
     sesi: "Sesi 2027",
     peringkat: "Menengah Rendah",
-    noRekod: "MIS-IPIP-49",
+    noRekod: "MIS-SAR-49",
     poster: "assets/img/hebahan/pengambilan-2027.webp",
     posterAlt: "Poster Pengambilan Pelajar Baharu Tingkatan 1, 2 dan 3 Menengah Rendah Sesi 2027 Madrasah Tahfiz An Nur Gedong. Taklimat khas pengambilan 29 November 2026 (Ahad). Pertanyaan dan pendaftaran 013-950 2025.",
     ringkasan: "Melahirkan generasi huffaz berilmu, berakhlak dan berdaya saing.",

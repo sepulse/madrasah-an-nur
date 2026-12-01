@@ -79,7 +79,7 @@
   }
   function pautanSumber(f, kelas) {
     return sumberPertama(f).filter((s) => s.url).map((s) =>
-      `<a class="${kelas || "kad-aktiviti__sumber"}" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nama)} ${ikon("luar")}<span class="sr-only">(pautan luar)</span></a>`
+      `<a class="${kelas || "kad-aktiviti__sumber"}" href="${esc(s.url)}" target="_blank" rel="noopener">${s.jenis === "facebook" ? "Lihat di Facebook" : esc(s.nama)} ${ikon("luar")}<span class="sr-only">(pautan luar)</span></a>`
     ).join(" ");
   }
   function $(sel, akar) { return (akar || document).querySelector(sel); }
@@ -90,6 +90,8 @@
     facebook: '<path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/>',
     lokasi: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>',
     anakPanah: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/>',
+    muatTurun: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    dokumen: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h4"/>',
     bawah: '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/>',
     atas: '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/>',
     jeda: '<path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>',
@@ -264,7 +266,7 @@
           <nav class="kaki__pautan" aria-label="Pautan kaki"><ul>${sebaris}</ul></nav>
           <div class="kaki__bawah">
             <span>© ${new Date().getFullYear()} ${esc(nama)}</span>
-            <span>${draf ? "Draf dalaman · kandungan disemak " + esc(K.tetapan.tarikhSemakanPenyelidikan) : "Maklumat tertakluk kepada kemas kini pengurusan madrasah."}</span>
+            <span>${draf ? "Draf dalaman · kandungan disemak " + esc(K.tetapan.tarikhSemakanPenyelidikan) : ""}</span>
           </div>
           <a class="kaki__atas" href="#utama" aria-label="Kembali ke atas">${ikon("atas")}<span aria-hidden="true">ATAS</span></a>
         </div>
@@ -366,6 +368,7 @@
           </ul>
           <div class="hero__aksi">
             <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
+            <a class="btn btn--garis" href="kemasukan.html#muat-turun">${ikon("muatTurun")} Borang permohonan</a>
             <a class="btn btn--garis" href="kemasukan.html">Butiran kemasukan</a>
             <a class="btn btn--garis" href="${esc(h.poster)}" target="_blank" rel="noopener">Lihat poster penuh<span class="sr-only"> (tab baharu)</span></a>
           </div>
@@ -391,14 +394,22 @@
             <div><span>Pertanyaan &amp; pendaftaran</span><strong><a href="${esc(h.telefonHref)}">${esc(h.telefon)}</a></strong><small>${esc(h.telefonPeranan)}</small></div>
             <div><span>Kemasukan</span><strong>Lelaki &amp; perempuan</strong><small>Harian sahaja</small></div>
           </div>
-          <p>Alamat madrasah (menurut poster pengambilan madrasah, 12 Nov 2026): ${esc(h.alamatPoster)}.</p>
+          <p>Alamat madrasah: ${esc(h.alamatPoster)}.</p>
           <div class="hero__aksi">
-            <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
+            <a class="btn btn--hijau" href="#muat-turun">${ikon("muatTurun")} Borang permohonan</a>
+            <a class="btn btn--garis" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
             <a class="btn btn--garis" href="${esc(h.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(h.telefon)}</a>
           </div>
         </div>
       </div>
+    </section>`;
+  }
 
+  // Program pendidikan, kelebihan dan hala tuju (daripada poster hebahan) — dipaparkan selepas borang.
+  function hebahanProgram() {
+    const h = K.hebahan;
+    if (!h || !h.aktif) return "";
+    return `<section class="blok" aria-label="Program pendidikan">
       <div class="program">
         ${bintangHiasan()}
         <div class="program__kepala">
@@ -417,7 +428,6 @@
           <ul class="laluan" role="list">${h.halaTuju.map((b) => `<li><span class="laluan__nama">${esc(b.tajuk)}</span><ol class="laluan__langkah" role="list">${b.teks.split("→").map((s) => `<li><span>${esc(s.trim())}</span></li>`).join("")}</ol></li>`).join("")}</ul>
         </div>
       </div>
-      <p class="hebahan__sumber">Sumber: ${esc(h.sumber)}.</p>
     </section>`;
   }
 
@@ -481,11 +491,11 @@
             <div>${lencana(koko)}</div>
           </article>
           <div class="bento__rekod">
-            <h3 class="bento__label">Rekod pendaftaran</h3>
+            <h3 class="bento__label">Pendaftaran</h3>
             <dl>
-              <div><dt>JAIS</dt><dd>Senarai IPIP, tahfiz swasta</dd></div>
-              <div><dt>KISWA</dt><dd>No. rekod MIS-IPIP-49</dd></div>
-              <div><dt>Status</dt><dd>Sementara</dd></div>
+              <div><dt>JAKIM</dt><dd>YZH 8301</dd></div>
+              <div><dt>Majlis Islam Sarawak</dt><dd>MIS-SAR-49</dd></div>
+              <div><dt>Jenis</dt><dd>Tahfiz swasta</dd></div>
             </dl>
             <div>${lencana(rekod)}</div>${nota(rekod.catatan)}
           </div>
@@ -536,7 +546,7 @@
         </div>
         <div class="pengenalan__teks muncul">
           <span class="label-atas">Tentang madrasah</span>
-          <p class="besar">Institusi tahfiz swasta di ${esc(lokasi)}, Bahagian Samarahan, yang disenaraikan dalam rekod JAIS dan KISWA bagi peringkat rendah, menengah dan lepasan SPM. ${lencana({ status: "rasmi", sumber: ["jais", "kiswaSenarai"] })}</p>
+          <p class="besar">Institusi tahfiz swasta di ${esc(lokasi)}, Bahagian Samarahan, bagi peringkat rendah, menengah dan lepasan SPM. ${lencana({ status: "rasmi", sumber: ["jais", "kiswaSenarai"] })}</p>
           ${boleh(intro) ? `<p>${esc(intro.nilai)} ${lencana(intro)}</p>${nota(intro.catatan)}` : ""}
           <p>${esc(K.pengajian.teras[1].teks)}</p>
           <a class="pautan-anak-panah" href="tentang.html">Profil institusi ${ikon("anakPanah")}</a>
@@ -549,7 +559,7 @@
     <section class="seksyen">
       <div class="bekas">
         <div class="kepala-seksyen">
-          <div><span class="label-atas">Peringkat pengajian</span><h2 class="tajuk-seksyen">Peringkat dalam <span class="tajuk-sorot">rekod</span></h2></div>
+          <div><span class="label-atas">Peringkat pengajian</span><h2 class="tajuk-seksyen">Peringkat <span class="tajuk-sorot">pengajian</span></h2></div>
           <a class="pautan-anak-panah" href="pengajian.html">Semua tentang pengajian ${ikon("anakPanah")}</a>
         </div>
         <div class="peringkat">${K.pengajian.peringkat.filter(boleh).map(kadPeringkat).join("")}</div>
@@ -584,10 +594,10 @@
         <div>
           <span class="label-atas" style="color:var(--hijau-900)">Ibu bapa & masyarakat</span>
           <h2>Ingin mengetahui lebih lanjut?</h2>
-          <p>Ikuti perkembangan madrasah di Facebook atau hantar pertanyaan. Maklumat kemasukan dan saluran rasmi akan dikemas kini di laman ini selepas disahkan pengurusan.</p>
+          <p>Ikuti perkembangan madrasah di Facebook atau hubungi kami untuk pertanyaan kemasukan.</p>
         </div>
         <div class="cta__pilihan">
-          <a href="kemasukan.html"><span><strong>Pertanyaan kemasukan</strong><span>Maklumat yang tersedia setakat ini</span></span>${ikon("anakPanah")}</a>
+          <a href="kemasukan.html"><span><strong>Pertanyaan kemasukan</strong><span>Pengambilan sesi 2027 &amp; borang permohonan</span></span>${ikon("anakPanah")}</a>
           <a href="${esc(fb)}" target="_blank" rel="noopener"><span><strong>Facebook madrasah</strong><span>Aktiviti dan pengumuman terkini</span></span>${ikon("luar")}</a>
           ${draf || K.sumbangan.aktif ? `<a href="sumbangan.html"><span><strong>Sumbangan</strong><span>${K.sumbangan.aktif ? "Saluran yang disahkan" : "Draf — menunggu butiran disahkan"}</span></span>${ikon("anakPanah")}</a>` : ""}
         </div>
@@ -600,7 +610,7 @@
     const profil = K.profil.filter(boleh);
     const pengurusan = K.pengurusan.senarai.filter(boleh);
     const projek = K.sumbangan.projek;
-    return heroHalaman("Tentang <em>Kami</em>", "Profil institusi berdasarkan rekod yang tersedia, termasuk sejarah penubuhan menurut Media Gedong.", "Tentang Kami", K.identiti.namaArab) + `
+    return heroHalaman("Tentang <em>Kami</em>", "Profil, sejarah penubuhan dan pengurusan madrasah.", "Tentang Kami", K.identiti.namaArab) + `
     <div class="seksyen"><div class="bekas dua-lajur">
       <aside class="dua-lajur__sisi">
         <span class="label-atas">Profil</span>
@@ -614,26 +624,22 @@
         <section class="blok">
           <span class="label-atas">Tentang kami</span>
           <h2>Profil <span class="tajuk-sorot">institusi</span></h2>
-          <p>Butiran daripada rekod JAIS dan KISWA.${draf ? " Rekod portal mungkin belum dikemas kini oleh penerbitnya." : ""}</p>
+          
           <table class="jadual-fakta"><tbody>
             ${profil.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td><strong>${esc(r.nilai)}</strong><br>${lencana(r)}${nota(r.catatan)}</td></tr>`).join("")}
           </tbody></table>
         </section>
 
-        ${draf ? `<section class="blok" data-draf-sahaja>
-          ${notis("hijau", "maklumat", "Status pendaftaran", `<p>Dalam senarai KISWA, madrasah direkodkan dengan nombor <strong>MIS-IPIP-49</strong> berstatus <strong>Sementara</strong>. Status terkini tertakluk kepada surat kelulusan pihak berkuasa.</p>${lencana({ status: "rasmi", sumber: ["kiswaSenarai"] })}`)}
-        </section>` : ""}
-
         ${boleh(K.sejarah) && K.sejarah.nilai ? `<section class="blok">
           <span class="label-atas">Tentang kami</span>
           <h2>Sejarah <span class="tajuk-sorot">penubuhan</span></h2>
           <p>${esc(K.sejarah.nilai)}</p>
-          <p style="color:var(--teks-lembut)">${esc(K.sejarah.atribusi)}</p>
+          ${K.sejarah.atribusi ? `<p style="color:var(--teks-lembut)">${esc(K.sejarah.atribusi)}</p>` : ""}
           ${K.sejarah.perenggan.map((p) => `<p>${esc(p)}</p>`).join("")}
           <p><strong>Moto:</strong> ${esc(K.sejarah.moto)}</p>
           <h3 style="font-size:19px;margin:24px 0 12px">Program madrasah</h3>
           <ul class="senarai-semak senarai-semak--ada">${K.sejarah.program.map((r) => `<li><strong>${esc(r.tajuk)}.</strong> ${esc(r.teks)}</li>`).join("")}</ul>
-          <p style="font-size:14px;color:var(--teks-lembut)">Sumber: ${pautanSumber(K.sejarah)}</p>${lencana(K.sejarah)}${nota(K.sejarah.catatan)}
+          ${lencana(K.sejarah)}${nota(K.sejarah.catatan)}
         </section>` : ""}
 
         ${pengurusan.length ? `<section class="blok">
@@ -646,7 +652,7 @@
           ${nota(K.pengurusan.catatan)}
         </section>` : ""}
 
-        ${boleh(projek) ? `<section class="blok">
+        ${draf && boleh(projek) ? `<section class="blok" data-draf-sahaja>
           <span class="label-atas">Tentang kami</span>
           <h2>${esc(projek.tajuk)}</h2>
           <p>${esc(projek.teks)}</p>${lencana(projek)}${nota(projek.catatan)}
@@ -688,7 +694,7 @@
       </section>
 
       <section class="blok">
-        <div class="kepala-seksyen" style="margin-bottom:28px"><div><span class="label-atas">Peringkat</span><h2 class="tajuk-seksyen">Peringkat dalam rekod <span class="tajuk-sorot">portal</span></h2></div></div>
+        <div class="kepala-seksyen" style="margin-bottom:28px"><div><span class="label-atas">Peringkat</span><h2 class="tajuk-seksyen">Peringkat <span class="tajuk-sorot">pengajian</span></h2></div></div>
         <div class="peringkat">${p.peringkat.filter(boleh).map(kadPeringkat).join("")}</div>
         ${draf ? notis("", "maklumat", "", `<p>${esc(p.peringkatCatatan)} Butiran ini tidak membuktikan penawaran SPM, KSSM atau sijil kebangsaan.</p>`, 'style="margin-top:20px"') : ""}
       </section>
@@ -719,7 +725,7 @@
       id: "liputan-" + i, jenis: "media", ikon: "berita", tarikhPenuh: l.tarikh,
       foto: l.foto, tajuk: l.penerbit, ringkasan: l.ringkasan, catatan: l.catatan, status: l.status, sumber: l.sumber
     }));
-    return heroHalaman("Aktiviti <em>&</em> Berita", "Ringkasan catatan madrasah dan liputan media, dengan pautan ke sumber asal.", "Aktiviti & Berita") + `
+    return heroHalaman("Aktiviti <em>&</em> Berita", "Aktiviti terkini madrasah dan liputan media.", "Aktiviti & Berita") + `
     <div class="seksyen"><div class="bekas">
       <div class="penapis" role="group" aria-label="Tapis mengikut jenis">
         <button type="button" aria-pressed="true" data-tapis="semua">Semua</button>
@@ -765,24 +771,120 @@
     </div></div>`;
   }
 
+  /* ---------------- Kemasukan: dokumen muat turun & panduan Program Akademik ---------------- */
+  function dokumenMuatTurun() {
+    const d = K.kemasukan.dokumen || [];
+    if (!d.length) return "";
+    return `<section class="blok" id="muat-turun" aria-labelledby="muat-turun-judul">
+      <span class="label-atas">Program Akademik · Sesi 2027</span>
+      <h2 id="muat-turun-judul">Muat turun <span class="tajuk-sorot">borang</span></h2>
+      <p>Cetak borang permohonan, isi dengan lengkap menggunakan HURUF BESAR, dan bawa bersama dokumen sokongan semasa sesi temu duga. Panduan program boleh dibaca terlebih dahulu.</p>
+      <ul class="dokumen" role="list">${d.map((x) => `<li class="dokumen__item${x.utama ? " dokumen__item--utama" : ""}">
+        <span class="dokumen__ikon">${ikon("dokumen")}</span>
+        <div class="dokumen__isi"><h3>${esc(x.tajuk)}</h3><p>${esc(x.keterangan)}</p><small>${esc(x.saiz)}</small></div>
+        <div class="dokumen__aksi">
+          <a class="btn ${x.utama ? "btn--hijau" : "btn--garis"}" href="${esc(x.fail)}" download>${ikon("muatTurun")} Muat turun<span class="sr-only"> ${esc(x.tajuk)} (PDF)</span></a>
+          <a class="dokumen__lihat" href="${esc(x.fail)}" target="_blank" rel="noopener">Buka di tab baharu<span class="sr-only">: ${esc(x.tajuk)}</span></a>
+        </div>
+      </li>`).join("")}</ul>
+    </section>`;
+  }
+
+  function panduanAkademik() {
+    const p = K.kemasukan.panduan;
+    if (!p) return "";
+    const j = p.jadual;
+    const t = j.tetap;
+    const sel = (teks, kelas) => `<td${kelas ? ` class="${kelas}"` : ""}>${esc(teks)}</td>`;
+    const barisJadual = j.hari.map((h, i) => `<tr><th scope="row">${esc(h.hari)}</th>${i === 0
+      ? `<td rowspan="${j.hari.length}" class="jadual-minggu__tetap">${esc(t.awal)}</td><td rowspan="${j.hari.length}" class="jadual-minggu__quran">${esc(t.quran)}</td><td rowspan="${j.hari.length}" class="jadual-minggu__diniyyah">${esc(t.diniyyah)}</td>`
+      : ""}${sel(h.subjek[0])}${i === 0 ? `<td rowspan="${j.hari.length}" class="jadual-minggu__tetap">${esc(t.rehat)}</td>` : ""}${sel(h.subjek[1])}${sel(h.subjek[2])}${i === 0 ? `<td rowspan="${j.hari.length}" class="jadual-minggu__tetap">${esc(t.akhir)}</td>` : ""}</tr>`).join("");
+
+    return `
+      <section class="blok" aria-labelledby="pa-pengenalan">
+        <span class="label-atas">Program Akademik MTANG 2027</span>
+        <h2 id="pa-pengenalan">Pengenalan <span class="tajuk-sorot">program</span></h2>
+        <p>${esc(p.pengenalan)}</p>
+        <div class="pa-matlamat">
+          <div><h3>Matlamat</h3><p>${esc(p.matlamat)}</p></div>
+          <div><h3>Objektif</h3><ul class="kelebihan" role="list">${p.objektif.map((o) => `<li>${esc(o)}</li>`).join("")}</ul></div>
+        </div>
+      </section>
+
+      <section class="blok" aria-labelledby="pa-struktur">
+        <span class="label-atas">Struktur &amp; pelaksanaan</span>
+        <h2 id="pa-struktur">Mengikut <span class="tajuk-sorot">tahap</span></h2>
+        <p>Dilaksanakan mengikut tahap pendidikan dan keperluan pelajar, dengan keseimbangan akademik, Al-Quran dan pendidikan diniyyah.</p>
+        <div class="pa-struktur">${p.struktur.map((s) => `<article class="pa-struktur__kad"><h3>${esc(s.tajuk)} <small>${esc(s.sub)}</small></h3><p>Fokus utama:</p><ul role="list">${s.fokus.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></article>`).join("")}</div>
+      </section>
+
+      <section class="blok" aria-labelledby="pa-kurikulum">
+        <span class="label-atas">Kurikulum</span>
+        <h2 id="pa-kurikulum">Komponen <span class="tajuk-sorot">pengajian</span></h2>
+        <div class="pa-kurikulum">${p.kurikulum.map((k) => `<article class="pa-kurikulum__kad"><h3>${esc(k.tajuk)}</h3><ol role="list">${k.senarai.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></article>`).join("")}</div>
+        <p class="pa-kurikulum__nota">Pendidikan Akademik merangkumi ${p.kurikulum[0].senarai.length} mata pelajaran.</p>
+      </section>
+
+      <section class="blok" aria-labelledby="pa-jadual">
+        <span class="label-atas">Jadual mingguan</span>
+        <h2 id="pa-jadual">Waktu <span class="tajuk-sorot">pembelajaran</span></h2>
+        <div class="jadual-bungkus" tabindex="0" role="region" aria-label="Jadual waktu pembelajaran Isnin hingga Khamis">
+          <table class="jadual-data jadual-minggu">
+            <thead><tr><th scope="col">Hari</th>${j.masa.map((m) => `<th scope="col">${esc(m)}</th>`).join("")}</tr></thead>
+            <tbody>${barisJadual}</tbody>
+          </table>
+        </div>
+        <p class="pa-kurikulum__nota">${esc(j.nota)}</p>
+      </section>
+
+      <section class="blok" aria-labelledby="pa-syarat">
+        <span class="label-atas">Kelayakan</span>
+        <h2 id="pa-syarat">Syarat <span class="tajuk-sorot">kemasukan</span></h2>
+        <ol class="pa-syarat" role="list">${p.syarat.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+      </section>
+
+      <section class="blok" aria-labelledby="pa-proses">
+        <span class="label-atas">Permohonan</span>
+        <h2 id="pa-proses">Proses <span class="tajuk-sorot">kemasukan</span></h2>
+        <ol class="pa-proses" role="list">${p.proses.map((s, i) => `<li><span class="pa-proses__no">Langkah ${i + 1}</span><h3>${esc(s.tajuk)}</h3><p>${esc(s.teks)}${i === 1 ? ` <a href="#muat-turun">Muat turun borang</a>` : ""}</p></li>`).join("")}</ol>
+      </section>
+
+      <section class="blok" aria-labelledby="pa-dokumen">
+        <span class="label-atas">Bersama borang</span>
+        <h2 id="pa-dokumen">Dokumen <span class="tajuk-sorot">sokongan</span></h2>
+        <ul class="senarai-semak senarai-semak--ada" role="list">${p.dokumenSokongan.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+      </section>
+
+      <section class="blok" aria-labelledby="pa-yuran">
+        <span class="label-atas">Kewangan</span>
+        <h2 id="pa-yuran">Yuran <span class="tajuk-sorot">pengajian</span></h2>
+        <div class="pa-yuran">${p.yuran.map((y) => `<div class="pa-yuran__kad"><span>${esc(y.tajuk)}</span><strong>${esc(y.jumlah)}</strong></div>`).join("")}</div>
+        <p>${esc(p.yuranNota)}</p>
+        <div class="pengumuman">${ikon("maklumat")}<div><h3>Bantuan Baitulmal</h3><p>${esc(p.baitulmal)}</p></div></div>
+      </section>
+
+      <section class="blok" aria-labelledby="pa-komitmen">
+        <span class="label-atas">Kerjasama</span>
+        <h2 id="pa-komitmen">Komitmen pelajar &amp; <span class="tajuk-sorot">ibu bapa</span></h2>
+        <div class="pa-matlamat">${p.komitmen.map((k) => `<div><h3>${esc(k.tajuk)}</h3><ul class="kelebihan" role="list">${k.senarai.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("")}</div>
+      </section>`;
+  }
+
   /* ---------------- Halaman: Kemasukan ---------------- */
   function kemasukan() {
     const km = K.kemasukan;
-    return heroHalaman("Kemasukan", "Maklumat kemasukan yang tersedia dan cara membuat pertanyaan.", "Kemasukan") + `
+    return heroHalaman("Kemasukan", "Pengambilan pelajar baharu sesi 2027, borang permohonan dan panduan Program Akademik.", "Kemasukan") + `
     <div class="seksyen"><div class="bekas">
       ${hebahanPenuh()}
+      ${dokumenMuatTurun()}
+      ${hebahanProgram()}
       <div class="blok">
         ${km.pengambilanDibuka && km.pengumuman
           ? `<div class="pengumuman">${ikon("maklumat")}<div><h3>Pengumuman pengambilan</h3><p>${esc(km.pengumuman)}</p></div></div>`
           : `<h2>Pertanyaan kemasukan</h2><p>Untuk pertanyaan tentang sesi, syarat atau yuran kemasukan, hubungi madrasah melalui Facebook.</p><a class="btn btn--hijau" href="${esc(fb)}" target="_blank" rel="noopener">${ikon("facebook")} Hubungi melalui Facebook<span class="sr-only"> (pautan luar)</span></a>`}
       </div>
 
-      <section class="blok">
-        <span class="label-atas">Kemasukan</span>
-        <h2>Peringkat dalam <span class="tajuk-sorot">rekod</span></h2>
-        <p>Peringkat yang disenaraikan dalam rekod portal.${draf ? " Penawaran semasa, umur dan tempoh pengajian akan disahkan pengurusan." : ""}</p>
-        <div class="peringkat">${K.pengajian.peringkat.filter(boleh).map(kadPeringkat).join("")}</div>
-      </section>
+      ${panduanAkademik()}
 
       ${draf ? `<section class="blok" data-draf-sahaja>
         <h2>Perlu disahkan sebelum membuka permohonan</h2>
@@ -850,7 +952,7 @@
     const sb = K.sumbangan;
     if (!draf && !sb.aktif) {
       return heroHalaman("Sumbangan", "", "Sumbangan") + `<div class="seksyen"><div class="bekas">
-        ${notis("", "hati", "Maklumat sumbangan belum diterbitkan", `<p>Saluran sumbangan rasmi akan dipaparkan di sini selepas disahkan pengurusan madrasah. Untuk pertanyaan, hubungi madrasah melalui Facebook.</p><a class="btn btn--hijau" href="${esc(fb)}" target="_blank" rel="noopener">${ikon("facebook")} Hubungi melalui Facebook<span class="sr-only"> (pautan luar)</span></a>`)}
+        ${notis("", "hati", "Sumbangan kepada madrasah", `<p>Untuk menyalurkan sumbangan, sila hubungi ${esc(K.hebahan.telefonPeranan)} di <a href="${esc(K.hebahan.telefonHref)}">${esc(K.hebahan.telefon)}</a> atau madrasah melalui Facebook.</p><a class="btn btn--hijau" href="${esc(fb)}" target="_blank" rel="noopener">${ikon("facebook")} Hubungi melalui Facebook<span class="sr-only"> (pautan luar)</span></a>`)}
       </div></div>`;
     }
     return heroHalaman("Sumbangan", "Bahagian draf — tiada butang bayaran atau akaun dipaparkan sehingga butiran tabung diluluskan.", "Sumbangan") + `
@@ -877,7 +979,7 @@
     const h = K.hubungi;
     const sah = h.alamatDisahkan;
     const pin = boleh(h.petaPin) && h.petaPin.lat ? h.petaPin : null;
-    return heroHalaman("Hubungi <em>Kami</em>", "Facebook madrasah dan telefon Admin Madrasah ialah saluran yang boleh digunakan sekarang. Maklumat lain akan ditambah selepas disahkan.", "Hubungi") + `
+    return heroHalaman("Hubungi <em>Kami</em>", "Hubungi madrasah melalui telefon Admin Madrasah atau Facebook.", "Hubungi") + `
     <div class="seksyen"><div class="bekas">
       <h2 class="sr-only">Saluran hubungan</h2>
       <div class="grid-hubungi blok">

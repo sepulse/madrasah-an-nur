@@ -64,7 +64,9 @@ Nombor pendaftaran rasmi mengikut borang permohonan madrasah: **Majlis Islam Sar
    `app.js` dalam **semua** fail `.html` (format `?v=TTTTBBHHx`, cth. `?v=20261201a`) supaya pelayar
    memuat turun versi baharu, bukan salinan cache lama.
 2. Komit perubahan.
-3. Deploy (lihat bawah), kemudian semak <https://mtag.com.my>.
+3. Deploy (lihat bawah). **Tunggu kira-kira satu minit** sebelum menyemak
+   <https://mtag.com.my>: jika fail `?v=` baharu dibuka sebelum deploy tersebar ke semua edge,
+   Cloudflare boleh menyimpan salinan lama di bawah URL baharu (dihadkan 10 minit oleh `_headers`).
 4. `git push origin main`.
 
 ## Deploy ke Cloudflare Pages

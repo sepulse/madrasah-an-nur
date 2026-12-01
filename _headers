@@ -1,12 +1,16 @@
 # Cloudflare Pages: tempoh cache pelayar.
 # CSS, JS dan kandungan sentiasa dipanggil dengan ?v=… (tukar nilai v setiap kali berubah),
-# jadi selamat disimpan setahun.
+# jadi selamat disimpan setahun dalam pelayar. Cache edge Cloudflare dihadkan 10 minit: semasa deploy,
+# edge boleh tersimpan fail lama di bawah ?v= baharu jika diminta sebelum deploy tersebar.
 /assets/css/*
   Cache-Control: public, max-age=31536000, immutable
+  Cloudflare-CDN-Cache-Control: max-age=600
 /assets/js/*
   Cache-Control: public, max-age=31536000, immutable
+  Cloudflare-CDN-Cache-Control: max-age=600
 /kandungan/*
   Cache-Control: public, max-age=31536000, immutable
+  Cloudflare-CDN-Cache-Control: max-age=600
 
 # Foto, poster dan ikon: 30 hari. Jika mengganti gambar, guna nama fail baharu.
 /assets/img/*

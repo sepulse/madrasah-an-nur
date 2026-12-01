@@ -115,6 +115,13 @@ Apps Script (borang daftar minat → Google Sheet) dikemas kini melalui clasp. L
 - Ikon tab: `favicon.ico` (akar) dan `assets/img/ikon/favicon-32.png`; ikon skrin utama telefon:
   `assets/img/ikon/apple-touch-icon.png` (180 px, latar putih). Dijana daripada
   `assets/img/logo/logo-asal-lutsinar.png`.
+- Logo di laman: `logo-200.webp` (kepala dan kaki) dan `logo-400.webp` (halaman Tentang), ditetapkan
+  dalam `tetapan.logo` / `tetapan.logoBesar`. PNG asal hanya untuk JSON-LD dan penjanaan ikon.
+- Gambar pratonton perkongsian (`og:image`): `assets/img/foto/og-mtag-1200x630.jpg`.
+- PDF besar dimampatkan sebelum dimuat naik (gambar RGB → JPEG kualiti 80, resolusi kekal). Panduan
+  2027 turun daripada 5.0 MB ke 2.1 MB; asal ada dalam sejarah git.
+- `_headers` juga menetapkan header keselamatan untuk semua halaman (HSTS, `X-Frame-Options`,
+  `Permissions-Policy`).
 
 - `functions/_middleware.js` (Pages Function) menghantar `www.mtag.com.my` dan
   `madrasah-an-nur.pages.dev` ke `https://mtag.com.my` dengan redirect 301. URL pratonton deploy

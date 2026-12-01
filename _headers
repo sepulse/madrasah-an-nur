@@ -1,3 +1,13 @@
+# Header keselamatan untuk semua halaman.
+# - HSTS: pelayar sentiasa guna HTTPS (1 tahun). Tiada includeSubDomains supaya subdomain lain tidak terjejas.
+# - X-Frame-Options: laman tidak boleh dibenamkan dalam laman lain (elak clickjacking).
+# - Permissions-Policy: tutup kamera, mikrofon, lokasi, pembayaran dan USB yang tidak digunakan.
+# (X-Content-Type-Options dan Referrer-Policy sudah ditambah sendiri oleh Cloudflare Pages.)
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
 # Cloudflare Pages: tempoh cache pelayar.
 # CSS, JS dan kandungan sentiasa dipanggil dengan ?v=… (tukar nilai v setiap kali berubah),
 # jadi selamat disimpan setahun dalam pelayar. Cache edge Cloudflare dihadkan 10 minit: semasa deploy,

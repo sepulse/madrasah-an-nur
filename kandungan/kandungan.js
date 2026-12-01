@@ -24,7 +24,9 @@ window.KANDUNGAN = {
     // false → laman awam hanya memaparkan item berstatus rasmi/facebook/media atau diluluskan: true.
     awamIkutDraf: true,
     tarikhSemakanPenyelidikan: "22 Oktober 2026",
-    logo: "assets/img/logo/logo-asal-lutsinar.png",
+    logo: "assets/img/logo/logo-200.webp",      // kepala & kaki (52–88 px)
+    logoBesar: "assets/img/logo/logo-400.webp", // halaman Tentang (200 px)
+    // Sumber asal: assets/img/logo/logo-asal-lutsinar.png (juga untuk JSON-LD dan ikon).
     // Logo asal pengguna (latar putih dibuang). Versi kemas AI ada di assets/img/logo/ tetapi
     // khat dan ejaannya belum disemak — jangan tukar ke versi itu sebelum diluluskan.
     logoCatatan: "Logo asal pengguna. Versi kemas AI belum diluluskan sebagai aset rasmi."
@@ -472,7 +474,7 @@ window.KANDUNGAN = {
       { tajuk: "Borang Permohonan Kemasukan Pelajar", keterangan: "Program Akademik · Sesi 2027 · 3 halaman. Cetak, isi dengan HURUF BESAR dan sertakan dokumen sokongan.",
         fail: "assets/dokumen/borang-permohonan-akademik-mtang-2027.pdf", saiz: "PDF · 306 KB", utama: true },
       { tajuk: "Panduan Kemasukan & Program Akademik MTANG 2027", keterangan: "Pengenalan program, kurikulum, jadual, syarat, proses permohonan dan yuran · 16 halaman.",
-        fail: "assets/dokumen/panduan-kemasukan-akademik-mtang-2027.pdf", saiz: "PDF · 5.0 MB" }
+        fail: "assets/dokumen/panduan-kemasukan-akademik-mtang-2027.pdf", saiz: "PDF · 2.1 MB" }
     ],
 
     // Ringkasan daripada "Panduan Kemasukan & Program Akademik MTANG 2027" (taklimat 29 Nov 2026).

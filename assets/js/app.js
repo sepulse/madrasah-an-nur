@@ -617,7 +617,7 @@
         <h2>${esc(nama)}</h2>
         <p style="color:var(--teks-lembut)">${esc(lokasi)} · Bahagian Samarahan</p>
         ${lencana(K.identiti.nama)}${nota(K.identiti.nama.catatan)}
-        <img src="${esc(K.tetapan.logo)}" alt="Logo ${esc(nama)}: bintang lapan kuning dengan bangunan hijau, jaringan geometri biru dan khat nama madrasah." width="200" height="200" style="width:200px;height:auto;margin-top:24px">
+        <img src="${esc(K.tetapan.logoBesar || K.tetapan.logo)}" alt="Logo ${esc(nama)}: bintang lapan kuning dengan bangunan hijau, jaringan geometri biru dan khat nama madrasah." width="200" height="200" style="width:200px;height:auto;margin-top:24px">
         ${nota(K.tetapan.logoCatatan)}
       </aside>
       <div>

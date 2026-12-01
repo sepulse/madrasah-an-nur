@@ -12,6 +12,8 @@ Copy-Item (Join-Path $repo "*.html") $keluar
 Remove-Item (Join-Path $keluar "semakan.html") -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $repo "robots.txt") $keluar
 Copy-Item (Join-Path $repo "sitemap.xml") $keluar
+Copy-Item (Join-Path $repo "favicon.ico") $keluar
+Copy-Item (Join-Path $repo "_headers") $keluar
 Copy-Item -Recurse (Join-Path $repo "assets") $keluar
 Copy-Item -Recurse (Join-Path $repo "kandungan") $keluar
 Push-Location $repo

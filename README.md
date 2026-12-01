@@ -101,6 +101,15 @@ Apps Script (borang daftar minat → Google Sheet) dikemas kini melalui clasp. L
 - `index.html` mengandungi data berstruktur JSON-LD (`School`): nama, alamat, telefon, logo, Facebook.
 - Cloudflare menambah blok "content signals" sendiri di atas `robots.txt` (tetapan *Managed robots.txt*).
 
+## Cache dan ikon
+
+- `_headers` menetapkan cache pelayar: CSS, JS dan `kandungan/` setahun (kerana dipanggil dengan
+  `?v=`), gambar dan ikon 30 hari, PDF dalam `assets/dokumen/` sehari. **Jika mengganti gambar,
+  guna nama fail baharu**, jika tidak pelawat lama mungkin melihat gambar lama sehingga 30 hari.
+- Ikon tab: `favicon.ico` (akar) dan `assets/img/ikon/favicon-32.png`; ikon skrin utama telefon:
+  `assets/img/ikon/apple-touch-icon.png` (180 px, latar putih). Dijana daripada
+  `assets/img/logo/logo-asal-lutsinar.png`.
+
 ## Perkara tertunggak
 
 - `www.mtag.com.my` memaparkan laman yang sama tanpa redirect. Tambah redirect 301 ke

@@ -7,7 +7,9 @@
  */
 
 const NAMA_TAB = "Pendaftaran";
-const LAJUR = ["Masa", "Jenis", "Nama pelajar", "No. telefon", "Peringkat", "Umur anak", "Mesej", "Persetujuan PDPA", "E-mel", "Pengesahan e-mel"];
+// Lajur baharu sentiasa ditambah di HUJUNG supaya data lama dalam Sheet tidak beralih.
+const LAJUR = ["Masa", "Jenis", "Nama pelajar", "No. telefon ibu bapa / penjaga", "Peringkat", "Umur pelajar (2027)", "Mesej", "Persetujuan PDPA", "E-mel", "Pengesahan e-mel", "Nama ibu bapa / penjaga"];
+const LAJUR_PENGESAHAN = LAJUR.indexOf("Pengesahan e-mel") + 1;
 const JENIS = ["Daftar minat", "Pertanyaan kemasukan"];
 const MADRASAH = "Madrasah Tahfiz An Nur Gedong";
 const HAD_EMEL_SEHARI = 50; // had e-mel pengesahan sehari, di bawah kuota Gmail (~100)
@@ -22,6 +24,7 @@ function doPost(e) {
   if (p.laman) return balas({ ok: true });
 
   const nama = teks(p.nama, 100);
+  const namaPenjaga = teks(p.namaPenjaga, 100);
   const telefon = teks(p.telefon, 20);
   const peringkat = teks(p.peringkat, 30);
   const umur = teks(p.umur, 4);
@@ -37,11 +40,12 @@ function doPost(e) {
   if (emel && !/^[^\s@<>",;]+@[^\s@<>",;]+\.[a-z]{2,}$/.test(emel)) return balas({ ok: false, ralat: "Alamat e-mel tidak sah." });
   if (PERINGKAT.indexOf(peringkat) < 0) return balas({ ok: false, ralat: "Peringkat tidak sah." });
   const nUmur = umur ? Number(umur) : "";
-  if (umur && !(Number.isInteger(nUmur) && nUmur >= 5 && nUmur <= 20)) return balas({ ok: false, ralat: "Umur anak mesti antara 5 dan 20 tahun." });
+  if (umur && !(Number.isInteger(nUmur) && nUmur >= 5 && nUmur <= 20)) return balas({ ok: false, ralat: "Umur pelajar mesti antara 5 dan 20 tahun." });
 
-  // Had kekerapan: hantaran yang sama (telefon, jenis, peringkat, umur) sekali setiap 2 minit.
+  // Had kekerapan: hantaran yang sama (telefon, jenis, peringkat, umur, nama pelajar) sekali setiap 2 minit.
+  // Nama pelajar disertakan supaya adik-beradik (cth. kembar) boleh didaftar berturut-turut.
   const cache = CacheService.getScriptCache();
-  const kunciTel = ["dup", telefon.replace(/\D/g, ""), jenis, peringkat, nUmur].join("|");
+  const kunciTel = ["dup", telefon.replace(/\D/g, ""), jenis, peringkat, nUmur, nama.toLowerCase()].join("|");
   if (cache.get(kunciTel)) {
     return balas({ ok: false, ralat: "Maklumat dengan nombor ini baru sahaja diterima. Sila tunggu sebentar sebelum menghantar semula." });
   }
@@ -54,7 +58,7 @@ function doPost(e) {
     sh = helaian();
     // Telefon disimpan sebagai teks (awalan ') supaya sifar di hadapan tidak hilang.
     sh.appendRow([new Date(), selamat(jenis), selamat(nama), "'" + telefon, peringkat, nUmur, selamat(mesej), "Ya",
-      selamat(emel), emel ? "Menghantar…" : ""]);
+      selamat(emel), emel ? "Menghantar…" : "", selamat(namaPenjaga)]);
     baris = sh.getLastRow();
   } finally {
     kunci.releaseLock();
@@ -63,8 +67,8 @@ function doPost(e) {
 
   let emelDihantar = false;
   if (emel) {
-    emelDihantar = hantarPengesahan(cache, emel, nama, jenis, peringkat);
-    sh.getRange(baris, LAJUR.length).setValue(emelDihantar ? "Dihantar" : "Tidak dihantar");
+    emelDihantar = hantarPengesahan(cache, emel, nama, namaPenjaga, jenis, peringkat);
+    sh.getRange(baris, LAJUR_PENGESAHAN).setValue(emelDihantar ? "Dihantar" : "Tidak dihantar");
   }
   return balas({ ok: true, emel: emelDihantar });
 }
@@ -72,7 +76,7 @@ function doPost(e) {
 // E-mel pengesahan automatik kepada ibu bapa / penjaga (medan nama ialah nama pelajar). Kegagalan menghantar tidak
 // menggagalkan pendaftaran; status direkodkan dalam lajur "Pengesahan e-mel".
 // Had: satu e-mel bagi setiap alamat setiap 10 minit, dan kuota harian Gmail.
-function hantarPengesahan(cache, emel, nama, jenis, peringkat) {
+function hantarPengesahan(cache, emel, nama, namaPenjaga, jenis, peringkat) {
   const kunciEmel = "emel|" + emel;
   if (cache.get(kunciEmel)) return false;
   // Had harian keseluruhan supaya alamat berselang-seli tidak menghabiskan kuota.
@@ -81,7 +85,9 @@ function hantarPengesahan(cache, emel, nama, jenis, peringkat) {
   const bilHari = Number(prop.getProperty(kunciHari) || 0);
   if (bilHari >= HAD_EMEL_SEHARI) return false;
   // Nama hanya huruf, ruang dan . ' @ / - supaya e-mel tidak boleh membawa pautan atau teks lain.
-  nama = nama.replace(/[^\p{L}\s.'@\/-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  const bersih = (s) => s.replace(/[^\p{L}\s.'@\/-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  nama = bersih(nama);
+  const sapaan = bersih(namaPenjaga) || "Tuan/Puan";
   const bagi = nama ? " bagi " + nama : "";
   try {
     if (MailApp.getRemainingDailyQuota() < 1) return false;
@@ -91,7 +97,7 @@ function hantarPengesahan(cache, emel, nama, jenis, peringkat) {
       name: MADRASAH,
       subject: "Pengesahan: " + jenis + " diterima — " + MADRASAH,
       body: [
-        "Assalamualaikum Tuan/Puan,",
+        "Assalamualaikum " + sapaan + ",",
         "",
         "Terima kasih. Maklumat " + jenis.toLowerCase() + bagi + " untuk " + peringkat + " telah kami terima pada " + masa + ".",
         "",

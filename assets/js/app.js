@@ -917,15 +917,16 @@
     return `<form class="borang" data-borang-minat novalidate>
       <input type="hidden" name="jenis" value="${esc(jenis)}">
       <div class="borang__perangkap" aria-hidden="true"><label for="b-laman">Jangan isi medan ini</label><input id="b-laman" name="laman" tabindex="-1" autocomplete="off"></div>
-      <div class="borang__baris">
-        <div class="medan"><label for="b-nama">Nama pelajar <span class="wajib" aria-hidden="true">*</span></label><input id="b-nama" name="nama" autocomplete="off" maxlength="100" required></div>
-        <div class="medan"><label for="b-tel">No. telefon <span class="wajib" aria-hidden="true">*</span></label><input id="b-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="cth. 012-345 6789" required></div>
-      </div>
-      <div class="medan"><label for="b-emel">E-mel <span class="medan__nota">(pilihan, untuk menerima pengesahan)</span></label><input id="b-emel" name="emel" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="cth. nama@gmail.com"></div>
+      <div class="medan"><label for="b-nama">Nama pelajar <span class="wajib" aria-hidden="true">*</span></label><input id="b-nama" name="nama" autocomplete="off" maxlength="100" required></div>
       <div class="borang__baris">
         <div class="medan"><label for="b-peringkat">Peringkat diminati <span class="wajib" aria-hidden="true">*</span></label><select id="b-peringkat" name="peringkat" required><option value="">Pilih</option>${km.pilihanPeringkat.map((p) => `<option>${esc(p)}</option>`).join("")}</select></div>
-        <div class="medan"><label for="b-umur">Umur anak (tahun)</label><input id="b-umur" name="umur" type="number" inputmode="numeric" min="5" max="20"></div>
+        <div class="medan"><label for="b-umur">Umur pelajar pada 2027</label><input id="b-umur" name="umur" type="number" inputmode="numeric" min="5" max="20" placeholder="cth. 13"></div>
       </div>
+      <div class="borang__baris">
+        <div class="medan"><label for="b-penjaga">Nama ibu bapa / penjaga <span class="medan__nota">(pilihan)</span></label><input id="b-penjaga" name="namaPenjaga" autocomplete="name" maxlength="100"></div>
+        <div class="medan"><label for="b-tel">No. telefon ibu bapa / penjaga <span class="wajib" aria-hidden="true">*</span></label><input id="b-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="cth. 012-345 6789" required></div>
+      </div>
+      <div class="medan"><label for="b-emel">E-mel ibu bapa / penjaga <span class="medan__nota">(pilihan, untuk menerima pengesahan)</span></label><input id="b-emel" name="emel" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="cth. nama@gmail.com"></div>
       <div class="medan"><label for="b-mesej">${esc(labelMesej)}</label><textarea id="b-mesej" name="mesej" rows="4" maxlength="1000"></textarea></div>
       <div class="medan medan--semak"><input id="b-setuju" name="persetujuan" type="checkbox" value="ya" required><label for="b-setuju">${esc(km.persetujuan)} <span class="wajib" aria-hidden="true">*</span></label></div>
       <p class="borang__privasi">${esc(km.notisPrivasi)}</p>
@@ -1312,7 +1313,7 @@
           : salah === f.elements.emel
             ? "Alamat e-mel tidak sah. Semak semula, atau kosongkan medan ini."
           : salah === f.elements.umur
-            ? "Umur anak mesti nombor bulat antara 5 dan 20 tahun."
+            ? "Umur pelajar mesti nombor bulat antara 5 dan 20 tahun."
             : "Sila lengkapkan medan bertanda * dan tandakan kotak persetujuan.");
         if (salah) salah.focus();
         return;

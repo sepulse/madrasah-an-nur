@@ -10,10 +10,14 @@ pangkalan data.
 ## Melihat laman secara tempatan
 
 ```powershell
-python -m http.server 8080
+npx -y serve@14 -l 8080 .
 ```
 
 kemudian buka http://localhost:8080. (Konfigurasi `.claude/launch.json` menjalankan arahan yang sama.)
+
+Pautan dalaman menggunakan URL bersih tanpa `.html` (cth. `kemasukan`, `./` untuk Beranda), sama
+seperti di Cloudflare Pages. `serve` menyokong URL bersih; `python -m http.server` tidak, jadi
+menu tidak akan berfungsi dengannya.
 
 ## Mengubah kandungan
 
@@ -110,11 +114,10 @@ Apps Script (borang daftar minat → Google Sheet) dikemas kini melalui clasp. L
   `assets/img/ikon/apple-touch-icon.png` (180 px, latar putih). Dijana daripada
   `assets/img/logo/logo-asal-lutsinar.png`.
 
-## Perkara tertunggak
-
-- `www.mtag.com.my` memaparkan laman yang sama tanpa redirect. Tambah redirect 301 ke
-  `https://mtag.com.my` dalam papan pemuka Cloudflare (Rules → Redirect Rules).
-- Daftar laman di Google Search Console dan hantar `https://mtag.com.my/sitemap.xml`.
+- `functions/_middleware.js` (Pages Function) menghantar `www.mtag.com.my` dan
+  `madrasah-an-nur.pages.dev` ke `https://mtag.com.my` dengan redirect 301. URL pratonton deploy
+  (`<hash>.madrasah-an-nur.pages.dev`) tidak diredirect. Wrangler membaca folder `functions/`
+  daripada akar repo semasa deploy.
 
 ## Struktur
 

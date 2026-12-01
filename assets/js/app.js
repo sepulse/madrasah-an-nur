@@ -162,15 +162,15 @@
 
   /* ---------------- Navigasi ---------------- */
   const NAV = [
-    { id: "beranda", href: "index.html", teks: "Beranda" },
-    { id: "tentang", href: "tentang.html", teks: "Tentang Kami" },
-    { id: "pengajian", href: "pengajian.html", teks: "Pengajian" },
-    { id: "aktiviti", href: "aktiviti.html", teks: "Aktiviti & Berita" },
-    { id: "galeri", href: "galeri.html", teks: "Galeri" },
-    { id: "kemasukan", href: "kemasukan.html", teks: "Kemasukan" },
-    { id: "daftar-minat", href: "daftar-minat.html", teks: "Daftar Minat" },
-    { id: "sumbangan", href: "sumbangan.html", teks: "Sumbangan", tunjuk: () => draf || K.sumbangan.aktif },
-    { id: "hubungi", href: "hubungi.html", teks: "Hubungi", cta: true }
+    { id: "beranda", href: "./", teks: "Beranda" },
+    { id: "tentang", href: "tentang", teks: "Tentang Kami" },
+    { id: "pengajian", href: "pengajian", teks: "Pengajian" },
+    { id: "aktiviti", href: "aktiviti", teks: "Aktiviti & Berita" },
+    { id: "galeri", href: "galeri", teks: "Galeri" },
+    { id: "kemasukan", href: "kemasukan", teks: "Kemasukan" },
+    { id: "daftar-minat", href: "daftar-minat", teks: "Daftar Minat" },
+    { id: "sumbangan", href: "sumbangan", teks: "Sumbangan", tunjuk: () => draf || K.sumbangan.aktif },
+    { id: "hubungi", href: "hubungi", teks: "Hubungi", cta: true }
   ];
   const nama = K.identiti.nama.nilai;
   const fb = K.hubungi.facebook.nilai;
@@ -185,7 +185,7 @@
     if (draf) {
       return `<div class="bar-draf" role="region" aria-label="Mod draf"><div class="bekas">
         <span class="bar-draf__teks"><strong>Draf semakan</strong> <span>Label status, nota dan bahagian belum lengkap dipaparkan.</span></span>
-        <span class="bar-draf__aksi"><a href="semakan.html">Senarai semakan</a><button type="button" data-tukar-mod="awam">Pratonton laman awam</button></span>
+        <span class="bar-draf__aksi"><a href="semakan">Senarai semakan</a><button type="button" data-tukar-mod="awam">Pratonton laman awam</button></span>
       </div></div>`;
     }
     return `<div class="bar-draf" role="region" aria-label="Mod pratonton"><div class="bekas">
@@ -209,7 +209,7 @@
           </span>
         </div></div>
         <div class="kepala__utama"><div class="bekas">
-          <a class="jenama" href="index.html" aria-label="${esc(nama)} — Beranda">
+          <a class="jenama" href="./" aria-label="${esc(nama)} — Beranda">
             <img src="${esc(K.tetapan.logo)}" alt="" width="52" height="52">
             <span class="jenama__teks"><span class="jenama__kecil">Madrasah Tahfiz</span> <span class="jenama__besar">An Nur Gedong</span></span>
           </a>
@@ -222,8 +222,8 @@
       </header>
       <div class="pantas" aria-label="Pautan pantas">
         <a href="${esc(fb)}" target="_blank" rel="noopener">${ikon("facebook")}<span>Facebook</span></a>
-        <a href="hubungi.html#lokasi">${ikon("lokasi")}<span>Lokasi</span></a>
-        <a href="kemasukan.html">${ikon("pertanyaan")}<span>Pertanyaan</span></a>
+        <a href="hubungi#lokasi">${ikon("lokasi")}<span>Lokasi</span></a>
+        <a href="kemasukan">${ikon("pertanyaan")}<span>Pertanyaan</span></a>
       </div>`;
   }
 
@@ -233,10 +233,10 @@
     const sosial = [
       `<a href="${esc(fb)}" target="_blank" rel="noopener" aria-label="Facebook (pautan luar)">${ikon("facebook")}</a>`,
       peta ? `<a href="${esc(peta)}" target="_blank" rel="noopener" aria-label="Google Maps (pautan luar)">${ikon("lokasi")}</a>` : "",
-      `<a href="kemasukan.html" aria-label="Pertanyaan kemasukan">${ikon("pertanyaan")}</a>`
+      `<a href="kemasukan" aria-label="Pertanyaan kemasukan">${ikon("pertanyaan")}</a>`
     ].join("");
     const sebaris = pautan.map((n) => `<li><a href="${n.href}">${n.teks}</a></li>`).join("")
-      + (draf ? '<li><a href="semakan.html">Senarai semakan (draf)</a></li>' : "");
+      + (draf ? '<li><a href="semakan">Senarai semakan (draf)</a></li>' : "");
     return `<footer class="kaki">
       <div class="kaki__siluet" aria-hidden="true">${MASJID}${GELOMBANG}</div>
       <div class="kaki__jalur">
@@ -247,7 +247,7 @@
           <span class="kaki__tera" aria-hidden="true">${ikon("bintang")}</span>
           <div class="kaki__atas-baris">
             <div>
-              <a class="kaki__jenama" href="index.html">
+              <a class="kaki__jenama" href="./">
                 <img src="${esc(K.tetapan.logo)}" alt="Logo ${esc(nama)}" width="88" height="88" loading="lazy">
                 <span class="kaki__nama"><span class="kaki__nama-kecil">Madrasah Tahfiz</span><span class="kaki__nama-besar">An Nur Gedong</span></span>
               </a>
@@ -259,7 +259,7 @@
               <p class="kaki__baris-hubungi">
                 <span>Facebook : <a href="${esc(fb)}" target="_blank" rel="noopener">${esc(K.hubungi.facebook.label)}<span class="sr-only"> (pautan luar)</span></a></span>
                 ${peta ? `<span>Peta : <a href="${esc(peta)}" target="_blank" rel="noopener">Google Maps<span class="sr-only"> (pautan luar)</span></a></span>` : ""}
-                <span>Pertanyaan : <a href="kemasukan.html">Kemasukan</a></span>
+                <span>Pertanyaan : <a href="kemasukan">Kemasukan</a></span>
               </p>
             </div>
           </div>
@@ -279,7 +279,7 @@
     return `<section class="hero-halaman corak">
       ${bintangHiasan()}
       <div class="bekas">
-        <p class="hero-halaman__denai"><a href="index.html">Beranda</a> / ${esc(denai)}</p>
+        <p class="hero-halaman__denai"><a href="./">Beranda</a> / ${esc(denai)}</p>
         ${arab ? `<p class="arab" lang="ar">${esc(arab)}</p>` : ""}
         <h1>${judul}</h1>
         ${teks ? `<p>${teks}</p>` : ""}
@@ -355,7 +355,7 @@
     if (!h || !h.aktif) return "";
     return `<section class="hebahan seksyen--krim corak--gelap" id="hebahan" aria-labelledby="hebahan-judul">
       <div class="bekas hebahan__grid">
-        <a class="hebahan__poster" href="kemasukan.html" aria-label="Lihat butiran pengambilan ${esc(h.sesi)}">
+        <a class="hebahan__poster" href="kemasukan" aria-label="Lihat butiran pengambilan ${esc(h.sesi)}">
           <img src="${esc(h.poster)}" srcset="${esc(h.poster.replace('.webp','-640.webp'))} 640w, ${esc(h.poster)} 906w" sizes="(max-width:640px) calc(100vw - 55px), 440px" alt="${esc(h.posterAlt)}" loading="lazy" decoding="async" width="906" height="1280">
         </a>
         <div class="hebahan__isi">
@@ -367,9 +367,9 @@
             <li>${ikon("pertanyaan")}<span><strong>Pertanyaan &amp; pendaftaran</strong><a href="${esc(h.telefonHref)}">${esc(h.telefon)}</a> · ${esc(h.telefonPeranan)}</span></li>
           </ul>
           <div class="hero__aksi">
-            <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
-            <a class="btn btn--garis" href="kemasukan.html#muat-turun">${ikon("muatTurun")} Borang permohonan</a>
-            <a class="btn btn--garis" href="kemasukan.html">Butiran kemasukan</a>
+            <a class="btn btn--hijau" href="daftar-minat">Daftar minat ${ikon("anakPanah")}</a>
+            <a class="btn btn--garis" href="kemasukan#muat-turun">${ikon("muatTurun")} Borang permohonan</a>
+            <a class="btn btn--garis" href="kemasukan">Butiran kemasukan</a>
             <a class="btn btn--garis" href="${esc(h.poster)}" target="_blank" rel="noopener">Lihat poster penuh<span class="sr-only"> (tab baharu)</span></a>
           </div>
         </div>
@@ -397,7 +397,7 @@
           <p>Alamat madrasah: ${esc(h.alamatPoster)}.</p>
           <div class="hero__aksi">
             <a class="btn btn--hijau" href="#muat-turun">${ikon("muatTurun")} Borang permohonan</a>
-            <a class="btn btn--garis" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
+            <a class="btn btn--garis" href="daftar-minat">Daftar minat ${ikon("anakPanah")}</a>
             <a class="btn btn--garis" href="${esc(h.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(h.telefon)}</a>
           </div>
         </div>
@@ -519,7 +519,7 @@
         <p class="hero__lokasi">${ikon("lokasi")} ${esc(lokasi)} · Bahagian Samarahan</p>
         <div class="hero__aksi">
           ${hebahan ? `<a class="btn btn--kuning" href="#hebahan">Pengambilan ${esc(hebahan.sesi.replace(/^Sesi\s+/i, ""))} dibuka ${ikon("anakPanah")}</a>` : ""}
-          <a class="btn ${hebahan ? "btn--garis-putih" : "btn--kuning"}" href="pengajian.html">Lihat pengajian ${ikon("anakPanah")}</a>
+          <a class="btn ${hebahan ? "btn--garis-putih" : "btn--kuning"}" href="pengajian">Lihat pengajian ${ikon("anakPanah")}</a>
           <a class="btn btn--garis-putih" href="${esc(fb)}" target="_blank" rel="noopener">${ikon("facebook")} Facebook madrasah<span class="sr-only"> (pautan luar)</span></a>
         </div>
       </div>
@@ -530,7 +530,7 @@
     ${aktiviti.length ? `<section class="ticker" aria-label="Aktiviti terkini">
       <span class="ticker__label">${ikon("bintang").replace("<svg", '<svg style="width:16px;height:16px"')}<span>Terkini</span></span>
       <div class="ticker__jalur"><ul class="ticker__senarai">
-        ${[0, 1].map((salinan) => aktiviti.map((a) => `<li${salinan ? ' aria-hidden="true"' : ""}><a href="aktiviti.html#${esc(a.id)}"${salinan ? ' tabindex="-1"' : ""}><time>${esc(a.tarikh)}</time>${esc(a.tajuk)}</a></li>`).join("")).join("")}
+        ${[0, 1].map((salinan) => aktiviti.map((a) => `<li${salinan ? ' aria-hidden="true"' : ""}><a href="aktiviti#${esc(a.id)}"${salinan ? ' tabindex="-1"' : ""}><time>${esc(a.tarikh)}</time>${esc(a.tajuk)}</a></li>`).join("")).join("")}
       </ul></div>
       <button type="button" class="ticker__jeda" aria-label="Jeda tatalan">${ikon("jeda")}</button>
     </section>` : ""}
@@ -549,7 +549,7 @@
           <p class="besar">Institusi tahfiz swasta di ${esc(lokasi)}, Bahagian Samarahan, bagi peringkat rendah, menengah dan lepasan SPM. ${lencana({ status: "rasmi", sumber: ["jais", "kiswaSenarai"] })}</p>
           ${boleh(intro) ? `<p>${esc(intro.nilai)} ${lencana(intro)}</p>${nota(intro.catatan)}` : ""}
           <p>${esc(K.pengajian.teras[1].teks)}</p>
-          <a class="pautan-anak-panah" href="tentang.html">Profil institusi ${ikon("anakPanah")}</a>
+          <a class="pautan-anak-panah" href="tentang">Profil institusi ${ikon("anakPanah")}</a>
         </div>
       </div>
     </section>
@@ -560,7 +560,7 @@
       <div class="bekas">
         <div class="kepala-seksyen">
           <div><span class="label-atas">Peringkat pengajian</span><h2 class="tajuk-seksyen">Peringkat <span class="tajuk-sorot">pengajian</span></h2></div>
-          <a class="pautan-anak-panah" href="pengajian.html">Semua tentang pengajian ${ikon("anakPanah")}</a>
+          <a class="pautan-anak-panah" href="pengajian">Semua tentang pengajian ${ikon("anakPanah")}</a>
         </div>
         <div class="peringkat">${K.pengajian.peringkat.filter(boleh).map(kadPeringkat).join("")}</div>
         ${draf ? `<p style="margin-top:18px;color:var(--teks-lembut);font-size:15px">${esc(K.pengajian.peringkatCatatan)}</p>` : ""}
@@ -571,7 +571,7 @@
       <div class="bekas">
         <div class="kepala-seksyen">
           <div><span class="label-atas">Aktiviti & berita</span><h2 class="tajuk-seksyen">Terkini dari <span class="tajuk-sorot">madrasah</span></h2></div>
-          <a class="pautan-anak-panah" href="aktiviti.html">Semua aktiviti ${ikon("anakPanah")}</a>
+          <a class="pautan-anak-panah" href="aktiviti">Semua aktiviti ${ikon("anakPanah")}</a>
         </div>
         <div class="grid-aktiviti">${aktiviti.slice(0, 3).map(kadAktiviti).join("")}</div>
       </div>
@@ -581,7 +581,7 @@
       <div class="bekas">
         <div class="kepala-seksyen">
           <div><span class="label-atas">Liputan luar</span><h2 class="tajuk-seksyen">Dalam <span class="tajuk-sorot">berita</span></h2></div>
-          <a class="pautan-anak-panah" href="aktiviti.html#liputan">Semua liputan ${ikon("anakPanah")}</a>
+          <a class="pautan-anak-panah" href="aktiviti#liputan">Semua liputan ${ikon("anakPanah")}</a>
         </div>
         ${garisMasa(K.liputan)}
         ${draf ? `<p style="margin-top:28px;font-size:14px;color:rgba(255,255,255,.7)">${esc(K.liputanCatatan)}</p>` : ""}
@@ -597,9 +597,9 @@
           <p>Ikuti perkembangan madrasah di Facebook atau hubungi kami untuk pertanyaan kemasukan.</p>
         </div>
         <div class="cta__pilihan">
-          <a href="kemasukan.html"><span><strong>Pertanyaan kemasukan</strong><span>Pengambilan sesi 2027 &amp; borang permohonan</span></span>${ikon("anakPanah")}</a>
+          <a href="kemasukan"><span><strong>Pertanyaan kemasukan</strong><span>Pengambilan sesi 2027 &amp; borang permohonan</span></span>${ikon("anakPanah")}</a>
           <a href="${esc(fb)}" target="_blank" rel="noopener"><span><strong>Facebook madrasah</strong><span>Aktiviti dan pengumuman terkini</span></span>${ikon("luar")}</a>
-          ${draf || K.sumbangan.aktif ? `<a href="sumbangan.html"><span><strong>Sumbangan</strong><span>${K.sumbangan.aktif ? "Saluran yang disahkan" : "Draf — menunggu butiran disahkan"}</span></span>${ikon("anakPanah")}</a>` : ""}
+          ${draf || K.sumbangan.aktif ? `<a href="sumbangan"><span><strong>Sumbangan</strong><span>${K.sumbangan.aktif ? "Saluran yang disahkan" : "Draf — menunggu butiran disahkan"}</span></span>${ikon("anakPanah")}</a>` : ""}
         </div>
       </div>
     </section>`;
@@ -896,7 +896,7 @@
         <h2>Daftar minat &amp; <span class="tajuk-sorot">pertanyaan</span></h2>
         <p>Untuk pengambilan pelajar baharu, isi borang daftar minat. Untuk soalan lain, hubungi ${esc(K.hebahan.telefonPeranan)} di <a href="${esc(K.hebahan.telefonHref)}">${esc(K.hebahan.telefon)}</a>.</p>
         <div class="hero__aksi">
-          <a class="btn btn--hijau" href="daftar-minat.html">Daftar minat ${ikon("anakPanah")}</a>
+          <a class="btn btn--hijau" href="daftar-minat">Daftar minat ${ikon("anakPanah")}</a>
           <a class="btn btn--garis" href="${esc(K.hebahan.telefonHref)}">${ikon("pertanyaan")} Hubungi ${esc(K.hebahan.telefon)}</a>
         </div>
       </section>
@@ -941,7 +941,7 @@
     <div class="seksyen"><div class="bekas">
       <section class="blok">
         <h2>${esc(h.tajuk)} ${esc(h.sesi)}</h2>
-        <p>${esc(h.peringkat)} · ${esc(h.kemasukan)}. Taklimat khas pengambilan pada ${esc(h.taklimat.hari)}, ${esc(h.taklimat.tarikh)}. <a href="kemasukan.html">Butiran kemasukan</a></p>
+        <p>${esc(h.peringkat)} · ${esc(h.kemasukan)}. Taklimat khas pengambilan pada ${esc(h.taklimat.hari)}, ${esc(h.taklimat.tarikh)}. <a href="kemasukan">Butiran kemasukan</a></p>
         ${borangMinat("Daftar minat", "Mesej (pilihan)")}
       </section>
     </div></div>`;
@@ -1094,7 +1094,7 @@
 
       <section class="blok">
         <h2>Rekod hubungan bercanggah</h2>
-        <p>Lihat jadual penuh di <a href="hubungi.html">halaman Hubungi</a>. ${esc(K.hubungi.rekodCatatan)}</p>
+        <p>Lihat jadual penuh di <a href="hubungi">halaman Hubungi</a>. ${esc(K.hubungi.rekodCatatan)}</p>
       </section>
 
       <section class="blok">
@@ -1118,9 +1118,9 @@
     <div class="seksyen"><div class="bekas">
       ${notis("", "maklumat", "Pautan tidak ditemui", `<p>Sila kembali ke beranda atau pilih halaman di bawah.</p>
         <div class="hero__aksi">
-          <a class="btn btn--hijau" href="index.html">${ikon("rumah")} Kembali ke Beranda</a>
-          <a class="btn btn--garis" href="kemasukan.html">Kemasukan</a>
-          <a class="btn btn--garis" href="hubungi.html">Hubungi</a>
+          <a class="btn btn--hijau" href="./">${ikon("rumah")} Kembali ke Beranda</a>
+          <a class="btn btn--garis" href="kemasukan">Kemasukan</a>
+          <a class="btn btn--garis" href="hubungi">Hubungi</a>
         </div>`)}
     </div></div>`;
   }

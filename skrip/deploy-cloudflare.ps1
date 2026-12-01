@@ -1,5 +1,6 @@
 # Deploy laman ke Cloudflare Pages (akaun madrasah sahaja).
-# Token dibaca daripada .env (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID) oleh Wrangler.
+# Wrangler mesti disahkan dengan akaun madrasah: `npx wrangler@4 login`, atau token dalam .env
+# (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID). Lihat README, bahagian "Deploy ke Cloudflare Pages".
 # Hanya fail laman disalin; .env, .git, docs dan README tidak dimuat naik.
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot

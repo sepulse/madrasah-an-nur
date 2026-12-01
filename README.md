@@ -1,76 +1,114 @@
-# Laman web Madrasah Tahfiz An Nur Gedong — draf
+# Laman web Madrasah Tahfiz An Nur Gedong (MTANG)
 
-Laman statik (HTML, CSS, JavaScript biasa). Tiada langkah binaan dan tiada pangkalan data, jadi ia boleh dibuka terus dari folder atau dihos di mana-mana pelayan statik (Netlify, GitHub Pages, cPanel).
+Laman rasmi madrasah, **live di <https://mtag.com.my>** (dihos di Cloudflare Pages, projek
+`madrasah-an-nur`). Laman statik (HTML, CSS, JavaScript biasa): tiada langkah binaan dan tiada
+pangkalan data.
 
-## Melihat laman
+> **Versi live ialah versi mutlak.** `origin/main` di GitHub mesti sentiasa sama dengan apa yang
+> di-deploy ke mtag.com.my. Tarik (`git pull`) sebelum mula, komit, deploy, kemudian push.
 
-Klik dua kali `index.html`, atau jalankan pelayan tempatan:
+## Melihat laman secara tempatan
 
-```bash
+```powershell
 python -m http.server 8080
 ```
 
-kemudian buka http://localhost:8080.
+kemudian buka http://localhost:8080. (Konfigurasi `.claude/launch.json` menjalankan arahan yang sama.)
 
 ## Mengubah kandungan
 
-Semua teks, berita, foto dan hubungan ada dalam **satu fail sahaja**: `kandungan/kandungan.js`.
+Semua teks, berita, foto, hubungan dan maklumat kemasukan ada dalam **satu fail**:
+`kandungan/kandungan.js`. Bahagian penting:
 
-Setiap fakta menyimpan `status`, `sumber` dan `catatan`:
+| Kunci | Kandungan |
+|---|---|
+| `hebahan` | Poster pengambilan, program pendidikan, kelebihan dan hala tuju |
+| `kemasukan.dokumen` | Senarai PDF untuk dimuat turun ibu bapa (fail dalam `assets/dokumen/`) |
+| `kemasukan.panduan` | Ringkasan Panduan Program Akademik 2027: struktur, kurikulum, jadual, syarat, proses, yuran, komitmen |
+| `kemasukan.borangUrl` | Web app Apps Script untuk borang daftar minat (lihat `docs/apps-script/ARAHAN.md`) |
+| `aktiviti`, `liputan` | Berita madrasah dan liputan media |
+| `profil`, `sejarah`, `pengurusan` | Halaman Tentang Kami |
 
-| Status | Maksud | Di laman awam (jika `awamIkutDraf: false`) |
-|---|---|---|
-| `rasmi` | Rekod portal JAIS / KISWA | Dipaparkan |
-| `facebook` | Catatan Facebook madrasah | Dipaparkan |
-| `media` | Laporan media | Dipaparkan |
-| `sekunder` | Direktori / sumber pihak ketiga | Disembunyikan |
-| `perlu-sahkan` | Bercanggah atau belum lengkap | Disembunyikan |
-| `editorial` | Ayat cadangan untuk semakan | Disembunyikan |
+### Menambah atau mengganti dokumen muat turun
 
-Selepas pengurusan mengesahkan sesuatu item, tambah `diluluskan: true` padanya. Foto juga hanya muncul di laman awam apabila `diluluskan: true`.
+1. Letak fail PDF dalam `assets/dokumen/` dengan nama huruf kecil tanpa ruang
+   (cth. `borang-permohonan-akademik-mtang-2028.pdf`).
+2. Kemas kini entri dalam `kemasukan.dokumen` (tajuk, keterangan, `fail`, `saiz`). Entri
+   `utama: true` dipaparkan dengan butang hijau.
+
+### Gaya penulisan untuk laman awam
+
+Laman sudah live: jangan paparkan teks berbunyi draf atau nota dalaman kepada pelawat, contohnya
+"Sumber: …", "menurut …", "dalam rekod portal", "akan dikemas kini selepas disahkan" atau
+"perlu disahkan". Nota semakan disimpan dalam medan `catatan` (hanya dipaparkan dalam mod draf).
+
+Nombor pendaftaran rasmi mengikut borang permohonan madrasah: **Majlis Islam Sarawak MIS-SAR-49**,
+**JAKIM YZH 8301**.
 
 ## Mod draf dan mod awam
 
-- `tetapan.mod: "draf"` — label status, nota semakan, bahagian belum lengkap dan halaman `semakan.html` dipaparkan. Butang **Pratonton laman awam** di bar bawah menunjukkan rupa laman selepas diterbitkan.
-- `tetapan.mod: "awam"` — tiada bar draf, label atau nota semakan.
-- `tetapan.awamIkutDraf: true` (tetapan semasa) — laman awam memaparkan kandungan yang sama seperti draf, termasuk foto dan item belum disahkan. Bahagian semakan dalaman (jadual rekod bercanggah, ruang foto kosong, senarai semak, halaman Sumbangan draf) tetap disembunyikan. Tukar kepada `false` untuk kembali kepada penapisan ketat mengikut status dalam jadual di atas.
-
-## Sebelum diterbitkan
-
-1. Lengkapkan medan dalam `semakan.html` (bahagian “Medan menunggu pengesahan”).
-2. Tetapkan `diluluskan: true` pada item dan foto yang sudah disahkan.
-3. Isi `hubungi.alamatDisahkan`, dan `hubungi.whatsapp` (`aktif: true`) jika diluluskan.
-4. Tukar `tetapan.mod` kepada `"awam"`.
-5. Buang baris `<meta name="robots" content="noindex, nofollow">` dalam setiap fail `.html`.
-6. Padam `semakan.html` dan `assets/img/logo/logo-kemas-ai-untuk-semak.png` daripada salinan yang dimuat naik.
-
-## Struktur
-
-```
-index.html, tentang.html, pengajian.html, aktiviti.html, galeri.html,
-kemasukan.html, daftar-minat.html, sumbangan.html, hubungi.html, semakan.html
-docs/apps-script/        ← penerima borang daftar minat → Google Sheet (ARAHAN.md)
-kandungan/kandungan.js   ← sunting di sini
-assets/css/gaya.css      ← reka bentuk (warna daripada logo)
-assets/js/app.js         ← enjin paparan
-assets/img/              ← logo dan foto
-```
-
-Bahan sumber penyelidikan: `D:\Sepul Lab\Madrasah Annur - Bahan Laman Web`.
+- `tetapan.mod: "awam"` (tetapan semasa): tiada bar draf, label status atau nota semakan.
+- `tetapan.mod: "draf"`: label status, nota `catatan`, bahagian semakan dalaman dan `semakan.html`
+  dipaparkan. Butang **Pratonton laman awam** menunjukkan rupa laman selepas diterbitkan.
+- `tetapan.awamIkutDraf: true` (tetapan semasa): laman awam memaparkan semua item tanpa
+  menapis mengikut `status`. Tukar kepada `false` untuk hanya memaparkan item berstatus
+  `rasmi`/`facebook`/`media` atau yang ditanda `diluluskan: true`.
 
 ## Kemas kini laman live
 
-Selepas mengubah CSS/JS/kandungan, tukar nilai `?v=` pada pautan `gaya.css`, `kandungan.js` dan `app.js` dalam semua fail `.html` (contoh `?v=20261023a`) supaya pelayar memuat turun versi baharu, bukan salinan cache lama.
+1. Selepas mengubah CSS/JS/kandungan, tukar nilai `?v=` pada pautan `gaya.css`, `kandungan.js` dan
+   `app.js` dalam **semua** fail `.html` (format `?v=TTTTBBHHx`, cth. `?v=20261201a`) supaya pelayar
+   memuat turun versi baharu, bukan salinan cache lama.
+2. Komit perubahan.
+3. Deploy (lihat bawah), kemudian semak <https://mtag.com.my>.
+4. `git push origin main`.
 
-## Hos Cloudflare Pages (akaun madrasah)
-
-Laman dihos di <https://madrasah-an-nur.pages.dev> (projek Pages `madrasah-an-nur`, akaun
-Cloudflare madrasah). Token disimpan dalam `.env` (tidak masuk git). Untuk deploy:
+## Deploy ke Cloudflare Pages
 
 ```powershell
-cd D:\Project\madrasah-an-nur
+cd "D:\Project\madrasah an-nur"
 powershell -ExecutionPolicy Bypass -File .\skrip\deploy-cloudflare.ps1
 ```
 
 Skrip menyalin fail HTML, `assets/` dan `kandungan/` sahaja ke folder sementara, kemudian
-memuat naik dengan Wrangler. Apps Script dikemas kini melalui clasp — lihat `docs/apps-script/ARAHAN.md`.
+memuat naik dengan Wrangler ke projek Pages `madrasah-an-nur` (domain mtag.com.my, juga
+<https://madrasah-an-nur.pages.dev>). Folder `docs/`, `versi-baharu/`, `.git` dan README tidak
+dimuat naik.
+
+**Akaun Cloudflare:** projek ini milik akaun Cloudflare madrasah, bukan akaun peribadi. Wrangler
+perlu disahkan dengan akaun itu melalui salah satu cara:
+
+- **Log masuk Wrangler** (cara yang digunakan sekarang). Jalankan `npx wrangler@4 login`, log masuk
+  ke akaun madrasah di pelayar dan klik *Allow*. Semak dengan `npx wrangler@4 whoami`.
+  Log masuk ini menggantikan akaun Wrangler lain pada komputer yang sama.
+- **Token dalam `.env`** (tidak masuk git): buat fail `.env` di akar repo dengan
+  `CLOUDFLARE_API_TOKEN=…` dan `CLOUDFLARE_ACCOUNT_ID=…` daripada akaun madrasah.
+
+Jika deploy gagal dengan *"The Pages project "madrasah-an-nur" does not exist"*, Wrangler sedang
+menggunakan akaun yang salah.
+
+Apps Script (borang daftar minat → Google Sheet) dikemas kini melalui clasp. Lihat
+`docs/apps-script/ARAHAN.md`.
+
+## Perkara tertunggak
+
+- Setiap fail `.html` masih mengandungi `<meta name="robots" content="noindex, nofollow">` daripada
+  peringkat draf. Selagi baris ini ada, enjin carian tidak mengindeks mtag.com.my.
+- `semakan.html` (halaman semakan dalaman) masih ikut dimuat naik oleh skrip deploy.
+
+## Struktur
+
+```
+index.html, tentang.html, pengajian.html, aktiviti.html, galeri.html, kemasukan.html,
+daftar-minat.html, sumbangan.html, hubungi.html, semakan.html, 404.html
+kandungan/kandungan.js   ← sunting kandungan di sini
+assets/css/gaya.css      ← reka bentuk (warna daripada logo)
+assets/js/app.js         ← enjin paparan
+assets/img/              ← logo, foto dan poster hebahan
+assets/dokumen/          ← PDF untuk dimuat turun (borang permohonan, panduan)
+docs/apps-script/        ← penerima borang daftar minat → Google Sheet (ARAHAN.md)
+skrip/                   ← skrip deploy Cloudflare
+versi-baharu/            ← salinan percubaan reka bentuk (tidak di-deploy)
+```
+
+Bahan sumber penyelidikan: `D:\Sepul Lab\Madrasah Annur - Bahan Laman Web`.
